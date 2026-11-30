@@ -126,6 +126,9 @@ def short_name(r):
     if r.get("short_name"): return r["short_name"]
     n = r["name"].replace("Magic: The Gathering | ", "")
     return n.split(" (")[0].strip()
+def display_name(r):
+    """Visible product name for H1s and card/link labels: seo_name when set, else name."""
+    return r.get("seo_name") or r["name"]
 def trim(s, n=155):
     s = " ".join(s.split())
     if len(s) <= n: return s
@@ -175,8 +178,8 @@ def checked(r, with_sources=True):
     return f'<p class=lc><small>Last checked {tdate(lc).replace(">" + lc + "<", ">" + nice_iso(lc) + "<")}{s}</small></p>'
 def card(r):
     if r.get("placeholder"):
-        return f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span> <span class=st>{E(r["status"])}</span><h3>{E(r["name"])}</h3><div>{when(r)}</div><p>{E(r["note"])}</p>{checked(r)}</div>'
-    return f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span>{badges(r)}<h3><a href="{BASE}/p/{r["slug"]}.html">{E(r["name"])}</a></h3><div>{when(r)}</div><p>{E(r["note"])}</p>{amz_btn(r)}{checked(r)}</div>'
+        return f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span> <span class=st>{E(r["status"])}</span><h3>{E(display_name(r))}</h3><div>{when(r)}</div><p>{E(r["note"])}</p>{checked(r)}</div>'
+    return f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span>{badges(r)}<h3><a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a></h3><div>{when(r)}</div><p>{E(r["note"])}</p>{amz_btn(r)}{checked(r)}</div>'
 FORM = '<form action="https://buttondown.com/api/emails/embed-subscribe/alehpineda.dropdesk" method="post" target="popupwindow"><input type=email name=email required placeholder="you@example.com"> <button>Get What\'s Dropping</button></form>'
 shutil.rmtree("dist", ignore_errors=True); os.makedirs("dist/p")
 open("dist/style.css", "w").write(CSS + "\ntable{border-collapse:collapse}td,th{border:1px solid #2d3546;padding:.3rem .6rem;text-align:left}nav.bc{font-size:.85rem}")
@@ -219,7 +222,7 @@ ORG = {"@type": "Organization", "@id": f"{SITE_URL}/#org", "name": "MTG Drops", 
 def fmt(p): return f"${p['usd']:,.2f}"
 # ---- Home FAQ: generated from releases.json; the FAQPage text is the visible answer text with links stripped ----
 def plain(h): return html.unescape(re.sub(r"<[^>]+>", "", h))
-def plink(r, t=None): return f'<a href="{BASE}/p/{r["slug"]}.html">{E(t or short_name(r))}</a>' if not r.get("placeholder") else E(t or short_name(r))
+def plink(r, t=None): return f'<a href="{BASE}/p/{r["slug"]}.html">{E(t or r.get("seo_name") or short_name(r))}</a>' if not r.get("placeholder") else E(t or r.get("seo_name") or short_name(r))
 SETS = ("Main Set", "Universes Beyond")
 h_next = next((r for r in public if dated(r) and r["release_date"] > today and r["type"] in SETS), None)
 h_2027 = [r for r in data if r["release_date"][:4] == "2027" and r["type"] in SETS and r["status"] == "confirmed"]
@@ -274,7 +277,7 @@ def sl_cost(r, home=False):
     s = ("about " if about else "") + (f"${lo:,.0f}–${hi:,.0f}" if lo == int(lo) and hi == int(hi) else f"${lo:,.2f}–${hi:,.2f}") + (" per drop" if any("each drop" in p["label"].lower() for p in ps) else "")
     return s if home else f" ({s})"
 def sl_checked_date(rs): return min(SL_NEXT_CHECKED if sl_cur(r) else (r.get("last_checked") or SL_NEXT_CHECKED) for r in rs)
-def sl_drop_link(r): return f'<a href="{BASE}/p/{r["slug"]}.html">{E(r["name"])}</a>'
+def sl_drop_link(r): return f'<a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a>'
 SL_TBA = "The next Secret Lair drop is TBA: no upcoming Secret Lair sale has a date on our calendar yet."
 def sl_date_label(r):
     d = datetime.date.fromisoformat(r["release_date"])
@@ -328,10 +331,10 @@ def sl_dated_line(r):
         h, mi = int(m.group(1)), int(m.group(2) or 0)
         eh = h + 3
         t = f", {h}:{mi:02d} AM PT ({(eh - 1) % 12 + 1}:{mi:02d} {'PM' if eh >= 12 else 'AM'} ET)"
-    return f'<p><b>Next drop:</b> <a href="{BASE}/p/{r["slug"]}.html">{E(short_name(r))}</a>, {sl_date_label(r)}{t}</p>'
+    return f'<p><b>Next drop:</b> <a href="{BASE}/p/{r["slug"]}.html">{E(r.get("seo_name") or short_name(r))}</a>, {sl_date_label(r)}{t}</p>'
 def sl_next_copy(linked):
     if not h_sl: return SL_TBA
-    nm = lambda r: sl_drop_link(r) if linked else r["name"]
+    nm = lambda r: sl_drop_link(r) if linked else display_name(r)
     c = sl_cur(h_sl)
     s = (f"The next dated Secret Lair sale is {nm(h_sl)}, on sale {nice_date(h_sl)}{sl_time(h_sl)}{sl_cost(h_sl)} at MagicSecretLair.com{c['extra'] if c else ''}. "
          + (f"{c['lead']} " if c else "See its page for our buy/skip verdict. "))
@@ -354,7 +357,7 @@ if h_next: home_faq.append(("What is the next MTG set?", f'{plink(h_next, h_next
 if h_2027: home_faq.append(("What MTG sets release in 2027?", f"{len(h_2027)} sets are confirmed for 2027: " + and_list([f"{plink(r, r['name'])} ({nice_date(r)})" for r in h_2027]) + "."
                              + (" Commander decks are confirmed alongside " + and_list([plink(r) for r in h_cmd27]) + ", with decklists still to come." if h_cmd27 else "")
                              + f' Every 2027 date is in our <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.'))
-h_sl_when = (f'{plink(h_sl, h_sl["name"])} goes on sale {nice_date(h_sl)}{sl_time(h_sl, home=True)}{sl_cost(h_sl)}' if h_sl
+h_sl_when = (f'{plink(h_sl, display_name(h_sl))} goes on sale {nice_date(h_sl)}{sl_time(h_sl, home=True)}{sl_cost(h_sl)}' if h_sl
              else "The next Secret Lair drop is TBA: no upcoming Secret Lair sale has a date on our calendar yet")
 home_faq.append(("When is the next Secret Lair drop?", h_sl_when + f'. See every drop on the <a href="{BASE}/secret-lair.html">Secret Lair schedule</a>.'))
 if h_sold: home_faq.append(("Which recent MTG releases are sold out?", and_list([plink(r) + f" ({nice_date(r)})" for r in h_sold]) + " sold out at the official store. Check each page before paying resale prices."))
@@ -394,6 +397,7 @@ if "When do MTG Black Friday deals start?" not in _home_html or "#black-friday-2
     raise SystemExit("home is missing the Black Friday FAQ deep link")
 
 def title_for(r):
+    if r.get("seo_title"): return r["seo_title"]
     sn = r.get("seo_name") or short_name(r); m = mon_yyyy(r).replace("Date TBA", "TBA")
     if r.get("type") == "Commander Precon":
         # Owner-approved pattern (Nov 24, 2026): "Decklist, Value, and Verdict".
@@ -1400,6 +1404,10 @@ def _assert_arrakis_page(path):
         raise SystemExit("Arrakis page is missing the dated reprint-price caveat")
     if "No verdict yet" in html_text:
         raise SystemExit("Arrakis page still says No verdict yet")
+    h1 = html.unescape(re.search(r"<h1>(.*?)</h1>", html_text).group(1))
+    want = next(x.get("seo_name") or x["name"] for x in data if x["slug"] == ARRAKIS_SLUG)
+    if h1 != want or "Dune" not in h1:
+        raise SystemExit(f"Arrakis H1 is {h1!r}, expected {want!r}")
     for banned in ("Draft — pending owner OK", "Proposed public wording", "pending owner", "awaiting owner"):
         if banned in html_text:
             raise SystemExit("draft label still public on Arrakis page: " + banned)
@@ -1448,7 +1456,7 @@ for r in data:
         ti = TYPE_INFO.get(r["type"]); tinfo = f"<h2>{E(ti[0])}</h2><p>{E(ti[1])}</p>" if ti else ""
     howto = f"<h2>{HOWTO[0]}</h2><p>{E(HOWTO[1])}</p>" if not r.get("placeholder") and (not dated(r) or r["release_date"] > today or r.get("delayed")) else ""
     rel = related(r)
-    relhtml = "<h2>Related releases</h2><ul>" + "".join(f'<li><a href="{BASE}/p/{x["slug"]}.html">{E(x["name"])}</a> — {nice_date(x)}</li>' for x in rel) + "</ul>"
+    relhtml = "<h2>Related releases</h2><ul>" + "".join(f'<li><a href="{BASE}/p/{x["slug"]}.html">{E(display_name(x))}</a> — {nice_date(x)}</li>' for x in rel) + "</ul>"
     _sl_sale = r["type"] == "Secret Lair" and not r.get("retail")  # a Secret Lair date is a sale date, not a release/ship date
     faq = [(tense(r, f"When does {sn} release?", f"When did {sn} go on sale?" if _sl_sale else f"When did {sn} release?"), (f"{r['window']} ({r['status']})." if r.get("window") and nice_date(r) in r["window"] else tense(r, "", "Went on sale " if _sl_sale else "Released ") + f"{nice_date(r)} ({r['status']})." + (f" {r['window']}." if r.get("window") else "")) if dated(r) else f"The release date is TBA ({r['status']})." + (f" {r['window']}." if r.get("window") else "")),
            (f"How much does {sn} cost?", "; ".join(f"{p['label']}: {fmt(p)}" for p in prices) + "." if prices else "Pricing has not been announced yet (TBA)."),
@@ -1562,7 +1570,7 @@ for r in data:
     crumbs = f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> › {(f'<a href="{BASE}/secret-lair.html">Secret Lair</a>' if r["type"] == "Secret Lair" else E(r["type"]))} › {E(sn)}</nav>{hubl}'
     desc = r.get("meta_desc") or f"{sn} release date: {nice_date(r)}. " + r["note"]
     page(title_for(r), desc,
-         f'{crumbs}<span class=t>{E(r["type"])}</span><h1>{E(r["name"])}</h1><p><b>Release:</b> {nice_date(r)} ({E(r["status"])}){f" · <b>Prerelease:</b> {E(r['prerelease'])}" if r.get("prerelease") else ""}{" · <b>Sold out</b> at the official store" if r.get("sold_out") else ""}{" · <b>Delayed</b>: stock may arrive after this date" if r.get("delayed") else ""}</p>{win}{nau_intro}{lead_html}<h2>Price</h2>{ptab}{sv_html}{contents}{facts}{nau_body}{mid_html}<h2>Buy or skip?</h2><p>{E(r["note"])}{(" " + E(r["buy_guide_intro"])) if r.get("buy_guide_intro") else ""}</p>{("<ul>" + "".join(f"<li><b>{E(k)}:</b> {E(v)}</li>" for k, v in r["buy_guide"]) + "</ul>") if r.get("buy_guide") else ""}{pre_html}{f"<p><i>{E(r['preorder_call'])}</i></p>" if r.get("preorder_call") else ""}{("<p>Other Commander decks coming in 2027: " + ", ".join(plink(x, x["name"]) + f" ({nice_date(x)})" for x in h_cmd27 if x is not r) + ".</p>") if r.get("preorder_call") and r in h_cmd27 else ""}{deepen_html}<p><a href="{tcg(r.get("tcg_query") or r["name"])}" rel="sponsored nofollow">Check prices on TCGplayer</a></p>{amz_btn(r)}<p class=disc><small>{DISCLOSURE_HTML}</small></p>{tinfo}{howto}{relhtml}{y27}{faqhtml}<p><small>Source: <a href="{E(r["source"])}">{E(r["source"])}</a></small></p>{fsrc}{checked(r, with_sources=False)}<p><small>Last updated: {tdate()}</small></p>{FORM}',
+         f'{crumbs}<span class=t>{E(r["type"])}</span><h1>{E(display_name(r))}</h1><p><b>Release:</b> {nice_date(r)} ({E(r["status"])}){f" · <b>Prerelease:</b> {E(r['prerelease'])}" if r.get("prerelease") else ""}{" · <b>Sold out</b> at the official store" if r.get("sold_out") else ""}{" · <b>Delayed</b>: stock may arrive after this date" if r.get("delayed") else ""}</p>{win}{nau_intro}{lead_html}<h2>Price</h2>{ptab}{sv_html}{contents}{facts}{nau_body}{mid_html}<h2>Buy or skip?</h2><p>{E(r["note"])}{(" " + E(r["buy_guide_intro"])) if r.get("buy_guide_intro") else ""}</p>{("<ul>" + "".join(f"<li><b>{E(k)}:</b> {E(v)}</li>" for k, v in r["buy_guide"]) + "</ul>") if r.get("buy_guide") else ""}{pre_html}{f"<p><i>{E(r['preorder_call'])}</i></p>" if r.get("preorder_call") else ""}{("<p>Other Commander decks coming in 2027: " + ", ".join(plink(x, x["name"]) + f" ({nice_date(x)})" for x in h_cmd27 if x is not r) + ".</p>") if r.get("preorder_call") and r in h_cmd27 else ""}{deepen_html}<p><a href="{tcg(r.get("tcg_query") or r["name"])}" rel="sponsored nofollow">Check prices on TCGplayer</a></p>{amz_btn(r)}<p class=disc><small>{DISCLOSURE_HTML}</small></p>{tinfo}{howto}{relhtml}{y27}{faqhtml}<p><small>Source: <a href="{E(r["source"])}">{E(r["source"])}</a></small></p>{fsrc}{checked(r, with_sources=False)}<p><small>Last updated: {tdate()}</small></p>{FORM}',
          f"p/{r['slug']}.html", main_ld + phasers_ld + [bc], noindex=bool(r.get("placeholder")), og=(card[1], 1200, 630) if card else None)
     if r["slug"] == PHASERS_SLUG: _assert_phasers_page(os.path.join("dist", f"p/{r['slug']}.html"))
     if r["slug"] == EL_SLUG: _assert_extra_life_page(os.path.join("dist", f"p/{r['slug']}.html"))
@@ -1641,7 +1649,7 @@ def sl_hub_note(r, n=240):
 def sl_card(r):
     cont = trim("; ".join(r["contents"]), 110) if r.get("contents") else "Contents TBA"
     st = badges(r)
-    return (f'<div class=card data-type="Secret Lair"><h3><a href="{BASE}/p/{r["slug"]}.html">{E(r["name"])}</a>{st}</h3>'
+    return (f'<div class=card data-type="Secret Lair"><h3><a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a>{st}</h3>'
             f'<p><b>Date:</b> {E(sl_when(r))}</p>' + (f'<p><b>Sale details:</b> {E(trim(r["window"], 170))}</p>' if r.get("window") else "") +
             f'<p><b>Price:</b> {E(sl_price(r))}</p><p><b>Contents:</b> {E(cont)}</p><p><b>Our verdict:</b> {E(sl_hub_note(r))}</p>'
             f'<p><a href="{BASE}/p/{r["slug"]}.html">Full details, card list and sources →</a></p>{checked(r)}</div>')
@@ -1663,7 +1671,7 @@ def sl_history_table():
         if r.get("delayed"): return "Delayed"
         if r.get("sold_out"): return "Sold out"
         return {"now": "On sale", "up": "Upcoming", "past": "Ended"}[sl_bucket(r)]
-    body = "".join(f'<tr><td>{E(sl_date_label(r))}</td><td><a href="{BASE}/p/{r["slug"]}.html">{E(short_name(r))}</a></td><td>{E(pr(r))}</td><td>{E(st(r))}</td></tr>' for r in rows)
+    body = "".join(f'<tr><td>{E(sl_date_label(r))}</td><td><a href="{BASE}/p/{r["slug"]}.html">{E(r.get("seo_name") or short_name(r))}</a></td><td>{E(pr(r))}</td><td>{E(st(r))}</td></tr>' for r in rows)
     return ('<h2 id="sale-history-2026">2026 Secret Lair sale history</h2>'
             '<p>Every dated Secret Lair sale on our calendar in 2026, newest first. Prices are the official Wizards launch prices from our data (lowest to highest option); status is as of the last check, and our verdicts are on each drop\'s page.</p>'
             f'<table><thead><tr><th>Date</th><th>Drop</th><th>Price</th><th>Status</th></tr></thead><tbody>{body}</tbody></table>')
@@ -1786,7 +1794,7 @@ def guide_item(r):
     ps = r.get("prices") or []
     price = "; ".join(f"{p['label']}: {fmt(p)}" for p in ps) if ps else "TBA"
     st = badges(r)
-    return (f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span>{st}<h3><a href="{BASE}/p/{r["slug"]}.html">{E(r["name"])}</a></h3>'
+    return (f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span>{st}<h3><a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a></h3>'
             f'<p><b>Date:</b> {nice_date(r)}</p><p><b>Price:</b> {E(price)}</p><p>{vtag(r)}{E(r["note"])}</p>{amz_btn(r)}</div>')
 G_SLUG = "guides/mtg-releases-fall-holiday-2026.html"; g_url = url(G_SLUG)
 G_TITLE = "MTG Releases Oct–Dec 2026 & Holiday Gift Guide | MTG Drops"
