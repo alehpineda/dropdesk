@@ -81,12 +81,27 @@ def page_date(path, h):
 def tdate(d=PD): return f'<time datetime="{d}">{d}</time>'
 SL_STORE = "https://secretlair.wizards.com/us/en"  # Wizards' own Secret Lair store (MagicSecretLair.com)
 SL_ONSALE_DAYS = 30  # with no known sale_end, a drop counts as "on sale now" for this many days after it opens
+def sl_sale_ended(r):
+    """True once a known sale_end has passed. Datetimes (ISO, e.g. 2026-11-30T01:00:00-08:00) use the real clock; date-only values stay on sale through that calendar date (ended when today > sale_end). BUILD_DATE tests use the date only."""
+    end = r.get("sale_end")
+    if not end: return False
+    end_date = end[:10]
+    if len(end) > 10 and not os.environ.get("BUILD_DATE"):
+        from zoneinfo import ZoneInfo
+        dt = datetime.datetime.fromisoformat(end)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=ZoneInfo("America/Los_Angeles"))
+        return datetime.datetime.now(dt.tzinfo) >= dt
+    return end_date < today
 def sl_bucket(r):
+    # Status is baked at build time on this static site. Opening hour (sl_sale_open) and sale_end
+    # (date or datetime) are compared against the clock so a drop is not "on sale" all day
+    # before it opens or after a same-day end time (e.g. Extra Life ended 1 a.m. PT on Nov 30).
     if r.get("delayed"): return "up"  # announced date passed but stock hasn't arrived: still upcoming, never "on sale now"
     if r.get("sold_out") and dated(r) and r["release_date"] <= today: return "past"
     if r.get("retail") and dated(r) and r["release_date"] <= today: return "past"  # retail-only product (stores, not a MagicSecretLair.com sale): released, not an upcoming drop
-    if not dated(r) or r["release_date"] > today: return "up"
-    if r.get("sale_end") and r["sale_end"] < today: return "past"
+    if not dated(r) or not sl_sale_open(r): return "up"
+    if sl_sale_ended(r): return "past"
     if r.get("on_sale"): return "now"  # leftover / while-supplies-last stock confirmed on the official store
     if r.get("sale_end"): return "now"
     return "now" if (TODAY - datetime.date.fromisoformat(r["release_date"])).days <= SL_ONSALE_DAYS else "past"
@@ -101,8 +116,11 @@ def nice_date(r):
 # ---- Date-driven tense: once a release/sale date has passed, copy switches to past tense. A build check
 # (_assert_no_stale_tense, end of build) fails on "goes on sale <past date>", "releases on <past date>" and
 # "preorders open" on pages of released items, so dated copy can't silently go stale. ----
-def is_past(r):  # released (retail) or sale day reached; delayed items are never past
-    return dated(r) and r["release_date"] <= today and not r.get("delayed")
+def is_past(r):  # released (retail) or SL sale has opened; delayed items are never past
+    if not dated(r) or r.get("delayed"): return False
+    if r.get("type") == "Secret Lair" and not r.get("retail"):
+        return sl_sale_open(r)
+    return r["release_date"] <= today
 def tense(r, future, past): return past if is_past(r) else future
 def short_name(r):
     if r.get("short_name"): return r["short_name"]
@@ -762,7 +780,7 @@ EL_SLUG = "secret-lair-extra-life-rise-of-the-polygons"
 EL_WIZ = "https://magic.wizards.com/en/news/announcements/magic-levels-up-with-extra-life-for-2026"
 EL_SETTLED = "Buy if you want to support Extra Life or like the art; skip as sealed speculation."
 EL_CHECKED = "2026-11-09"  # MagicCon, singles, and charity details
-EL_SALE_CHECKED = "2026-11-27"  # live storefront still-on-sale / bundle check
+EL_SALE_CHECKED = "2026-11-30"  # official sale ended 1 a.m. PT / 3 a.m. CT
 EL_SALE_Q = "Is the Extra Life Secret Lair on sale now?"
 EL_SCRYFALL = "https://scryfall.com/"
 # Cheapest listed non-foil printings on Scryfall, Nov 9, 2026, in cents USD.
@@ -775,11 +793,13 @@ EL_SINGLES = [
 def extra_life_facts():
     r = next(x for x in data if x["slug"] == EL_SLUG)
     if r.get("last_checked") != EL_SALE_CHECKED: raise SystemExit("Extra Life last_checked must be " + EL_SALE_CHECKED)
-    if r.get("sale_end") != "2026-11-30": raise SystemExit("Extra Life sale_end must be 2026-11-30")
-    if r.get("store_offer") != "PreOrder": raise SystemExit("Extra Life store_offer must stay PreOrder (store ships later)")
+    if not str(r.get("sale_end") or "").startswith("2026-11-30") or "T01:00:00" not in str(r.get("sale_end")):
+        raise SystemExit("Extra Life sale_end must be 2026-11-30 at 1 a.m. PT")
+    if r.get("store_offer") == "PreOrder": raise SystemExit("Extra Life store_offer must not stay PreOrder after the sale ended")
     if EL_SETTLED not in r["note"]: raise SystemExit("Extra Life settled verdict missing")
     win = r.get("window") or ""
-    if "On sale now through Nov 30" not in win or "1 a.m. PT" not in win: raise SystemExit("Extra Life window must say on sale now through Nov 30")
+    if "On sale now through" in win: raise SystemExit("Extra Life window still says on sale now")
+    if "ended Nov 30" not in win or "1 a.m. PT" not in win: raise SystemExit("Extra Life window must say the sale ended Nov 30 at 1 a.m. PT")
     if "Dec 2, 2026" not in win: raise SystemExit("Extra Life window must cite the storefront Dec 2 ship date")
     if "opened Nov 16" not in win: raise SystemExit("Extra Life window missing opened Nov 16")
     if "Nov 13–15" not in win: raise SystemExit("Extra Life window missing MagicCon early dates")
@@ -794,11 +814,11 @@ def extra_life_facts():
     return dict(r=r, nonfoil=money_c(nonfoil), foil=money_c(foil), bundle=money_c(bundle), singles=money_c(singles),
                 self_path=f"{BASE}/p/{EL_SLUG}.html", hub_path=f"{BASE}/secret-lair.html")
 def extra_life_sale_answer():
-    return ("Yes. Secret Lair: Rise of the Polygons | Extra Life 2026 is on sale now through Nov 30, 2026 at 1 a.m. PT (3 a.m. CT) at "
+    return ("No. The official sale of Secret Lair: Rise of the Polygons | Extra Life 2026 ended Nov 30, 2026 at 1 a.m. PT (3 a.m. CT) at "
             + phasers_link(SL_STORE, "MagicSecretLair.com")
             + ". The "
             + phasers_link(EL_WIZ, "Wizards")
-            + " announcement does not state a start hour on Nov 16. Limited early copies were also at the MagicCon: Atlanta Extra Life / merch booth Nov 13–15, while supplies last. Last checked Nov 27, 2026.")
+            + " announcement does not state a start hour on Nov 16. Limited early copies were also at the MagicCon: Atlanta Extra Life / merch booth Nov 13–15, while supplies last. Last checked Nov 30, 2026.")
 def extra_life_magiccon_answer():
     return ("Yes, in limited quantities at the Extra Life / merch booth at MagicCon: Atlanta, Nov 13–15, 2026, while supplies last ("
             + phasers_link(EL_WIZ, "Wizards")
@@ -835,12 +855,12 @@ def extra_life_deepen():
     f = extra_life_facts()
     self_abs = SITE_URL + f["self_path"]
     answer = (
-        "<p><b>When is the Extra Life Secret Lair and is it worth it?</b> Secret Lair: Rise of the Polygons | Extra Life 2026 is on sale now through Nov 30, 2026 at 1 a.m. PT (3 a.m. CT) at "
+        "<p><b>When is the Extra Life Secret Lair and is it worth it?</b> Secret Lair: Rise of the Polygons | Extra Life 2026 went on sale Nov 16, 2026 at "
         + phasers_link(SL_STORE, "MagicSecretLair.com")
-        + ", and limited early copies were at the MagicCon: Atlanta Extra Life / merch booth Nov 13–15. It's four reprints plus an Elemental token (Balefire Dragon, Big Score, Young Pyromancer, Sword of Truth and Justice) at "
+        + ". The official sale ended Nov 30, 2026 at 1 a.m. PT (3 a.m. CT). Limited early copies were at the MagicCon: Atlanta Extra Life / merch booth Nov 13–15. It's four reprints plus an Elemental token (Balefire Dragon, Big Score, Young Pyromancer, Sword of Truth and Justice) at "
         + f"{f['nonfoil']} non-foil / {f['foil']} foil ("
         + phasers_link(EL_WIZ, "Wizards")
-        + "). Online, 50% of the sales price (less third-party fees) supports Extra Life / Children's Miracle Network for Seattle Children's Hospital; Wizards says 100% of booth proceeds for this drop and Extra Life merch (minus fees) go to Extra Life. Buy it if you want to support Extra Life or like the art. Skip it as sealed speculation — price the singles if you only want one or two of the playable cards. The Secret Lair storefront listed shipping as Dec 2, 2026, as of Nov 27, 2026. <i>Last checked: Nov 27, 2026 (sale status, bundle, and shipping); contents, singles and charity details last checked Nov 9, 2026.</i></p>")
+        + "). Online, 50% of the sales price (less third-party fees) supports Extra Life / Children's Miracle Network for Seattle Children's Hospital; Wizards says 100% of booth proceeds for this drop and Extra Life merch (minus fees) go to Extra Life. Buy it if you want to support Extra Life or like the art. Skip it as sealed speculation — price the singles if you only want one or two of the playable cards. The Secret Lair storefront listed shipping as Dec 2, 2026, as of Nov 27, 2026. <i>Last checked: Nov 30, 2026 (sale ended); storefront bundle and shipping last checked Nov 27, 2026; contents, singles and charity details last checked Nov 9, 2026.</i></p>")
     magiccon = (
         "<h2 id=magiccon-early>MagicCon: Atlanta early window (Nov 13–15)</h2>"
         + checked({"last_checked": EL_CHECKED, "source": EL_WIZ}, with_sources=True)
@@ -862,7 +882,7 @@ def extra_life_deepen():
         "<h2 id=sale-checklist>Online sale checklist</h2>"
         + checked({"last_checked": EL_SALE_CHECKED, "source": EL_WIZ}, with_sources=True)
         + "<ol>"
-        + "<li><b>Online window:</b> on sale now through Nov 30, 2026 at 1 a.m. PT (3 a.m. CT), only at "
+        + "<li><b>Online window:</b> the official sale ran through Nov 30, 2026 at 1 a.m. PT (3 a.m. CT) and has ended. It was only at "
         + phasers_link(SL_STORE, "MagicSecretLair.com")
         + ". The sale opened Nov 16. The " + phasers_link(EL_WIZ, "Wizards") + " announcement does not state a start hour on Nov 16.</li>"
         + f"<li><b>Price:</b> {f['nonfoil']} non-foil / {f['foil']} foil, or {f['bundle']} for the Full Party Everything Bundle (foil + non-foil).</li>"
@@ -898,7 +918,8 @@ def _assert_extra_life_page(path):
               "Is the Extra Life Secret Lair worth it compared to singles?", "How much of Extra Life Secret Lair sales go to charity?",
               "Will Rise of the Polygons arrive before Christmas?"):
         if q not in questions: raise SystemExit("missing FAQ: " + q)
-    if "on sale now through nov 30" not in html_text.lower(): raise SystemExit("Extra Life page must say on sale now through Nov 30")
+    if "on sale now through nov 30" in html_text.lower(): raise SystemExit("Extra Life page still says on sale now through Nov 30")
+    if "ended nov 30, 2026 at 1 a.m. pt" not in html_text.lower(): raise SystemExit("Extra Life page must say the sale ended Nov 30 at 1 a.m. PT")
     if EL_SETTLED not in html_text: raise SystemExit("Extra Life settled verdict missing from the page")
     if re.search(r"9\s*a\.?m\.?\s*PT", html_text, flags=re.I): raise SystemExit("Extra Life page invents a 9 AM PT start")
     if "dec 2, 2026" not in html_text.lower(): raise SystemExit("Extra Life page must cite the storefront Dec 2 ship date")
@@ -912,8 +933,8 @@ def _assert_extra_life_page(path):
             elif isinstance(o, list):
                 for v in o: _walk(v)
         _walk(obj)
-    if avails != {"https://schema.org/PreOrder"}:
-        raise SystemExit("Extra Life Offers must stay PreOrder (store pre-order, ships later), got " + repr(avails))
+    if avails != {"https://schema.org/Discontinued"}:
+        raise SystemExit("Extra Life Offers must be Discontinued after the sale ended, got " + repr(avails))
     for banned in ("Draft — pending owner OK", "Proposed", "pending owner", "awaiting owner"):
         if banned in html_text: raise SystemExit("draft label still public: " + banned)
     title = html.unescape(re.search(r"<title>(.*?)</title>", html_text).group(1))
@@ -938,8 +959,10 @@ def _assert_extra_life_hub(path):
     got = dict(_assert_faq_match(html_text, "<h2>Secret Lair FAQ</h2>"))
     for q in (EL_SALE_Q, "Can I buy Rise of the Polygons at MagicCon Atlanta?"):
         if q not in got: raise SystemExit("hub missing Extra Life FAQ: " + q)
-    if "on sale now through nov 30" not in got[EL_SALE_Q].lower():
-        raise SystemExit("hub Extra Life FAQ must say on sale now through Nov 30")
+    if "on sale now through nov 30" in got[EL_SALE_Q].lower():
+        raise SystemExit("hub Extra Life FAQ still says on sale now through Nov 30")
+    if "ended nov 30, 2026 at 1 a.m. pt" not in got[EL_SALE_Q].lower():
+        raise SystemExit("hub Extra Life FAQ must say the sale ended Nov 30 at 1 a.m. PT")
     if re.search(r"9\s*a\.?m\.?\s*PT", got[EL_SALE_Q], flags=re.I):
         raise SystemExit("hub Extra Life FAQ invents a 9 AM PT start")
     if "Proposed" in html_text: raise SystemExit("Proposed copy on the hub")
@@ -1502,9 +1525,10 @@ for r in data:
     # announced date (still orderable ahead of arrival, so PreOrder: it is not on shelves yet).
     if r.get("sold_out"): avail = "https://schema.org/SoldOut"
     elif r.get("delayed"): avail = "https://schema.org/PreOrder"
-    elif r.get("store_offer") == "PreOrder":
-        # Official store Offer is PreOrder (sale may be open; ships later). Set only after
+    elif r.get("store_offer") == "PreOrder" and sl_bucket(r) == "now":
+        # Official store Offer is PreOrder (sale is open; ships later). Set only after
         # confirming store JSON-LD Offer = PreOrder and CTA is not SOLD_OUT (stock-check-rules.md).
+        # Once the sale has ended, keep the bucket availability (Discontinued) or SoldOut.
         avail = "https://schema.org/PreOrder"
     if offers:
         def offer(p):
@@ -1512,7 +1536,7 @@ for r in data:
             if sl_direct:  # Wizards really is the seller (MagicSecretLair.com); retail MSRPs name no seller, since stores sell those
                 o["seller"] = {"@type": "Organization", "name": "Wizards of the Coast", "url": "https://company.wizards.com/en"}; o["url"] = SL_STORE
             if sl_direct and dated(r) and r["release_date"] > today: o["availabilityStarts"] = r["release_date"]
-            if r.get("sale_end"): o["priceValidUntil"] = r["sale_end"]
+            if r.get("sale_end"): o["priceValidUntil"] = r["sale_end"][:10]
             return o
         prod["offers"] = [offer(p) for p in offers]
         prod["@id"] = pu + "#product"
