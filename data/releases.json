@@ -667,9 +667,9 @@
     "type": "Commander Precon",
     "universe": "Marvel",
     "release_date": "2026-12-04",
-    "window": "Leaked for Dec 4, 2026; Wizards has not confirmed a date or the product",
+    "window": "Leaked for Dec 4, 2026; Wizards has not confirmed a date or the product; mtg.wiki now lists it as likely cancelled (Dec 2, 2026)",
     "source": "https://mtg.wiki/page/Template:Upcoming_events",
-    "note": "Wizards has not announced this product. A Dec 4, 2026 date and other details come from a leak first posted by @MTGOSalseo on X and reported by Polygon and TheGamer; mtg.wiki lists the date as tentative. Wait for an official reveal.",
+    "note": "Wizards has not announced this product. A Dec 4, 2026 date and other details come from a leak first posted by @MTGOSalseo on X and reported by Polygon and TheGamer; mtg.wiki lists the date as tentative and, as of Dec 2, 2026, marks Dec 4 as \"likely cancelled.\" Wait for an official reveal.",
     "status": "unconfirmed",
     "amazon_query": "Spider-Mania Commander Deck MTG",
     "short_name": "Spider-Mania Commander Deck",
@@ -680,7 +680,7 @@
       "leak coverage (Polygon, Sep 25, 2026)": "https://www.polygon.com/magic-mtg-spider-man-commander-deck-christmas/",
       "leak coverage (TheGamer, Sep 28, 2026)": "https://www.thegamer.com/magic-the-gathering-spider-man-commander-deck-leak/"
     },
-    "last_checked": "2026-11-24",
+    "last_checked": "2026-12-02",
     "singles_value": "No official decklist or MSRP yet — the product is still only a leak — so we can't compare singles value to a box price."
   },
   {
@@ -726,7 +726,7 @@
       "fulfillment and 2H 2027 shipping": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
       "Pauper legality": "https://magic.wizards.com/en/news/announcements/on-the-zeta-set-in-pauper"
     },
-    "last_checked": "2026-11-24"
+    "last_checked": "2026-12-02"
   },
   {
     "slug": "nauctis-the-sunken-realm",
