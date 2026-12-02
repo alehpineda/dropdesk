@@ -1767,6 +1767,7 @@ page(SL_TITLE, SL_DESC,
      f'<p class=about><small><b>About MTG Drops:</b> {E(ABOUT)}</small></p>'
      f'<p><b>Last updated:</b> {tdate()} · {len(sl_now)} on sale now · {len(sl_up)} upcoming · {len(sl_past)} recent / ended</p>'
      + (sl_dated_line(h_sl) if h_sl else "")
+     + (f'<p><b>Not a new drop:</b> Dec 14, 2026 is the US store release date for the <a href="{BASE}/p/secret-lair-corn-maze-superdrop.html">Corn Maze Superdrop</a> (including Artist Series: Veronique Meignaud), which went on sale Oct 12, 2026. Wizards expects US orders to ship Dec 15, 2026 – Mar 15, 2027, per its {phasers_link(PHASERS_SHIP, "Secret Lair shipping-status page")} (updated Nov 30, 2026; checked Dec 2, 2026).</p>' if today <= "2026-12-15" else "")
      + sl_next_block
      + sl_history_table()
      + f'<p><b>Secret Lair calendar feed:</b> {ics_link("secret-lair.ics")} Includes a timed sale (Nov 9, 9 AM PT) and a separate pre-queue (Nov 9, 8 AM PT) for Set Phasers to Superdrop; other drops stay all-day dates.</p>'
@@ -2299,7 +2300,7 @@ if "$100.00" not in open(os.path.join("dist", "guides/mtg-releases-fall-holiday-
 # ---- Guide 3: MTG 2027 release schedule (dates/notes from releases.json; set-count and MagicCon facts from Wizards' Jul 17, 2026 announcement) ----
 Y_SRC = "https://magic.wizards.com/en/news/announcements/everything-announced-for-the-magic-multiverse-in-2027"
 Y_SLUG = "guides/mtg-2027-release-schedule.html"; y_url = url(Y_SLUG)
-Y_TITLE = "MTG 2027 Release Schedule: Every Set & Precon | MTG Drops"
+Y_TITLE = "MTG Sets 2027: Release Schedule & Precons | MTG Drops"
 Y_H1 = "MTG 2027 Release Schedule: Every Set and Commander Deck"
 Y_PUBLISHED = "2026-10-24"
 y_items = [r for r in data if dated(r) and r["release_date"][:4] == "2027"]
