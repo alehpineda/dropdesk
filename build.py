@@ -695,7 +695,7 @@ def set_phasers_deepen():
         + f"), and spending {f['threshold']}+ adds the Transporter Boondoggle bonus while supplies last. Buy it if you really like Star Trek. Otherwise skip — a "
         + phasers_link(f["st_path"], "Star Trek Bundle")
         + " or " + phasers_link(f["cmd_path"], "regular Commander deck")
-        + " usually gives more playable Magic for the money. Dec 16, 2026 is the US release and ship date, not a new sale; Wizards expects US orders to ship Dec 17, 2026 – Mar 17, 2027. <i>Last checked: Nov 27, 2026 (store stock); contents and singles last checked Nov 9, 2026; shipping window checked Nov 16, 2026.</i></p>")
+        + " usually gives more playable Magic for the money. Dec 16, 2026 is the Set Phasers US release and ship date, not a new Set Phasers sale (Marvel: Doomsdrop is a separate drop that day); Wizards expects US orders to ship Dec 17, 2026 – Mar 17, 2027. <i>Last checked: Nov 27, 2026 (store stock); contents and singles last checked Nov 9, 2026; shipping window checked Nov 16, 2026.</i></p>")
     suits = (
         "<h2 id=one-or-two-drops>If you only buy one or two drops</h2>"
         "<p>Who each revealed drop suits. These notes are not a ranking. There is no approved pick for Assimilation.</p><ul>"
@@ -1830,7 +1830,7 @@ nv_rows = [
  ("Nov 6–12", nv_pre_link + " (local game stores)", "Set by each store", ("Buy for the event; Wait if you only want cards; Skip as speculation" if nv_st.get("prerelease_verdict") else "No verdict yet"),
   ("Each Prerelease Pack is 6 Play Boosters, 1 traditional foil rare or mythic rare, a deck box and a spindown; Play Boosters hit stores Nov 13 at $6.99 MSRP." if nv_st.get("prerelease_verdict") else "Prerelease events at local game stores; see the Star Trek guide.")),
  ("Nov 9", plink(nv_ph, nv_ph["name"]), "About $30 non-foil / $40 foil per drop" if nv_ph.get("prices") else "TBA", nv_label(nv_ph, "buy", "Buy if you really like Star Trek; otherwise Skip"),
-  nv_why(nv_ph, "buy", "6 Star Trek drops (5 revealed so far), 9 AM PT / 12 PM ET at MagicSecretLair.com: fan-collectible and theme play, not a speculative pickup. Dec 16, 2026 is the US release and ship date, not a new sale; Wizards expects US orders to ship Dec 17, 2026 – Mar 17, 2027.")),
+  nv_why(nv_ph, "buy", "6 Star Trek drops (5 revealed so far), 9 AM PT / 12 PM ET at MagicSecretLair.com: fan-collectible and theme play, not a speculative pickup. Dec 16, 2026 is the Set Phasers US release and ship date, not a new Set Phasers sale (Marvel: Doomsdrop is a separate drop that day); Wizards expects US orders to ship Dec 17, 2026 – Mar 17, 2027.")),
  ("Nov 13", plink(nv_st, nv_st["name"]) + " (Play Boosters, Collector Boosters, Bundle, Beam Me Up Bundle)", nv_st_price, nv_label(nv_st, "buy", "Buy (Play Boosters / Bundle); Collector Boosters only for chase cards"),
   nv_why(nv_st, "buy", "For drafting and Trek fans; skip sealed speculation. Collector Boosters and both Bundles may arrive after Nov 13 in Europe or Asia-Pacific.")),
  ("Nov 13", plink(nv_cmd, "Star Trek Commander Decks"), nv_prices(nv_cmd), nv_label(nv_cmd, "buy", "Buy regular decks; Skip Collector's Editions at markup"),

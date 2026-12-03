@@ -459,18 +459,19 @@
     "slug": "secret-lair-marvel-doomsdrop",
     "name": "Secret Lair Drop Series: Marvel: Doomsdrop",
     "type": "Secret Lair",
-    "release_date": "TBA",
-    "window": null,
-    "source": "https://www.marvel.com/articles/culture-lifestyle/magic-the-gathering-marvel-darkhold-destiny-original-story-tie-in-comic",
-    "note": "Teased at NYCC 2026 (Marvel's Oct 9 announcement) as a drop that will 'predominantly feature' Doctor Doom with other Marvel guests; the Secret Lair storefront lists it as Coming Soon. No official date, price or card list yet (we used to list Nov 9; nothing official supports that date). Wait.",
-    "status": "unconfirmed",
+    "release_date": "2026-12-16",
+    "window": "Arrives Dec 16, 2026, per Secret Lair's official X account (Dec 1, 2026 post). Sale time, prices and card list are not announced yet",
+    "source": "https://x.com/MTGSecretLair/status/2127809953536548925",
+    "note": "Doctor Doom-focused Secret Lair drop with other Marvel guests (teased at NYCC 2026, Marvel's Oct 9 announcement). Secret Lair's official X account says Doomsdrop arrives Dec 16, 2026; no sale time, price or card list yet, so wait until the contents are revealed.",
+    "status": "confirmed",
     "short_name": "Marvel: Doomsdrop Secret Lair",
     "field_sources": {
+      "release_date": "https://x.com/MTGSecretLair/status/2127809953536548925",
       "announcement": "https://www.marvel.com/articles/culture-lifestyle/magic-the-gathering-marvel-darkhold-destiny-original-story-tie-in-comic",
       "storefront listing (Coming Soon)": "https://secretlair.wizards.com/us/en/"
     },
     "verdict": "wait",
-    "last_checked": "2026-11-27"
+    "last_checked": "2026-12-03"
   },
   {
     "slug": "star-trek",
@@ -910,7 +911,7 @@
     "name": "Magic: The Gathering | Marvel: Darkhold Destiny",
     "type": "Universes Beyond",
     "release_date": "2027-04-09",
-    "window": "Preorders open now (per Wizards)",
+    "window": "Prerelease Apr 2–8, 2027 at local game stores. Preorders open now (per Wizards)",
     "source": "https://magic.wizards.com/en/news/announcements/marvel-darkhold-destiny-emerges-april-2027",
     "note": "Universes Beyond set with an all-new Marvel story (announced Oct 10, 2026). Booster Pack $6.99, Collector Booster $37.99, Bundle $69.99, Arcanum Bundle $99.99 (MSRP, per Wizards). Only a handful of cards are revealed so far, so there's no verdict yet; no need to preorder blind this early.",
     "status": "confirmed",
@@ -994,7 +995,8 @@
       "prices": "https://wpn.wizards.com/en/products/marvel-darkhold-destiny",
       "contents": "https://wpn.wizards.com/en/products/marvel-darkhold-destiny",
       "revealed cards": "https://magic.wizards.com/en/news/announcements/marvel-darkhold-destiny-emerges-april-2027",
-      "products": "https://magic.wizards.com/en/products/marvel/marvel-darkhold-destiny"
+      "products": "https://magic.wizards.com/en/products/marvel/marvel-darkhold-destiny",
+      "prerelease": "https://wpn.wizards.com/en/news/marvel-darkhold-destiny-dates-and-details"
     },
     "last_checked": "2026-10-19",
     "amazon_asin": "B0HK6BMDNT",
@@ -1007,7 +1009,12 @@
       ],
       "checked": "2026-10-25",
       "match_reason": "Official Wizards of the Coast listing (Manufacturer Wizards of the Coast, brand Marvel, UPC 195166351353), pre-order for the Apr 9, 2027 release, matching our release_date. Its bullets describe the Bundle: 9 Booster Packs, 1 Traditional Foil Mythic promo, 10 Traditional Foil + 20 regular lands (5 full-art), Spindown life counter, card storage box and 2 reference cards, which matches Wizards' WPN Bundle contents. The Bundle ($69.99 MSRP) is the set's usual gift/draft buy, so it stands in as the single Amazon link, same as the Star Trek Bundle."
-    }
+    },
+    "prerelease": "Apr 2–8, 2027",
+    "prerelease_dates": [
+      "2027-04-02",
+      "2027-04-08"
+    ]
   },
   {
     "slug": "marvel-darkhold-destiny-commander",
