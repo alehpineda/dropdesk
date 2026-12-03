@@ -1238,6 +1238,7 @@ SPM_WIKI = "https://mtg.wiki/page/Template:Upcoming_events"
 SPM_POLYGON = "https://www.polygon.com/magic-mtg-spider-man-commander-deck-christmas/"
 SPM_GAMER = "https://www.thegamer.com/magic-the-gathering-spider-man-commander-deck-leak/"
 ZETA_SPM_CHECKED = "Nov 24, 2026"
+SPM_CHECKED = "Dec 3, 2026"
 
 def zeta_expand(r):
     ann, upd, pau = phasers_link(ZETA_ANN, "Sep 1, 2026 announcement"), phasers_link(ZETA_UPDATE, "Oct 1, 2026 update"), phasers_link(ZETA_PAUPER, "On The Zeta Set in Pauper")
@@ -1288,15 +1289,17 @@ def zeta_expand(r):
 def spider_mania_expand(r):
     poly, gamer, wiki = phasers_link(SPM_POLYGON, "Polygon (Sep 25, 2026)"), phasers_link(SPM_GAMER, "TheGamer (Sep 28, 2026)"), phasers_link(SPM_WIKI, "mtg.wiki")
     lead = (
-        f"<p><b>Quick answer (checked {ZETA_SPM_CHECKED}):</b> Wizards of the Coast has not officially announced a Spider-Mania Commander deck. "
-        f"A leak, first posted by @MTGOSalseo on X and reported by {poly} and {gamer}, gives a date of Dec 4, 2026. "
-        f"{wiki}'s upcoming-events list marks that date as tentative. Treat every detail below as unconfirmed until Wizards publishes it.</p>")
+        f"<p><b>Quick answer (checked {SPM_CHECKED}):</b> Wizards of the Coast has not officially announced a Spider-Mania Commander deck. "
+        f"A leak, first posted by @MTGOSalseo on X and reported by {poly} and {gamer}, gave a date of Dec 4, 2026, but {wiki}'s upcoming-events list now reads “December 4 (likely cancelled)”. Do not expect it in stores on Dec 4. "
+        f"Treat every detail below as unconfirmed until Wizards publishes it.</p>")
     mid = (
+        "<h2>Is Spider-Mania cancelled?</h2>"
+        f"<p>As of {SPM_CHECKED}, {wiki} lists “December 4 (likely cancelled): Marvel Super Heroes Holiday Release: the Spider-Mania Commander deck.” That is a community listing, not a Wizards statement. Wizards has not announced the product, a new date, or a cancellation, and we are not guessing at a new date.</p>"
         "<h2>Is Spider-Mania real? What Wizards has (and hasn't) confirmed</h2>"
         "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
-        f"<tr><td>Official announcement of a Spider-Mania Commander deck</td><td>None found</td><td>No match on magic.wizards.com as of {ZETA_SPM_CHECKED}</td></tr>"
+        f"<tr><td>Official announcement of a Spider-Mania Commander deck</td><td>None found</td><td>No match on magic.wizards.com as of {SPM_CHECKED}</td></tr>"
         f"<tr><td>Product name “Spider-Mania”</td><td>Leak / rumor</td><td>@MTGOSalseo on X, reported by {poly} and {gamer}</td></tr>"
-        f"<tr><td>Release date Dec 4, 2026</td><td>Leak; listed as tentative</td><td>Same leak; {wiki} upcoming events (tentative)</td></tr>"
+        f"<tr><td>Release date Dec 4, 2026</td><td>Leak; listed as likely cancelled</td><td>{wiki} upcoming events: “December 4 (likely cancelled)”</td></tr>"
         f"<tr><td>Commanders, colors, card counts, Collector’s Edition</td><td>Leak / rumor</td><td>Same press reports of the leak</td></tr>"
         f"<tr><td>MSRP</td><td>Not in the leak; not announced</td><td>{gamer}: no price is listed in the leak</td></tr>"
         "<tr><td>Preorder or retailer ship date</td><td>None published</td><td>—</td></tr>"
@@ -1324,12 +1327,17 @@ def spider_mania_expand(r):
     deepen = (
         "<h2>Will it arrive by Christmas?</h2>"
         "<p>Unknown. Wizards has not announced the product, and no retailer has published a ship date that we can cite. Do not count on it as a Christmas gift.</p>"
+        f"<p>Wanting a Spider-Man deck for Christmas? Check what is actually orderable in <a href=\"{BASE}/guides/mtg-releases-fall-holiday-2026.html\">our fall/holiday 2026 guide</a>.</p>"
         "<p>Related: " + ", ".join(rel_bits) + ".</p>")
     faqs = [
         ("Is the Spider-Mania Commander deck real?",
-         f"It is unconfirmed. Wizards has not announced it. A leak first posted by @MTGOSalseo on X, and reported by {poly} and {gamer}, describes the deck; {wiki} lists a tentative Dec 4, 2026 date. Last checked {ZETA_SPM_CHECKED}."),
+         f"It is unconfirmed. Wizards has not announced it. A leak first posted by @MTGOSalseo on X, and reported by {poly} and {gamer}, describes the deck; {wiki} now lists the leaked Dec 4, 2026 date as likely cancelled. Last checked {SPM_CHECKED}."),
         ("When does the Spider-Man Commander deck come out?",
-         f"The leaked date is Dec 4, 2026. Wizards has not confirmed a release date. Sources: {poly}, {gamer}; {wiki} marks the date as tentative."),
+         f"Not Dec 4 as far as we can tell: that leaked date is listed as likely cancelled on {wiki} (checked {SPM_CHECKED}), and Wizards has not confirmed any release date. Sources: {poly}, {gamer}."),
+        ("Is the Spider-Mania Commander deck cancelled?",
+         f"{wiki} lists the Dec 4 release as “likely cancelled” as of {SPM_CHECKED}. Wizards has not said anything either way, so treat it as unconfirmed."),
+        ("Is the Spider-Man Commander deck coming out in December?",
+         f"Probably not. Wizards has not announced it, and the only dated listing (Dec 4) is marked likely cancelled on {wiki}. Checked {SPM_CHECKED}."),
         ("How much will Spider-Mania cost?",
          f"Wizards has not listed an MSRP, and {gamer} says no price appears in the leak. TheGamer noted that Universes Beyond precons typically cost about $74.99 regular / $159.99 Collector’s Edition; that is not a Spider-Mania price. This page keeps the price as TBA."),
         ("Who are the Spider-Mania commanders?",
