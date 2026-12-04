@@ -56,10 +56,13 @@ def amazon_dp(asin):
     return "https://www.amazon.com/dp/" + urllib.parse.quote(asin) + "?tag=" + AMAZON_TAG
 def amz_a(asin, label):
     return f'<a href="{E(amazon_dp(asin))}" rel="sponsored nofollow noopener" target="_blank">{E(label)}</a>'
-def amz_btn(r):
-    u = amazon(r)
+def amz_btn(r, href=None):
+    u = href if href is not None else amazon(r)
     if not u: return ""
     label = "Buy on Amazon" if r["release_date"] <= today and not r.get("delayed") else "Pre-order on Amazon"
+    # In-page anchors stay on this page; they are not affiliate outbound links.
+    if u.startswith("#"):
+        return f'<p><a class=amz href="{E(u)}">{label}</a></p>'
     return f'<p><a class=amz href="{E(u)}" rel="sponsored nofollow noopener" target="_blank">{label}</a></p>'
 TODAY = datetime.date.fromisoformat(os.environ["BUILD_DATE"]) if os.environ.get("BUILD_DATE") else datetime.date.today()  # BUILD_DATE: testing only
 today = TODAY.isoformat()
@@ -1189,7 +1192,7 @@ def nauctis_precons_deepen():
         "</tr>"
     )
     amazon_table = (
-        "<h2>Nauctis precons on Amazon</h2>"
+        "<h2 id=\"nauctis-precons-on-amazon\">Nauctis precons on Amazon</h2>"
         "<table><tr><th>Deck</th><th>Amazon listed?</th><th>Price shown</th><th>Checked</th></tr>"
         + "".join(amz_rows)
         + "</table>"
@@ -1641,8 +1644,11 @@ for r in data:
         y27 = ""
     crumbs = f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> › {(f'<a href="{BASE}/secret-lair.html">Secret Lair</a>' if r["type"] == "Secret Lair" else E(r["type"]))} › {E(sn)}</nav>{hubl}'
     desc = r.get("meta_desc") or f"{sn} release date: {nice_date(r)}. " + r["note"]
+    # Nauctis Commander: the 4-deck bundle ASIN is currently unavailable, so the main
+    # button jumps to the in-page Amazon status table instead of a dead /dp/ link.
+    cta_btn = amz_btn(r, href="#nauctis-precons-on-amazon") if r["slug"] == "nauctis-commander" else amz_btn(r)
     page(title_for(r), desc,
-         f'{crumbs}<span class=t>{E(r["type"])}</span><h1>{E(display_name(r))}</h1><p><b>Release:</b> {nice_date(r)} ({E(r["status"])}){f" · <b>Prerelease:</b> {E(r['prerelease'])}" if r.get("prerelease") else ""}{" · <b>Sold out</b> at the official store" if r.get("sold_out") else ""}{" · <b>Delayed</b>: stock may arrive after this date" if r.get("delayed") else ""}</p>{win}{nau_intro}{lead_html}<h2>Price</h2>{ptab}{sv_html}{contents}{facts}{nau_body}{mid_html}<h2>Buy or skip?</h2><p>{E(r["note"])}{(" " + E(r["buy_guide_intro"])) if r.get("buy_guide_intro") else ""}</p>{("<ul>" + "".join(f"<li><b>{E(k)}:</b> {E(v)}</li>" for k, v in r["buy_guide"]) + "</ul>") if r.get("buy_guide") else ""}{pre_html}{f"<p><i>{E(r['preorder_call'])}</i></p>" if r.get("preorder_call") else ""}{("<p>Other Commander decks coming in 2027: " + ", ".join(plink(x, x["name"]) + f" ({nice_date(x)})" for x in h_cmd27 if x is not r) + ".</p>") if r.get("preorder_call") and r in h_cmd27 else ""}{deepen_html}<p><a href="{tcg(r.get("tcg_query") or r["name"])}" rel="sponsored nofollow">Check prices on TCGplayer</a></p>{amz_btn(r)}<p class=disc><small>{DISCLOSURE_HTML}</small></p>{tinfo}{howto}{relhtml}{y27}{faqhtml}<p><small>Source: <a href="{E(r["source"])}">{E(r["source"])}</a></small></p>{fsrc}{checked(r, with_sources=False)}<p><small>Last updated: {tdate()}</small></p>{FORM}',
+         f'{crumbs}<span class=t>{E(r["type"])}</span><h1>{E(display_name(r))}</h1><p><b>Release:</b> {nice_date(r)} ({E(r["status"])}){f" · <b>Prerelease:</b> {E(r['prerelease'])}" if r.get("prerelease") else ""}{" · <b>Sold out</b> at the official store" if r.get("sold_out") else ""}{" · <b>Delayed</b>: stock may arrive after this date" if r.get("delayed") else ""}</p>{win}{nau_intro}{lead_html}<h2>Price</h2>{ptab}{sv_html}{contents}{facts}{nau_body}{mid_html}<h2>Buy or skip?</h2><p>{E(r["note"])}{(" " + E(r["buy_guide_intro"])) if r.get("buy_guide_intro") else ""}</p>{("<ul>" + "".join(f"<li><b>{E(k)}:</b> {E(v)}</li>" for k, v in r["buy_guide"]) + "</ul>") if r.get("buy_guide") else ""}{pre_html}{f"<p><i>{E(r['preorder_call'])}</i></p>" if r.get("preorder_call") else ""}{("<p>Other Commander decks coming in 2027: " + ", ".join(plink(x, x["name"]) + f" ({nice_date(x)})" for x in h_cmd27 if x is not r) + ".</p>") if r.get("preorder_call") and r in h_cmd27 else ""}{deepen_html}<p><a href="{tcg(r.get("tcg_query") or r["name"])}" rel="sponsored nofollow">Check prices on TCGplayer</a></p>{cta_btn}<p class=disc><small>{DISCLOSURE_HTML}</small></p>{tinfo}{howto}{relhtml}{y27}{faqhtml}<p><small>Source: <a href="{E(r["source"])}">{E(r["source"])}</a></small></p>{fsrc}{checked(r, with_sources=False)}<p><small>Last updated: {tdate()}</small></p>{FORM}',
          f"p/{r['slug']}.html", main_ld + phasers_ld + [bc], noindex=bool(r.get("placeholder")), og=(card[1], 1200, 630) if card else None)
     if r["slug"] == PHASERS_SLUG: _assert_phasers_page(os.path.join("dist", f"p/{r['slug']}.html"))
     if r["slug"] == EL_SLUG: _assert_extra_life_page(os.path.join("dist", f"p/{r['slug']}.html"))
@@ -1677,6 +1683,11 @@ for r in data:
                     raise SystemExit("nauctis-commander is missing: " + needle)
             if "Zekes" in _cmd_html:
                 raise SystemExit("nauctis-commander must not invent unlisted commanders")
+            _amz = re.search(r'<a class=amz href="([^"]*)"', _cmd_html)
+            if not _amz or _amz.group(1) != "#nauctis-precons-on-amazon":
+                raise SystemExit("nauctis-commander main Amazon button must point at #nauctis-precons-on-amazon, got " + repr(_amz.group(1) if _amz else None))
+            if 'id="nauctis-precons-on-amazon"' not in _cmd_html:
+                raise SystemExit("nauctis-commander is missing the Amazon table anchor id")
         if r["slug"] == "star-trek-commander":
             if "may ship or arrive after Nov 13" not in _cmd_html:
                 raise SystemExit("Star Trek Commander page is missing the may-ship-late note")
