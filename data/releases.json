@@ -830,7 +830,7 @@
     "name": "Nauctis Commander Decks (4)",
     "type": "Commander Precon",
     "release_date": "2027-02-05",
-    "window": "Wizards listed preorders on Nov 13, 2026; each deck also has a $79.99 Premium Edition. On Nov 24, 2026, Amazon.com listed each regular deck at $49.99; the four-deck regular bundle listing was unavailable.",
+    "window": "Wizards listed preorders on Nov 13, 2026; each deck also has a $79.99 Premium Edition. On Dec 4, 2026, Amazon.com listed Merfolk Regiment at $59.99 (above the $49.99 MSRP) and the other three regular decks at $49.99; the four-deck regular bundle listing was currently unavailable, with no price",
     "source": "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm",
     "note": "Four decks: Merfolk Regiment, Terrors of the Abyss, Blood in the Water, and Seal the Deal, at $49.99 MSRP each ($79.99 all-foil Premium Edition). Official Amazon listings name one commander per deck; the second commander, colors and full decklists are still TBA. Wait for lists.",
     "status": "confirmed",
@@ -851,19 +851,17 @@
       "Blood in the Water",
       "Seal the Deal"
     ],
-    "last_checked": "2026-11-24",
+    "last_checked": "2026-12-04",
     "preorder_call": "This is a preorder-stage page: the four decks are Merfolk Regiment, Terrors of the Abyss, Blood in the Water, and Seal the Deal, at $49.99 MSRP each or $79.99 for the Premium Edition. Official Amazon listings name one commander per deck (Captain Hanno Corolean, The Noble Serpent, Shredmouth, and Gallorte); each deck also has a second foil mythic commander who has not been named yet. Full decklists and colors are still TBA, so there is no buy verdict and preordering still means buying without the lists. Wait for lists. We'll make the call once the lists are out.",
     "meta_desc": "Nauctis precons (Feb 5, 2027): Merfolk Regiment, Terrors of the Abyss, Blood in the Water, Seal the Deal. $49.99 each, $79.99 Premium Edition. Wait for lists.",
     "amazon_asin": "B0HNV3M7YV",
     "amazon_evidence": {
       "asin": "B0HNV3M7YV",
       "amazon_title": "Magic: The Gathering Nauctis: The Sunken Realm Commander Deck Bundle | Includes All 4 Decks (Merfolk Regiment, Terrors of the Abyss, Blood in the Water, Seal the Deal)",
-      "seller": "Ships from and sold by Amazon.com (checked 2026-11-16), pre-order at $199.96 (4 x $49.99).",
-      "price_seen_usd": [
-        199.96
-      ],
-      "checked": "2026-11-16",
-      "match_reason": "Pre-order for the Feb 5, 2027 release, matching our release_date. Amazon title reads Includes All 4 Decks (Merfolk Regiment, Terrors of the Abyss, Blood in the Water, Seal the Deal), which are the four regular deck names stored on this entry, at $49.99 MSRP each. Regular 4-deck bundle at the observed pre-order of $199.96 (4 x $49.99), not the Premium Edition (ASIN B0HNTSD5DQ). It stands in as the single Amazon link for this four-deck release, same approach as the Star Trek and Darkhold Destiny Commander Deck Bundles."
+      "seller": "Currently unavailable on Amazon.com (checked 2026-12-04); no price shown. Previously ships from and sold by Amazon.com (checked 2026-11-16).",
+      "price_seen_usd": [],
+      "checked": "2026-12-04",
+      "match_reason": "Pre-order listing for the Feb 5, 2027 release, matching our release_date. Amazon title reads Includes All 4 Decks (Merfolk Regiment, Terrors of the Abyss, Blood in the Water, Seal the Deal), which are the four regular deck names stored on this entry. On 2026-12-04 the listing was currently unavailable, with no price (do not invent one). It stands in as the single Amazon link for this four-deck release, same approach as the Star Trek and Darkhold Destiny Commander Deck Bundles."
     },
     "inside_source": "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm",
     "inside": [
