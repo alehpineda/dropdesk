@@ -2409,7 +2409,7 @@ NAU_PRODUCTS = [
  ("Commander Deck (each)", fmt({"usd": _n_cmd}), "Four decks. Ready-to-play 100 cards: 2 traditional foil new-to-Magic commanders (face and featured), 98 non-foil cards including 10 new-to-Magic cards, 10 tokens, deck box."),
  ("Premium Edition Commander Deck (each)", fmt({"usd": _n_pe}), "The same four decks with all 100 cards in traditional foil (borderless commanders) and foil-front tokens."),
 ]
-_n_math = [("Booster Pack box", f"30 × {fmt({'usd': _n_bp})} = {fmt({'usd': _n_bbox})} at pack MSRP. Wizards lists no box MSRP; this is arithmetic."),
+_n_math = [("Booster Pack box", f"30 × {fmt({'usd': _n_bp})} = {fmt({'usd': _n_bbox})} at pack MSRP. Wizards lists no box MSRP; this is arithmetic. TCGplayer market price for the presale Booster Display was $142.55 on Dec 4, 2026, about {round(100*(1-142.55/_n_bbox))}% under that pack math."),
            ("Collector Booster box", f"12 × {fmt({'usd': _n_cb})} = {fmt({'usd': _n_cbox})} at pack MSRP. Wizards lists no box MSRP; this is arithmetic."),
            ("Bundle", f"9 Booster Packs are {fmt({'usd': 9*_n_bp})} at MSRP, so the {fmt({'usd': _n_bun})} Bundle adds the lands, foil promo, die and box for about {fmt({'usd': _n_bun - 9*_n_bp})}."),
            ("Draft Night", f"12 Booster Packs plus 1 Collector Booster are {fmt({'usd': 12*_n_bp + _n_cb})} at MSRP; Draft Night is {fmt({'usd': _n_dn})} and adds 90 lands and tokens."),
