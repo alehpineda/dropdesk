@@ -59,7 +59,7 @@ def amz_a(asin, label):
 def amz_btn(r, href=None):
     u = href if href is not None else amazon(r)
     if not u: return ""
-    label = "Buy on Amazon" if r["release_date"] <= today and not r.get("delayed") else "Pre-order on Amazon"
+    label = "Buy on Amazon" if released(r) else "Check Amazon" if r.get("status") == "unconfirmed" and dated(r) and r["release_date"] <= today else "Pre-order on Amazon"
     # In-page anchors stay on this page; they are not affiliate outbound links.
     if u.startswith("#"):
         return f'<p><a class=amz href="{E(u)}">{label}</a></p>'
@@ -112,6 +112,8 @@ def is_up(r): return r["release_date"] >= today or bool(r.get("delayed"))  # TBA
 OG_IMAGE = f"{SITE_URL}/og.png"
 MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 def dated(r): return r["release_date"][:4].isdigit()
+def released(r):  # out at retail: date passed, not delayed, and the date is confirmed (an "unconfirmed" leaked date passing proves nothing)
+    return dated(r) and r["release_date"] <= today and not r.get("delayed") and r.get("status") != "unconfirmed"
 def mon_yyyy(r): return f"{MON[int(r['release_date'][5:7])-1]} {r['release_date'][:4]}" if dated(r) else "Date TBA"
 def nice_date(r):
     if not dated(r): return "TBA"
@@ -1529,7 +1531,7 @@ for r in data:
         tinfo = "<h2>Is Mood Swings a Magic Secret Lair drop?</h2><p>No. Mood Swings is a Mark Rosewater prototype trading card game sold in the Secret Lair Chaos Vault. It is not a Magic: The Gathering Secret Lair drop and contains no Magic cards.</p>"
     else:
         ti = TYPE_INFO.get(r["type"]); tinfo = f"<h2>{E(ti[0])}</h2><p>{E(ti[1])}</p>" if ti else ""
-    howto = f"<h2>{HOWTO[0]}</h2><p>{E(HOWTO[1])}</p>" if not r.get("placeholder") and (not dated(r) or r["release_date"] > today or r.get("delayed")) else ""
+    howto = f"<h2>{HOWTO[0]}</h2><p>{E(HOWTO[1])}</p>" if not r.get("placeholder") and not released(r) else ""
     rel = related(r)
     relhtml = "<h2>Related releases</h2><ul>" + "".join(f'<li><a href="{BASE}/p/{x["slug"]}.html">{E(display_name(x))}</a> — {nice_date(x)}</li>' for x in rel) + "</ul>"
     _sl_sale = r["type"] == "Secret Lair" and not r.get("retail")  # a Secret Lair date is a sale date, not a release/ship date
@@ -1602,7 +1604,7 @@ for r in data:
         avail = {"now": "https://schema.org/InStock", "past": "https://schema.org/Discontinued"}.get(b, "https://schema.org/OutOfStock")  # not on sale yet: no preorders
         odesc = "Official Wizards of the Coast price at MagicSecretLair.com (limited-time sale). MTG Drops does not sell this product."
     else:
-        avail = "https://schema.org/InStock" if dated(r) and r["release_date"] <= today else "https://schema.org/PreOrder"
+        avail = "https://schema.org/InStock" if released(r) else "https://schema.org/PreOrder"
         odesc = "Wizards of the Coast MSRP; sold by game stores and other retailers. MTG Drops does not sell this product."
     # Stock flags from releases.json (sourced in field_sources / notes): sold out at the official store, or delayed after its
     # announced date (still orderable ahead of arrival, so PreOrder: it is not on shelves yet).
