@@ -463,7 +463,7 @@
     "name": "Secret Lair Drop Series: Marvel: Doomsdrop",
     "type": "Secret Lair",
     "release_date": "2026-12-16",
-    "window": "Arrives Dec 16, 2026, per Secret Lair's official X account (Dec 1, 2026 post). Sale time, prices and card list are not announced yet",
+    "window": "Arrives Dec 16, 2026, per Secret Lair's official X account (Dec 1, 2026 post). Sale time, prices and card list are not announced yet as of Dec 5, 2026",
     "source": "https://x.com/MTGSecretLair/status/2127809953536548925",
     "note": "Doctor Doom-focused Secret Lair drop with other Marvel guests (teased at NYCC 2026, Marvel's Oct 9 announcement). Secret Lair's official X account says Doomsdrop arrives Dec 16, 2026; no sale time, price or card list yet, so wait until the contents are revealed.",
     "status": "confirmed",
@@ -471,10 +471,10 @@
     "field_sources": {
       "release_date": "https://x.com/MTGSecretLair/status/2127809953536548925",
       "announcement": "https://www.marvel.com/articles/culture-lifestyle/magic-the-gathering-marvel-darkhold-destiny-original-story-tie-in-comic",
-      "storefront listing (Coming Soon)": "https://secretlair.wizards.com/us/en/"
+      "store Get Notified slide": "https://secretlair.wizards.com/us/#doomsdrop"
     },
     "verdict": "wait",
-    "last_checked": "2026-12-03"
+    "last_checked": "2026-12-05"
   },
   {
     "slug": "star-trek",
@@ -671,9 +671,9 @@
     "type": "Commander Precon",
     "universe": "Marvel",
     "release_date": "2026-12-04",
-    "window": "Leaked for Dec 4, 2026; Wizards has not confirmed a date or the product; mtg.wiki now lists it as likely cancelled (Dec 2, 2026)",
+    "window": "The leaked Dec 4, 2026 date passed with no official announcement or release. Wizards has not announced the product or a date. mtg.wiki's upcoming-events list no longer includes it (checked Dec 5, 2026); it previously listed Dec 4 as likely cancelled (Dec 2, 2026)",
     "source": "https://mtg.wiki/page/Template:Upcoming_events",
-    "note": "Wizards has not announced this product. A Dec 4, 2026 date and other details come from a leak first posted by @MTGOSalseo on X and reported by Polygon and TheGamer; mtg.wiki lists the date as tentative and, as of Dec 2, 2026, marks Dec 4 as \"likely cancelled.\" Wait for an official reveal.",
+    "note": "Wizards has not announced this product. A Dec 4, 2026 date and other details came from a leak first posted by @MTGOSalseo on X and reported by Polygon and TheGamer. That leaked date passed with no official announcement or release. mtg.wiki's upcoming-events list no longer includes it (checked Dec 5, 2026); it previously marked Dec 4 as \"likely cancelled\" (Dec 2, 2026). Wait for an official reveal.",
     "status": "unconfirmed",
     "amazon_query": "Spider-Mania Commander Deck MTG",
     "short_name": "Spider-Mania Commander Deck",
@@ -684,7 +684,7 @@
       "leak coverage (Polygon, Sep 25, 2026)": "https://www.polygon.com/magic-mtg-spider-man-commander-deck-christmas/",
       "leak coverage (TheGamer, Sep 28, 2026)": "https://www.thegamer.com/magic-the-gathering-spider-man-commander-deck-leak/"
     },
-    "last_checked": "2026-12-03",
+    "last_checked": "2026-12-05",
     "singles_value": "No official decklist or MSRP yet — the product is still only a leak — so we can't compare singles value to a box price."
   },
   {

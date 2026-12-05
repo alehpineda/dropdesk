@@ -1307,7 +1307,7 @@ SPM_WIKI = "https://mtg.wiki/page/Template:Upcoming_events"
 SPM_POLYGON = "https://www.polygon.com/magic-mtg-spider-man-commander-deck-christmas/"
 SPM_GAMER = "https://www.thegamer.com/magic-the-gathering-spider-man-commander-deck-leak/"
 ZETA_SPM_CHECKED = "Nov 24, 2026"
-SPM_CHECKED = "Dec 3, 2026"
+SPM_CHECKED = "Dec 5, 2026"
 
 def zeta_expand(r):
     ann, upd, pau = phasers_link(ZETA_ANN, "Sep 1, 2026 announcement"), phasers_link(ZETA_UPDATE, "Oct 1, 2026 update"), phasers_link(ZETA_PAUPER, "On The Zeta Set in Pauper")
@@ -1359,16 +1359,17 @@ def spider_mania_expand(r):
     poly, gamer, wiki = phasers_link(SPM_POLYGON, "Polygon (Sep 25, 2026)"), phasers_link(SPM_GAMER, "TheGamer (Sep 28, 2026)"), phasers_link(SPM_WIKI, "mtg.wiki")
     lead = (
         f"<p><b>Quick answer (checked {SPM_CHECKED}):</b> Wizards of the Coast has not officially announced a Spider-Mania Commander deck. "
-        f"A leak, first posted by @MTGOSalseo on X and reported by {poly} and {gamer}, gave a date of Dec 4, 2026, but {wiki}'s upcoming-events list now reads “December 4 (likely cancelled)”. Do not expect it in stores on Dec 4. "
+        f"A leak, first posted by @MTGOSalseo on X and reported by {poly} and {gamer}, gave a date of Dec 4, 2026. That leaked date passed with no official announcement or release. "
+        f"As of {SPM_CHECKED}, {wiki}'s upcoming-events list no longer includes Spider-Mania or the Dec 4 date; it previously read “December 4 (likely cancelled)” (as of Dec 2, 2026). "
         f"Treat every detail below as unconfirmed until Wizards publishes it.</p>")
     mid = (
         "<h2>Is Spider-Mania cancelled?</h2>"
-        f"<p>As of {SPM_CHECKED}, {wiki} lists “December 4 (likely cancelled): Marvel Super Heroes Holiday Release: the Spider-Mania Commander deck.” That is a community listing, not a Wizards statement. Wizards has not announced the product, a new date, or a cancellation, and we are not guessing at a new date.</p>"
+        f"<p>The leaked Dec 4, 2026 date passed with no official announcement or release. As of {SPM_CHECKED}, {wiki}'s upcoming-events list no longer includes the product or that date. It previously listed “December 4 (likely cancelled): Marvel Super Heroes Holiday Release: the Spider-Mania Commander deck” (Dec 2, 2026). That was a community listing, not a Wizards statement. Wizards has not announced the product, a new date, or a cancellation, and we are not guessing at a new date.</p>"
         "<h2>Is Spider-Mania real? What Wizards has (and hasn't) confirmed</h2>"
         "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
-        f"<tr><td>Official announcement of a Spider-Mania Commander deck</td><td>None found</td><td>No match on magic.wizards.com as of {SPM_CHECKED}</td></tr>"
+        f"<tr><td>Official announcement of a Spider-Mania Commander deck</td><td>None found</td><td>No official announcement as of {SPM_CHECKED}</td></tr>"
         f"<tr><td>Product name “Spider-Mania”</td><td>Leak / rumor</td><td>@MTGOSalseo on X, reported by {poly} and {gamer}</td></tr>"
-        f"<tr><td>Release date Dec 4, 2026</td><td>Leak; listed as likely cancelled</td><td>{wiki} upcoming events: “December 4 (likely cancelled)”</td></tr>"
+        f"<tr><td>Release date Dec 4, 2026</td><td>Leaked date passed with no release</td><td>{wiki} no longer lists it (checked {SPM_CHECKED}); previously “December 4 (likely cancelled)” (Dec 2, 2026)</td></tr>"
         f"<tr><td>Commanders, colors, card counts, Collector’s Edition</td><td>Leak / rumor</td><td>Same press reports of the leak</td></tr>"
         f"<tr><td>MSRP</td><td>Not in the leak; not announced</td><td>{gamer}: no price is listed in the leak</td></tr>"
         "<tr><td>Preorder or retailer ship date</td><td>None published</td><td>—</td></tr>"
@@ -1400,13 +1401,13 @@ def spider_mania_expand(r):
         "<p>Related: " + ", ".join(rel_bits) + ".</p>")
     faqs = [
         ("Is the Spider-Mania Commander deck real?",
-         f"It is unconfirmed. Wizards has not announced it. A leak first posted by @MTGOSalseo on X, and reported by {poly} and {gamer}, describes the deck; {wiki} now lists the leaked Dec 4, 2026 date as likely cancelled. Last checked {SPM_CHECKED}."),
+         f"It is unconfirmed. Wizards has not announced it. A leak first posted by @MTGOSalseo on X, and reported by {poly} and {gamer}, describes the deck. The leaked Dec 4, 2026 date passed with no official announcement or release. {wiki}'s upcoming-events list no longer includes it (checked {SPM_CHECKED})."),
         ("When does the Spider-Man Commander deck come out?",
-         f"Not Dec 4 as far as we can tell: that leaked date is listed as likely cancelled on {wiki} (checked {SPM_CHECKED}), and Wizards has not confirmed any release date. Sources: {poly}, {gamer}."),
+         f"The leaked Dec 4, 2026 date passed with no official announcement or release. Wizards has not confirmed any release date. {wiki} no longer lists the date (checked {SPM_CHECKED}). Sources: {poly}, {gamer}."),
         ("Is the Spider-Mania Commander deck cancelled?",
-         f"{wiki} lists the Dec 4 release as “likely cancelled” as of {SPM_CHECKED}. Wizards has not said anything either way, so treat it as unconfirmed."),
+         f"The leaked Dec 4 date passed with no release. {wiki} no longer lists the product (checked {SPM_CHECKED}); it previously marked Dec 4 as “likely cancelled” (Dec 2, 2026). Wizards has not said anything either way, so treat it as unconfirmed."),
         ("Is the Spider-Man Commander deck coming out in December?",
-         f"Probably not. Wizards has not announced it, and the only dated listing (Dec 4) is marked likely cancelled on {wiki}. Checked {SPM_CHECKED}."),
+         f"There is no official December release. The only dated listing was Dec 4, and that leaked date passed with no announcement or release. {wiki} no longer lists it (checked {SPM_CHECKED})."),
         ("How much will Spider-Mania cost?",
          f"Wizards has not listed an MSRP, and {gamer} says no price appears in the leak. TheGamer noted that Universes Beyond precons typically cost about $74.99 regular / $159.99 Collector’s Edition; that is not a Spider-Mania price. This page keeps the price as TBA."),
         ("Who are the Spider-Mania commanders?",
@@ -1417,6 +1418,58 @@ def spider_mania_expand(r):
          "No official preorder is up. Wizards has not announced the product, so there is nothing official to preorder yet."),
         (f"Should I buy {short_name(r)}?", E(r["note"])),
         ("Is Commander also called EDH?", "Yes. Commander is also called EDH."),
+    ]
+    return lead, mid, deepen, faqs
+
+
+DOOMSDROP_SLUG = "secret-lair-marvel-doomsdrop"
+DOOMSDROP_X = "https://x.com/MTGSecretLair/status/2127809953536548925"
+DOOMSDROP_STORE = "https://secretlair.wizards.com/us/#doomsdrop"
+DOOMSDROP_MARVEL = "https://www.marvel.com/articles/culture-lifestyle/magic-the-gathering-marvel-darkhold-destiny-original-story-tie-in-comic"
+DOOMSDROP_CHECKED = "Dec 5, 2026"
+
+def doomsdrop_expand(r):
+    """Dec 16 sale expansion. Official facts only: the Dec 1 @MTGSecretLair post and the Dec 5 store check. No invented time, price, card list, or Christmas delivery."""
+    xpost = phasers_link(DOOMSDROP_X, "Secret Lair's official X account (Dec 1, 2026)")
+    store = phasers_link(DOOMSDROP_STORE, "GET NOTIFIED on the official Secret Lair store")
+    store_home = phasers_link(SL_STORE, "MagicSecretLair.com")
+    marvel = phasers_link(DOOMSDROP_MARVEL, "Marvel's Oct 9, 2026 announcement")
+    hub = f'<a href="{BASE}/secret-lair.html">Secret Lair hub</a>'
+    lead = (
+        f"<p><b>Quick answer (checked {DOOMSDROP_CHECKED}):</b> Marvel: Doomsdrop is a Doctor Doom Secret Lair drop arriving Dec 16, 2026, per {xpost}. "
+        f"Sale time, prices, and the card list are not announced as of {DOOMSDROP_CHECKED}. "
+        f"A Dec 5 check of the official store showed only a Doomsdrop hero slide with a GET NOTIFIED button (no date, sale time, prices, or card list), "
+        "and a check of Wizards news that day found no article listing those details.</p>")
+    mid = (
+        "<h2>Doomsdrop release date and sale time</h2>"
+        f"<p>The sale date is Dec 16, 2026, per {xpost}. The sale start time is TBA as of {DOOMSDROP_CHECKED}: the Dec 1 post does not name an hour, and the official store slide showed no time on that check.</p>"
+        "<h2>What's in Doomsdrop</h2>"
+        f"<p>Official details are still thin. {marvel} and the NYCC 2026 tease describe a Doctor Doom-focused Secret Lair drop with other Marvel guests. "
+        f"As of {DOOMSDROP_CHECKED}, Wizards has not revealed a card list, and the official store slide lists no cards. The card list is TBA. This page will update when Wizards reveals it.</p>"
+        "<h2>How to buy Doomsdrop</h2>"
+        f"<p>Doomsdrop will be sold at {store_home}. As of {DOOMSDROP_CHECKED}, the store is not taking orders for it: the only official action is {store} on the #doomsdrop hero slide. There is no live buy link or price to list.</p>"
+        "<ul>"
+        f"<li>Open {store_home} and use GET NOTIFIED on the Doomsdrop slide so you get the official sale alert.</li>"
+        "<li>Have a Wizards account ready, with shipping and payment saved, before Dec 16.</li>"
+        "<li>Secret Lair drops are usually limited and are not restocked once they sell out or the sale ends.</li>"
+        "</ul>")
+    deepen = (
+        "<h2>Will Doomsdrop arrive by Christmas?</h2>"
+        f"<p>Wizards has not published a shipping window for Doomsdrop. The sale is Dec 16, 2026, so any shipping would start after the sale. Christmas arrival is not confirmed. Do not count on it as a Christmas gift. For how Secret Lair shipping is usually listed, see the {hub} (it cites Wizards' official shipping-status page).</p>")
+    faqs = [
+        ("When does the Doomsdrop Secret Lair come out?",
+         f"Dec 16, 2026, per {xpost}. Sale time is TBA as of {DOOMSDROP_CHECKED}."),
+        ("What time does Doomsdrop go on sale?",
+         f"TBA as of {DOOMSDROP_CHECKED}. The official Dec 1 post names the Dec 16 date only, and the official store slide showed no start time on that check."),
+        ("What cards are in Doomsdrop?",
+         f"The card list is TBA as of {DOOMSDROP_CHECKED}. {marvel} describes a Doctor Doom-focused drop with other Marvel guests, but Wizards has not revealed the cards. This page will update when official spoilers land."),
+        ("How much is the Doomsdrop Secret Lair?",
+         f"Pricing has not been announced yet (TBA as of {DOOMSDROP_CHECKED}). The official store slide showed no price."),
+        ("Will Doomsdrop ship before Christmas?",
+         f"Wizards has not published a shipping window for this drop. The sale is Dec 16, 2026, so shipping would be after the sale. Christmas arrival is not confirmed."),
+        ("Is Doomsdrop a Doctor Doom Secret Lair?",
+         f"Yes. It is a Doctor Doom-focused Secret Lair drop, with other Marvel guests, per {marvel} and the NYCC 2026 tease."),
+        (f"Should I buy {short_name(r)}?", E(r["note"])),
     ]
     return lead, mid, deepen, faqs
 
@@ -1525,6 +1578,42 @@ def _assert_arrakis_page(path):
     if not bop or any(a != "https://schema.org/InStock" for a in bop):
         raise SystemExit("Balance of Power Offers must stay InStock, got " + repr(bop))
 
+
+def _assert_doomsdrop_page(path):
+    html_text = open(path).read()
+    title = html.unescape(re.search(r"<title>(.*?)</title>", html_text).group(1))
+    if title != "Marvel: Doomsdrop Secret Lair Release Date | MTG Drops":
+        raise SystemExit("Doomsdrop title changed: " + title)
+    desc = re.search(r'<meta name=description content="([^"]*)"', html_text).group(1)
+    if not html.unescape(desc).startswith("Marvel: Doomsdrop Secret Lair release date: Dec 16, 2026. Doctor Doom-focused"):
+        raise SystemExit("Doomsdrop meta description changed: " + desc)
+    needles = [
+        "Quick answer (checked Dec 5, 2026)",
+        "Doomsdrop release date and sale time",
+        "What's in Doomsdrop",
+        "How to buy Doomsdrop",
+        "Will Doomsdrop arrive by Christmas?",
+        "GET NOTIFIED",
+        "TBA as of Dec 5, 2026",
+        "Christmas arrival is not confirmed",
+        "When does the Doomsdrop Secret Lair come out?",
+        "What time does Doomsdrop go on sale?",
+        "What cards are in Doomsdrop?",
+        "How much is the Doomsdrop Secret Lair?",
+        "Will Doomsdrop ship before Christmas?",
+        "Is Doomsdrop a Doctor Doom Secret Lair?",
+        "2127809953536548925",
+        "secretlair.wizards.com/us/#doomsdrop",
+        "wait until the contents are revealed",
+    ]
+    missing = [n for n in needles if n not in html_text]
+    if missing:
+        raise SystemExit("Doomsdrop page is missing: " + "; ".join(missing))
+    for banned in ("$29.99", "$39.99", "Buy on Amazon", "arrives by Christmas", "will arrive by Christmas", "9 a.m. PT"):
+        if banned in html_text:
+            raise SystemExit("Doomsdrop page has banned wording: " + banned)
+    _assert_faq_match(html_text, "<h2>FAQ</h2>")
+
 for r in data:
     sn = short_name(r); pu = f"{SITE_URL}/p/{r['slug']}.html"
     win = f"<p><b>Window:</b> {E(r['window'])}</p>" if r.get("window") else ""
@@ -1594,6 +1683,11 @@ for r in data:
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
     elif r["slug"] == "spider-mania-commander":
         lead_html, mid_html, deepen_html, shown = spider_mania_expand(r)
+        faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
+        phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
+    elif r["slug"] == DOOMSDROP_SLUG:
+        lead_html, mid_html, deepen_html, shown = doomsdrop_expand(r)
         faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
         phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
@@ -1676,6 +1770,15 @@ for r in data:
     if r["slug"] == PHASERS_SLUG: _assert_phasers_page(os.path.join("dist", f"p/{r['slug']}.html"))
     if r["slug"] == EL_SLUG: _assert_extra_life_page(os.path.join("dist", f"p/{r['slug']}.html"))
     if r["slug"] == ARRAKIS_SLUG: _assert_arrakis_page(os.path.join("dist", f"p/{r['slug']}.html"))
+    if r["slug"] == DOOMSDROP_SLUG: _assert_doomsdrop_page(os.path.join("dist", f"p/{r['slug']}.html"))
+    if r["slug"] == "spider-mania-commander":
+        _spm_html = open(os.path.join("dist", f"p/{r['slug']}.html")).read()
+        if "passed with no official announcement or release" not in _spm_html:
+            raise SystemExit("spider-mania-commander is missing the Dec 4 date-passed line")
+        if "Do not expect it in stores on Dec 4" in _spm_html:
+            raise SystemExit("spider-mania-commander still treats Dec 4 as a future store date")
+        if "Wait for an official reveal" not in _spm_html:
+            raise SystemExit("spider-mania-commander verdict must stay Wait")
     if r["slug"] == "countdown-kit-marvels-history-of-heroes":
         _kit_html = open(os.path.join("dist", f"p/{r['slug']}.html")).read()
         if "#black-friday-2026" not in _kit_html or "Black Friday 2026: buy now or wait" not in _kit_html:
