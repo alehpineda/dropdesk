@@ -256,9 +256,9 @@ h_sold = [r for r in public if r.get("sold_out")]
 # Verdict phrases are the ones already in each release's note (no new verdicts).
 SL_NEXT_CHECKED = "2026-11-24"  # date the curated next-drop facts below were re-checked against their release entries
 SL_NEXT_COPY = {
-    "secret-lair-my-arrakis-my-superdrop": dict(win=("9 AM PT", "pre-queue from 8 AM PT", "while supplies last"), anchor="Mixed — Spice is the reprint-value buy",
-        time="9 AM PT / 11 AM CT", home_time="9 AM PT / 11 AM CT, pre-queue from 8 AM PT", extra=" (while supplies last; the pre-queue opens at 8 a.m. PT)", lead="Mixed — Spice is the reprint-value buy; wait on non-foil Balance of Power and Deserts of Arrakis for WPN stores; foil editions and the bundle are collector calls.",
-        after="mixed: Spice is the reprint-value buy; wait on the non-foils"),
+    "secret-lair-my-arrakis-my-superdrop": dict(win=("9 AM PT", "pre-queue from 8 AM PT", "while supplies last"), anchor="Mixed — Spice is sold out at the Wizards Secret Lair store",
+        time="9 AM PT / 11 AM CT", home_time="9 AM PT / 11 AM CT, pre-queue from 8 AM PT", extra=" (while supplies last; the pre-queue opens at 8 a.m. PT)", lead="Mixed — Spice is sold out at the Wizards Secret Lair store (checked Dec 5, 2026); if you still want it, compare aftermarket prices on TCGplayer before paying over MSRP. Wait on non-foil Balance of Power and Deserts of Arrakis for WPN stores; Balance of Power is still available at the Secret Lair store. Foil editions and the bundle are collector calls.",
+        after="mixed: Spice is sold out at Wizards; wait on the non-foils; Balance of Power is still available"),
     "countdown-kit-marvels-history-of-heroes": dict(win=("9 AM PT", "limited quantity"), anchor="Wait unless you're a Marvel collector",
         time="9 AM PT", home_time="9 AM PT", extra=" (limited quantity)", lead="Wait unless you're a Marvel collector, and price out the singles.",
         after="wait unless you're a Marvel collector"),
@@ -1423,8 +1423,11 @@ def spider_mania_expand(r):
 ARRAKIS_SLUG = "secret-lair-my-arrakis-my-superdrop"
 ARRAKIS_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop"
 # Owner-approved public wording from /workspace/mtgdrops/drafts/2026-11-24-dune-verdicts.md (t187s1187).
-ARRAKIS_MIXED = ("Mixed — Spice is the reprint-value buy; wait on non-foil Balance of Power and "
-                 "Deserts of Arrakis for WPN stores; foil editions and the bundle are collector calls.")
+ARRAKIS_MIXED = ("Mixed — Spice is sold out at the Wizards Secret Lair store (checked Dec 5, 2026); "
+                 "if you still want it, compare aftermarket prices on TCGplayer before paying over MSRP. "
+                 "Wait on non-foil Balance of Power and Deserts of Arrakis for WPN stores; "
+                 "Balance of Power is still available at the Secret Lair store. "
+                 "Foil editions and the bundle are collector calls.")
 ARRAKIS_CAVEAT = ("Reprint prices are live Scryfall TCGplayer market prices (prices.usd / prices.usd_foil) "
                   "for the cheapest current paper printing of each card, pulled at 12:37 AM CT (America/Chicago) "
                   "on Nov 24, 2026. The unreleased Secret Lair printings have no Scryfall price and are left out "
@@ -1469,8 +1472,10 @@ def arrakis_deepen():
         "have current Scryfall prices of $15.90 / $18.74 foil (SLD #7104), $15.95 / $22.12 foil (SLD #1536), and "
         "$112.37 foil (SLD #695). Reliquary Tower is widely played (EDHREC: 3,092,384 decks), but a generic copy is "
         "cheap because it was just reprinted. Do not treat the promo as covering a weak cart.</p>"
-        "<p>A collector who wants both foils <b>and</b> Spice can hit the promo and free shipping at $159.97 without "
-        "the bundle, and that cart includes the only drop whose reprints currently beat list.</p>"
+        "<p>A collector who wanted both foils <b>and</b> Spice could hit the promo and free shipping at $159.97 without "
+        "the bundle, and that cart included the only drop whose reprints beat list on Nov 24. "
+        "Spice is sold out at the Wizards Secret Lair store as of Dec 5, 2026 (product 1255784), "
+        "so that official-cart math no longer applies for new Spice orders.</p>"
     )
 
 def _assert_arrakis_page(path):
@@ -1493,17 +1498,32 @@ def _assert_arrakis_page(path):
         "Buy only if you really like Dune; otherwise skip.",
         "Wait: the four reprints total $6.93",
         "Buy only if you want foil Shai-Hulud or the Dune art; otherwise skip.",
-        "Buy if you need Darksteel Forge or Revel in Riches; skip as sealed speculation.",
+        "Sold out at the Wizards Secret Lair store (checked Dec 5, 2026, product 1255784).",
         "Skip unless you already want all four editions; if you do, the bundle is the slightly better official buy.",
         "$179.96",
         "$4.97",
         "$159.97",
         "12:37 AM CT",
         "Emperor's Hutment",
+        "sold out",
     ]
     missing = [n for n in needles if n not in html_text]
     if missing:
         raise SystemExit("Arrakis page is missing: " + "; ".join(missing))
+    if "Buy if you need Darksteel Forge or Revel in Riches" in html_text:
+        raise SystemExit("Arrakis Spice buy_guide still tells people to buy from Wizards")
+    avails_by_name = {}
+    for o in _page_ld(html_text):
+        if o.get("@type") == "Product":
+            for off in (o.get("offers") or []):
+                if isinstance(off, dict) and off.get("name"):
+                    avails_by_name[off["name"]] = off.get("availability")
+    spice_avails = [v for k, v in avails_by_name.items() if "Spice" in k]
+    if not spice_avails or any(a != "https://schema.org/SoldOut" for a in spice_avails):
+        raise SystemExit("Spice Offer must be SoldOut, got " + repr(spice_avails))
+    bop = [v for k, v in avails_by_name.items() if "Balance of Power" in k]
+    if not bop or any(a != "https://schema.org/InStock" for a in bop):
+        raise SystemExit("Balance of Power Offers must stay InStock, got " + repr(bop))
 
 for r in data:
     sn = short_name(r); pu = f"{SITE_URL}/p/{r['slug']}.html"
@@ -1512,7 +1532,7 @@ for r in data:
     nau_body = ""
     sv_html = singles_value_html(r)
     prices = r.get("prices") or []
-    ptab = ("<table><tr><th>Item</th><th>Price (USD)</th></tr>" + "".join(f"<tr><td>{E(p['label'])}</td><td>{fmt(p)}</td></tr>" for p in prices) + "</table>") if prices else "<p>Price: TBA</p>"
+    ptab = ("<table><tr><th>Item</th><th>Price (USD)</th></tr>" + "".join(f"<tr><td>{E(p['label'])}</td><td>{fmt(p)}{' (sold out)' if p.get('sold_out') else ''}</td></tr>" for p in prices) + "</table>") if prices else "<p>Price: TBA</p>"
     contents = ("<h2>What's inside</h2><ul>" + "".join(f"<li>{E(c)}</li>" for c in r["contents"]) + "</ul>") if r.get("contents") else ""
     if r.get("inside"):
         contents = "<h2>What's inside</h2>" + "".join(f"<h3>{E(h)}</h3><ul>" + "".join(f"<li>{E(i)}</li>" for i in items) + "</ul>" for h, items in r["inside"]) + (f'<p><small>Product contents per <a href="{E(r["inside_source"])}">Wizards of the Coast</a>.</small></p>' if r.get("inside_source") else "")
@@ -1536,7 +1556,7 @@ for r in data:
     relhtml = "<h2>Related releases</h2><ul>" + "".join(f'<li><a href="{BASE}/p/{x["slug"]}.html">{E(display_name(x))}</a> — {nice_date(x)}</li>' for x in rel) + "</ul>"
     _sl_sale = r["type"] == "Secret Lair" and not r.get("retail")  # a Secret Lair date is a sale date, not a release/ship date
     faq = [(tense(r, f"When does {sn} release?", f"When did {sn} go on sale?" if _sl_sale else f"When did {sn} release?"), (f"{r['window']} ({r['status']})." if r.get("window") and nice_date(r) in r["window"] else tense(r, "", "Went on sale " if _sl_sale else "Released ") + f"{nice_date(r)} ({r['status']})." + (f" {r['window']}." if r.get("window") else "")) if dated(r) else f"The release date is TBA ({r['status']})." + (f" {r['window']}." if r.get("window") else "")),
-           (f"How much does {sn} cost?", "; ".join(f"{p['label']}: {fmt(p)}" for p in prices) + "." if prices else "Pricing has not been announced yet (TBA)."),
+           (f"How much does {sn} cost?", "; ".join(f"{p['label']}: {fmt(p)}" + (" (sold out)" if p.get("sold_out") else "") for p in prices) + "." if prices else "Pricing has not been announced yet (TBA)."),
            (f"Should I buy {sn}?", r["note"])]
     if r.get("contents"): faq.append((f"What's in {sn}?", "; ".join(r["contents"]) + "."))
     if r.get("prerelease_verdict"): faq.append((f"Should I buy a {sn} prerelease kit?", r["prerelease_verdict"]))
@@ -1617,7 +1637,8 @@ for r in data:
         avail = "https://schema.org/PreOrder"
     if offers:
         def offer(p):
-            o = {"@type": "Offer", "name": p["label"], "price": f"{p['usd']:.2f}", "priceCurrency": p.get("currency", "USD"), "availability": avail, "description": odesc}
+            o_avail = "https://schema.org/SoldOut" if p.get("sold_out") else avail
+            o = {"@type": "Offer", "name": p["label"], "price": f"{p['usd']:.2f}", "priceCurrency": p.get("currency", "USD"), "availability": o_avail, "description": odesc}
             if sl_direct:  # Wizards really is the seller (MagicSecretLair.com); retail MSRPs name no seller, since stores sell those
                 o["seller"] = {"@type": "Organization", "name": "Wizards of the Coast", "url": "https://company.wizards.com/en"}; o["url"] = SL_STORE
             if sl_direct and dated(r) and r["release_date"] > today: o["availabilityStarts"] = r["release_date"]
@@ -1717,7 +1738,7 @@ sl_past = sorted([r for r in sl if sl_bucket(r) == "past"], key=lambda r: r["rel
 def sl_price(r):
     ps = r.get("prices") or []
     if not ps: return "TBA"
-    return "; ".join(f"{p['label']} {fmt(p)}" for p in ps[:3]) + ("; more options on the product page" if len(ps) > 3 else "")
+    return "; ".join(f"{p['label']} {fmt(p)}" + (" (sold out)" if p.get("sold_out") else "") for p in ps[:3]) + ("; more options on the product page" if len(ps) > 3 else "")
 def sl_when(r):
     if not dated(r): return "Date TBA"
     if r.get("delayed"): return f"Delayed: was due {nice_date(r)}; Wizards says stock may arrive shortly after"
@@ -1730,7 +1751,7 @@ def sl_hub_note(r, n=240):
     note = " ".join(r["note"].split())
     if len(note) <= n: return note
     sents = re.split(r"(?<=[.!?])\s+", note)
-    keep = [x for x in sents if re.search(r"\b(wait|skip|buy|verdict|pass)\b", x, re.I)][:2] or sents[:1]
+    keep = [x for x in sents if re.search(r"\b(wait|skip|buy|verdict|pass|sold out)\b", x, re.I)][:2] or sents[:1]
     out = " ".join(keep)
     return trim(out, n)
 def sl_card(r):
@@ -1738,7 +1759,7 @@ def sl_card(r):
     st = badges(r)
     return (f'<div class=card data-type="Secret Lair"><h3><a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a>{st}</h3>'
             f'<p><b>Date:</b> {E(sl_when(r))}</p>' + (f'<p><b>Sale details:</b> {E(trim(r["window"], 170))}</p>' if r.get("window") else "") +
-            f'<p><b>Price:</b> {E(sl_price(r))}</p><p><b>Contents:</b> {E(cont)}</p><p><b>Our verdict:</b> {E(sl_hub_note(r))}</p>'
+            f'<p><b>Price:</b> {E(sl_price(r))}</p><p><b>Contents:</b> {E(cont)}</p><p><b>Our verdict:</b> {E(sl_hub_note(r, n=400 if r["slug"] == ARRAKIS_SLUG else 240))}</p>'
             f'<p><a href="{BASE}/p/{r["slug"]}.html">Full details, card list and sources →</a></p>{checked(r)}</div>')
 def sl_section(h, rs, empty):
     return f"<h2>{E(h)}</h2>" + ("".join(sl_card(r) for r in rs) if rs else f"<p>{E(empty)}</p>")
@@ -1880,7 +1901,7 @@ def vtag(r):
     return f'<span class=t>Verdict: {VERDICT_LABEL.get(v, v)}</span> ' if v else '<span class=t>No verdict yet</span> '
 def guide_item(r):
     ps = r.get("prices") or []
-    price = "; ".join(f"{p['label']}: {fmt(p)}" for p in ps) if ps else "TBA"
+    price = "; ".join(f"{p['label']}: {fmt(p)}" + (" (sold out)" if p.get("sold_out") else "") for p in ps) if ps else "TBA"
     st = badges(r)
     return (f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span>{st}<h3><a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a></h3>'
             f'<p><b>Date:</b> {nice_date(r)}</p><p><b>Price:</b> {E(price)}</p><p>{vtag(r)}{E(r["note"])}</p>{amz_btn(r)}</div>')
@@ -1906,7 +1927,7 @@ def nv_label(r, expected, special):
     v = r.get("verdict")
     return special if v == expected else (VERDICT_LABEL.get(v, v) if v else "No verdict yet")
 def nv_why(r, expected, why): return why if r.get("verdict") == expected else r["note"]
-def nv_prices(r, labels=None): return "; ".join(f"{p['label']}: {fmt(p)}" for p in (r.get("prices") or []) if not labels or p["label"] in labels) or "TBA"
+def nv_prices(r, labels=None): return "; ".join(f"{p['label']}: {fmt(p)}" + (" (sold out)" if p.get("sold_out") else "") for p in (r.get("prices") or []) if not labels or p["label"] in labels) or "TBA"
 _bmu = next((b for a, b in (nv_st.get("buy_guide") or []) if a.startswith("Bundles")), "")
 _bmu_usd = re.findall(r"\$(\d+\.\d\d) MSRP \(8 Play Boosters", _bmu)
 nv_st_price = nv_prices(nv_st) + (f"; Beam Me Up Bundle: ${_bmu_usd[0]}" if _bmu_usd else "")
@@ -2397,7 +2418,7 @@ y_months = sorted({r["release_date"][:7] for r in y_items})
 def y_link(r): return E(r["name"]) if r.get("placeholder") else f'<a href="{BASE}/p/{r["slug"]}.html">{E(r["name"])}</a>'
 def y_item(r):
     ps = r.get("prices") or []
-    price = "; ".join(f"{p['label']}: {fmt(p)}" for p in ps) if ps else "TBA"
+    price = "; ".join(f"{p['label']}: {fmt(p)}" + (" (sold out)" if p.get("sold_out") else "") for p in ps) if ps else "TBA"
     win = f'<p><b>Also:</b> {E(r["window"])}</p>' if r.get("window") else ""
     return (f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span>{badges(r)}<h3>{y_link(r)}</h3>'
             f'<p><b>Date:</b> {nice_date(r)}</p>{win}<p><b>Price:</b> {E(price)}</p><p>{vtag(r)}{E(r["note"])}</p>{"" if r.get("placeholder") else amz_btn(r)}</div>')

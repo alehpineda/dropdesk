@@ -392,7 +392,7 @@
     "release_date": "2026-11-30",
     "window": "On sale Nov 30, 2026, 9 AM PT / 11 AM CT (pre-queue from 8 AM PT), only at MagicSecretLair.com · while supplies last · one foil Reliquary Tower as \"Emperor's Hutment\" promo per $149.99 spent · orders over $99 ship free (US only). The Secret Lair storefront listed shipping as Dec 3, 2026 (checked Nov 30, 2026)",
     "source": "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop",
-    "note": "Mixed — Spice is the reprint-value buy; wait on non-foil Balance of Power and Deserts of Arrakis for WPN stores; foil editions and the bundle are collector calls.",
+    "note": "Mixed — Spice is sold out at the Wizards Secret Lair store (checked Dec 5, 2026); if you still want it, compare aftermarket prices on TCGplayer before paying over MSRP. Wait on non-foil Balance of Power and Deserts of Arrakis for WPN stores; Balance of Power is still available at the Secret Lair store. Foil editions and the bundle are collector calls.",
     "status": "confirmed",
     "prices": [
       {
@@ -405,7 +405,8 @@
       },
       {
         "label": "Spice (halo foil)",
-        "usd": 59.99
+        "usd": 59.99,
+        "sold_out": true
       },
       {
         "label": "Desert Power Everything Bundle (4 editions)",
@@ -418,14 +419,16 @@
       "window": "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop",
       "prices": "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop",
       "contents": "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop",
-      "shipping": "https://secretlair.wizards.com/us/en/product/1255780/secret-lair-x-dune-balance-of-power-foil-edition"
+      "shipping": "https://secretlair.wizards.com/us/en/product/1255780/secret-lair-x-dune-balance-of-power-foil-edition",
+      "spice_stock": "https://secretlair.wizards.com/us/en/myarrakismysuperdrop"
     },
-    "last_checked": "2026-11-30",
+    "last_checked": "2026-12-05",
     "inside_source": "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop",
     "seo_name": "Secret Lair x Dune: My Arrakis, My Superdrop",
     "meta_desc": "Secret Lair x Dune: My Arrakis, My Superdrop went on sale Nov 30, 2026 at 9 AM PT. Mixed: Spice is the reprint-value buy; wait on the non-foils.",
     "facts": [
-      "Secret Lair x Dune: Wizards announced the My Arrakis, My Superdrop crossover on Nov 18, 2026 (Dune: Balance of Power, Dune: Deserts of Arrakis, Dune: Spice)."
+      "Secret Lair x Dune: Wizards announced the My Arrakis, My Superdrop crossover on Nov 18, 2026 (Dune: Balance of Power, Dune: Deserts of Arrakis, Dune: Spice).",
+      "Dune: Spice (Wizards store product 1255784) is sold out at the Secret Lair store as of Dec 5, 2026. Balance of Power and its foil edition were still on sale at low stock on that check."
     ],
     "verdict": "mixed",
     "buy_guide": [
@@ -447,7 +450,7 @@
       ],
       [
         "Spice (halo foil only) ($59.99)",
-        "Buy if you need Darksteel Forge or Revel in Riches; skip as sealed speculation. The five reprints' cheapest non-foil printings total $70.67, $10.68 above the $59.99 halo-foil drop (Scryfall, Nov 24); those two cards alone are $60.55. If you already own them, the rest of the drop does not cover the price."
+        "Sold out at the Wizards Secret Lair store (checked Dec 5, 2026, product 1255784). If you still want it, compare aftermarket prices on TCGplayer before paying over the $59.99 MSRP. The five reprints' cheapest non-foil printings totaled $70.67, $10.68 above the $59.99 halo-foil drop (Scryfall, Nov 24); those two cards alone were $60.55. Those are older-printing replacement costs from Nov 24, not a live aftermarket price for this drop."
       ],
       [
         "Desert Power Everything Bundle ($174.99)",
