@@ -66,6 +66,16 @@ def amz_btn(r, href=None):
     return f'<p><a class=amz href="{E(u)}" rel="sponsored nofollow noopener" target="_blank">{label}</a></p>'
 TODAY = datetime.date.fromisoformat(os.environ["BUILD_DATE"]) if os.environ.get("BUILD_DATE") else datetime.date.today()  # BUILD_DATE: testing only
 today = TODAY.isoformat()
+def chicago_today():
+    """Calendar date in America/Chicago. BUILD_DATE (testing only) overrides it."""
+    if os.environ.get("BUILD_DATE"):
+        return datetime.date.fromisoformat(os.environ["BUILD_DATE"])
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.now(ZoneInfo("America/Chicago")).date()
+def g_lead_month(d=None):
+    """Fall/holiday guide lead month in America/Chicago. Stays November until Dec 1, 2026, then December (including after 2026), so meta/H2 cannot go stale the way a hardcoded month can (same idea as the Dune goes/went tense in ef6dd73)."""
+    d = d or chicago_today()
+    return "2026-12" if (d.year, d.month) >= (2026, 12) else "2026-11"
 # ---- Page dates (sitemap lastmod, visible "Last updated", dateModified) ----
 # Each page is rendered with the placeholder PD wherever its own date goes, hashed (title + description + JSON-LD + main
 # body; the shared header/footer/head boilerplate is not hashed), and the date only moves when that hash changes.
@@ -2017,6 +2027,9 @@ g_items = [r for r in public if r["release_date"][:7] in G_MONTHS]
 g_tba = [r for r in public if not dated(r)]
 g_gifts = [r for r in g_items if r.get("verdict") == "buy" and r.get("gift_for")]
 def g_month_name(m): return f"{['January','February','March','April','May','June','July','August','September','October','November','December'][int(m[5:])-1]} {m[:4]}"
+G_LEAD_MONTH = g_lead_month()
+G_LEAD_IS_DEC = G_LEAD_MONTH == "2026-12"
+G_BF_PASSED = chicago_today() > datetime.date(2026, 11, 27)
 g_by = {m: [r for r in g_items if r["release_date"][:7] == m] for m in G_MONTHS}
 def g_names(rs): return "; ".join(f"{short_name(r)} ({nice_date(r)}" + ("" if r["status"] == "confirmed" else f", {r['status']}") + (f", from {fmt(min(r['prices'], key=lambda p: p['usd']))}" if r.get("prices") else "") + ")" for r in rs)
 nxt_set = next((r for r in public if dated(r) and r["release_date"] > "2026-12-31" and r["type"] in ("Main Set", "Universes Beyond")), None)
@@ -2164,6 +2177,34 @@ _sold_settled = "Wait: don't pay resale for the sealed drop; buy the singles you
 for _need, _blob in ((_st_settled, nv_st["note"]), (_ph_settled, nv_ph["note"]), (_cmd_settled, nv_cmd["note"]),
                      (_sold_settled, g_r("secret-lair-strange-school")["note"])):
     if _need not in _blob: raise SystemExit("settled verdict missing from releases.json: " + _need)
+nv_zeta, nv_doom = g_r("zeta-set-rerelease"), g_r("secret-lair-marvel-doomsdrop")
+nv_nau_set, nv_nau_cmd = g_r("nauctis-the-sunken-realm"), g_r("nauctis-commander")
+# December lead rows reuse published notes/verdicts only. No new buy/wait calls.
+# Spider-Mania stays out of this table: unconfirmed, leaked date already passed.
+G_DEC_ID = "december-2026"
+G_DEC_CHECKED = max(r["last_checked"] for r in (nv_zeta, nv_doom, nv_st, nv_cmd, nv_nau_set, nv_nau_cmd) if r.get("last_checked"))
+dec_rows = [
+ ("Dec 9", plink(nv_zeta, short_name(nv_zeta)), nv_prices(nv_zeta), nv_label(nv_zeta, "buy", "Buy"),
+  nv_zeta["note"]),
+ ("Dec 16", plink(nv_doom, short_name(nv_doom)), nv_prices(nv_doom), nv_label(nv_doom, "wait", "Wait"),
+  nv_doom["note"]),
+ ("In stores (Nov 13)", f'{plink(nv_st)} and {plink(nv_cmd)}',
+  nv_prices(nv_st) + "; Commander: " + nv_prices(nv_cmd),
+  f"Buy; Commander: {_cmd_settled}",
+  f"{_st_settled} Play Booster boxes and Bundles: buy now at or below the Nov 9 street prices. Commander: {_cmd_settled}. Don't pay above MSRP."),
+ ("Feb 5, 2027 (preorder)", f'{plink(nv_nau_set)} and {plink(nv_nau_cmd)}',
+  nv_prices(nv_nau_set, labels=("Booster Pack", "Collector Booster", "Bundle")) + "; Commander: " + nv_prices(nv_nau_cmd),
+  "No verdict yet",
+  nv_nau_set["note"] + " " + nv_nau_cmd["note"]),
+]
+g_dec_html = (f'<h2 id="{G_DEC_ID}">What MTG to buy or preorder in December 2026</h2>'
+  + checked({"last_checked": G_DEC_CHECKED, "source": nv_doom["source"], "field_sources": {"zeta": nv_zeta["source"], "st": nv_st["source"], "nau": nv_nau_set["source"]}})
+  + "<p>December drops already on our calendar, plus the Star Trek (in stores) and Nauctis (preorder) calls we have already published. Click a product for its sources. "
+  "MSRP is Wizards' price (store prices vary).</p>"
+  + "<table><tr><th>Date</th><th>Product</th><th>MSRP</th><th>Buy / Wait / Skip</th><th>Why</th></tr>"
+  + "".join(f"<tr><td>{E(d)}</td><td>{p}</td><td>{E(m)}</td><td><b>{E(v)}</b></td><td>{E(w)}</td></tr>" for d, p, m, v, w in dec_rows) + "</table>"
+  + f'<p>Street prices for Star Trek products are in <a href="#star-trek-preorder-prices">Star Trek preorder prices, Nov 9</a>, in the November section below. '
+  f'The <a href="#{G_NOV_ID}">November 2026 buy/preorder table</a> is kept further down this page.</p>')
 _rf = g_r("secret-lair-chaos-vault-reality-fracture")
 G_BF_ID = "black-friday-2026"
 _st_sku_href = f"{BASE}/guides/star-trek-mtg-release-guide.html#per-sku-wait-skip"
@@ -2203,14 +2244,17 @@ g_bf_dates = (
  f'<h3 id="retailer-early-sales">Retailer early-sale dates</h3>'
  + checked({"last_checked": BF_DATES_CHECKED, "source": TARGET_BF_USA, "field_sources": {"al.com": TARGET_BF_AL, "walmart": WALMART_BF_SRC}})
  + "<p>These are announced store calendars, not a list of Magic discounts. A window can open without any given MTG box being reduced. "
- "Black Friday is Nov 27, 2026. Cyber Monday is Nov 30, 2026. Last checked Nov 5, 2026 (TCGplayer Cyber Weekend added Nov 23, 2026).</p><ul>"
+ + ("Black Friday was Nov 27, 2026. Cyber Monday was Nov 30, 2026. " if G_BF_PASSED else "Black Friday is Nov 27, 2026. Cyber Monday is Nov 30, 2026. ")
+ + "Last checked Nov 5, 2026 (TCGplayer Cyber Weekend added Nov 23, 2026).</p><ul>"
  + f'<li><b>Target early Black Friday sale:</b> Thu Nov 5 – Sat Nov 7, 2026. Target also runs a daily Deal of the Day from Nov 1 through Dec 24, and new weekend offers afterward. '
  f'Sources: <a href="{TARGET_BF_USA}" rel=nofollow>USA Today</a>, <a href="{TARGET_BF_AL}" rel=nofollow>al.com</a>.</li>'
  + f'<li><b>Walmart Early Black Friday Deals:</b> Nov 12–15, 2026. <b>Walmart Black Friday Deals:</b> Nov 23–29, 2026 '
  "(online at 12:01 a.m. ET; in stores Nov 12 and Nov 27 at 6 a.m. local; Walmart+ early access on Nov 12 and Nov 23). "
  f'<b>Walmart Cyber Monday:</b> Nov 30 – Dec 2, 2026. Source: <a href="{WALMART_BF_SRC}" rel=nofollow>Walmart</a>.</li>'
  + f'<li><b>TCGplayer Cyber Weekend:</b> Nov 28, 2026 at 9 a.m. ET through Dec 1, 2026 at 11 p.m. ET. Buyers earn 10% store credit on all products, and TCGplayer subscribers can earn 13% or more (store credit back on a purchase, not a price cut). Source: TCGplayer\'s Cyber Weekend announcement to its affiliates, Nov 16, 2026. <a href="{E(tcg("Magic The Gathering"))}" rel="sponsored nofollow">Shop Magic on TCGplayer</a>.</li>'
- + "<li><b>Amazon US:</b> Amazon has not announced US Black Friday dates yet. Black Friday is Nov 27 and Cyber Monday is Nov 30.</li>"
+ + ("<li><b>Amazon US:</b> Amazon has not announced US Black Friday dates yet. Black Friday was Nov 27 and Cyber Monday was Nov 30.</li>"
+ if G_BF_PASSED else
+ "<li><b>Amazon US:</b> Amazon has not announced US Black Friday dates yet. Black Friday is Nov 27 and Cyber Monday is Nov 30.</li>")
  + "</ul>")
 g_bf_frame = (
  "<h3>Holiday boxes: buy, wait, or skip</h3>"
@@ -2221,22 +2265,40 @@ g_bf_frame = (
  + f"<li><b>Older Secret Lairs.</b> Not discounted at MagicSecretLair.com. {plink(nv_ph, 'Set Phasers to Superdrop')} on Nov 9: {_ph_settled} A drop that has already sold out at the official store: {_sold_settled}{_bf_corn}</li>"
  + "</ul>"
  + f'<p>Compare a percent-off tag with what the box costs on an ordinary day. For Commander decks, check {retail_links("Magic The Gathering Commander Deck")}. The <a href="#star-trek-preorder-prices">Nov 9 Star Trek table</a> has a Check prices column for that set. Amazon links use the mtgdrops-20 tag. TCGplayer links are Impact affiliate links.</p>')
-g_bf_html = (
- f'<h2 id="{G_BF_ID}">Black Friday 2026: buy now or wait?</h2>'
- + checked({"last_checked": ST_PRE_CHECKED, "source": GR_BF, "field_sources": {"mtg compare": ST_PRE_PAGE, "play box": ST_PLAY_PAGE}})
- + "<p><b>Should you buy MTG now or wait for Black Friday 2026?</b> For most sealed Magic, the call is to wait. "
- "Black Friday is Nov 27, 2026, and Cyber Monday is Nov 30, 2026. "
- f'<a href="{GR_BF}" rel=nofollow>GamesRadar</a> (updated Nov 2, 2026) says the official Magic deals start on Nov 27, with price cuts often showing up from mid-November, and that discounts usually continue through Cyber Monday. '
- f"Star Trek Play Booster boxes and Bundles are a Buy now: store preorders were already under MSRP before the Nov 13 release (see <a href=\"#star-trek-preorder-prices\">the Nov 9 price table</a> and the {_st_sku_link}). "
- f"Secret Lair is the exception: drops are not discounted at MagicSecretLair.com, so buy Set Phasers to Superdrop on Nov 9 only if you really like Star Trek. Last checked: Nov 3, 2026.</p>"
- + "<h3>When MTG Black Friday deals start</h3>"
- + f'<p>The sale date is Friday, Nov 27, 2026. The Monday after it, Cyber Monday, is Nov 30, 2026. '
- f'<a href="{GR_BF}" rel=nofollow>GamesRadar</a> says Magic discounts usually begin earlier than that Friday, from around the middle of November, and then hang on past Black Friday itself. '
+g_bf_h2 = "Black Friday 2026 recap" if G_BF_PASSED else "Black Friday 2026: buy now or wait?"
+g_bf_intro = (
+ ("<p><b>Black Friday 2026 recap.</b> Black Friday was Nov 27, 2026, and Cyber Monday was Nov 30, 2026. "
+  f'<a href="{GR_BF}" rel=nofollow>GamesRadar</a> (updated Nov 2, 2026) said the official Magic deals start on Nov 27, with price cuts often showing up from mid-November, and that discounts usually continue through Cyber Monday. '
+  f"Our published timing call on Star Trek Play Booster boxes and Bundles was Buy now: store preorders were already under MSRP before the Nov 13 release (see <a href=\"#star-trek-preorder-prices\">the Nov 9 price table</a> and the {_st_sku_link}). "
+  f"Secret Lair is the exception: drops are not discounted at MagicSecretLair.com, so the published call was to buy Set Phasers to Superdrop on Nov 9 only if you really like Star Trek. Last checked: Nov 3, 2026.</p>"
+  + "<h3>When MTG Black Friday deals started</h3>"
+  + f'<p>The sale date was Friday, Nov 27, 2026. The Monday after it, Cyber Monday, was Nov 30, 2026. '
+  f'<a href="{GR_BF}" rel=nofollow>GamesRadar</a> said Magic discounts usually begin earlier than that Friday, from around the middle of November, and then hang on past Black Friday itself. ')
+ if G_BF_PASSED else
+ ("<p><b>Should you buy MTG now or wait for Black Friday 2026?</b> For most sealed Magic, the call is to wait. "
+  "Black Friday is Nov 27, 2026, and Cyber Monday is Nov 30, 2026. "
+  f'<a href="{GR_BF}" rel=nofollow>GamesRadar</a> (updated Nov 2, 2026) says the official Magic deals start on Nov 27, with price cuts often showing up from mid-November, and that discounts usually continue through Cyber Monday. '
+  f"Star Trek Play Booster boxes and Bundles are a Buy now: store preorders were already under MSRP before the Nov 13 release (see <a href=\"#star-trek-preorder-prices\">the Nov 9 price table</a> and the {_st_sku_link}). "
+  f"Secret Lair is the exception: drops are not discounted at MagicSecretLair.com, so buy Set Phasers to Superdrop on Nov 9 only if you really like Star Trek. Last checked: Nov 3, 2026.</p>"
+  + "<h3>When MTG Black Friday deals start</h3>"
+  + f'<p>The sale date is Friday, Nov 27, 2026. The Monday after it, Cyber Monday, is Nov 30, 2026. '
+  f'<a href="{GR_BF}" rel=nofollow>GamesRadar</a> says Magic discounts usually begin earlier than that Friday, from around the middle of November, and then hang on past Black Friday itself. ')
+) + (
  "We don't run a live deal tracker. The dates above are the calendar, plus that GamesRadar timing note. "
  f'<a href="#retailer-early-sales">Retailer early-sale dates</a> are a separate check.</p>'
+)
+g_bf_table_intro = (
+ "<p>The November week-by-week table is further down this page. This table is the Black Friday timing call we published.</p>"
+ if G_LEAD_IS_DEC else
+ "<p>The November table above is the week-by-week call for this month. This table is the Black Friday timing call.</p>"
+)
+g_bf_html = (
+ f'<h2 id="{G_BF_ID}">{g_bf_h2}</h2>'
+ + checked({"last_checked": ST_PRE_CHECKED, "source": GR_BF, "field_sources": {"mtg compare": ST_PRE_PAGE, "play box": ST_PLAY_PAGE}})
+ + g_bf_intro
  + g_bf_dates
  + "<h3>Buy now, wait, or skip</h3>"
- + "<p>The November table above is the week-by-week call for this month. This table is the Black Friday timing call.</p>"
+ + g_bf_table_intro
  + "<table><tr><th>Category</th><th>Typical deal pattern</th><th>Our call</th><th>Why</th></tr>"
  + "".join(f"<tr><td>{c}</td><td>{E(p)}</td><td><b>{E(v)}</b></td><td>{w}</td></tr>" for c, p, v, w in bf_rows)
  + "</table>"
@@ -2252,10 +2314,17 @@ g_bf_html = (
  f'<a href="{E(amazon(nv_st))}" rel="sponsored nofollow noopener" target="_blank">Amazon</a>. '
  "We don't track live deal prices. The street lows above are a dated check, not a feed, and a store can change them the same day.</p>")
 _kit_note = nv_kit["note"]
+_nov_preorder_faq = (
+  f"For November 2026: the Star Trek set ({nv_label(nv_st, 'buy', 'Buy')} for drafting and Trek fans; Play Boosters {fmt(nv_st['prices'][0])}, Bundle {fmt(nv_st['prices'][2])}) and the regular Star Trek Commander decks ({fmt(nv_cmd['prices'][0])}, {nv_label(nv_cmd, 'buy', 'Buy')}; skip Collector's Editions at markup). "
+  f"Set Phasers to Superdrop (Nov 9): {nv_label(nv_ph, 'buy', 'buy if you really like Star Trek, otherwise skip')}. The Marvel History of Heroes Countdown Kit (Nov 2, {fmt(nv_kit['prices'][0])}): {nv_label(nv_kit, 'wait', 'wait unless you are a Marvel collector')}. Don't preorder anything above MSRP to speculate.")
+_dec_preorder_faq = (
+  f"For December 2026: {short_name(nv_zeta)} (Dec 9, {fmt(nv_zeta['prices'][0])}): {nv_zeta['note']} "
+  f"{short_name(nv_doom)} (Dec 16): {nv_doom['note']} "
+  f"Star Trek is in stores: {_st_settled} Commander: {_cmd_settled}. "
+  f"{short_name(nv_nau_set)} and {short_name(nv_nau_cmd)} (Feb 5, 2027 preorder): {nv_nau_set['note']} {nv_nau_cmd['note']}")
 nv_faq = [
  ("Which MTG products are worth preordering this month?",
-  f"For November 2026: the Star Trek set ({nv_label(nv_st, 'buy', 'Buy')} for drafting and Trek fans; Play Boosters {fmt(nv_st['prices'][0])}, Bundle {fmt(nv_st['prices'][2])}) and the regular Star Trek Commander decks ({fmt(nv_cmd['prices'][0])}, {nv_label(nv_cmd, 'buy', 'Buy')}; skip Collector's Editions at markup). "
-  f"Set Phasers to Superdrop (Nov 9): {nv_label(nv_ph, 'buy', 'buy if you really like Star Trek, otherwise skip')}. The Marvel History of Heroes Countdown Kit (Nov 2, {fmt(nv_kit['prices'][0])}): {nv_label(nv_kit, 'wait', 'wait unless you are a Marvel collector')}. Don't preorder anything above MSRP to speculate."),
+  _dec_preorder_faq if G_LEAD_IS_DEC else _nov_preorder_faq),
  ("Is the Marvel History of Heroes Countdown Kit worth $199.99?",
   f"{_kit_note}"),
  ("Should I preorder the Star Trek Bundle or Collector Boosters?",
@@ -2290,10 +2359,20 @@ g_faq += [
 g_body = (f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> › <a href="{BASE}/guides/">Guides</a> › Fall/Holiday 2026</nav><h1>{E(G_H1)}</h1>'
   f'<p class=about><small><b>About MTG Drops:</b> {E(ABOUT)}</small></p>'
   f'<p><b>Last updated:</b> {tdate()} · {len(g_items)} products from October to December 2026</p>'
-  f'<p>Every Magic: The Gathering product on our calendar for October, November and December 2026: sets, Commander decks, Secret Lair drops, bundles and special releases, with release dates, MSRPs and our buy/skip verdict. Secret Lair sales are tracked on the <a href="{BASE}/secret-lair.html">Secret Lair hub</a>, and November\'s biggest release has its own <a href="{BASE}/guides/star-trek-mtg-release-guide.html">Star Trek release guide</a>. Looking further ahead? See the <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>. Deciding what to lock in now? Start with <a href="#{G_NOV_ID}">what to buy or preorder in November 2026</a>, then <a href="#{G_BF_ID}">Black Friday 2026: buy now or wait</a>.</p>'
-  + g_nov_html
-  + g_bf_html
-  + "<h2>Best picks for gifts</h2>" + (f'<p>Only products we already rate as a buy, and who each one suits. For whether to buy one now or wait until Black Friday, see <a href="#{G_BF_ID}">Black Friday 2026: buy now or wait</a>.</p><ul>' + "".join(f'<li><a href="{BASE}/p/{r["slug"]}.html">{E(short_name(r))}</a> ({nice_date(r)}): for {E(r["gift_for"])}.</li>' for r in g_gifts) + "</ul>" if g_gifts else "<p>No buy-rated products this season yet.</p>")
+  f'<p>Every Magic: The Gathering product on our calendar for October, November and December 2026: sets, Commander decks, Secret Lair drops, bundles and special releases, with release dates, MSRPs and our buy/skip verdict. Secret Lair sales are tracked on the <a href="{BASE}/secret-lair.html">Secret Lair hub</a>, and November\'s biggest release has its own <a href="{BASE}/guides/star-trek-mtg-release-guide.html">Star Trek release guide</a>. Looking further ahead? See the <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>. Deciding what to lock in now? '
+  + (f'Start with <a href="#{G_DEC_ID}">what to buy or preorder in December 2026</a>, then <a href="#gifts">holiday gift picks</a>, then the <a href="#{G_BF_ID}">Black Friday 2026 recap</a>. The <a href="#{G_NOV_ID}">November 2026 buy/preorder table</a> is further down.</p>'
+     if G_LEAD_IS_DEC else
+     f'Start with <a href="#{G_NOV_ID}">what to buy or preorder in November 2026</a>, then <a href="#{G_BF_ID}">Black Friday 2026: buy now or wait</a>.</p>')
+  + (g_dec_html if G_LEAD_IS_DEC else "")
+  + ("" if G_LEAD_IS_DEC else g_nov_html)
+  + ("" if G_LEAD_IS_DEC else g_bf_html)
+  + '<h2 id="gifts">Best picks for gifts</h2>' + (f'<p>Only products we already rate as a buy, and who each one suits. '
+     + (f'For the Black Friday timing call we published, see the <a href="#{G_BF_ID}">{g_bf_h2}</a>.</p><ul>'
+        if G_BF_PASSED else
+        f'For whether to buy one now or wait until Black Friday, see <a href="#{G_BF_ID}">{g_bf_h2}</a>.</p><ul>')
+     + "".join(f'<li><a href="{BASE}/p/{r["slug"]}.html">{E(short_name(r))}</a> ({nice_date(r)}): for {E(r["gift_for"])}.</li>' for r in g_gifts) + "</ul>" if g_gifts else "<p>No buy-rated products this season yet.</p>")
+  + (g_bf_html if G_LEAD_IS_DEC else "")
+  + (g_nov_html if G_LEAD_IS_DEC else "")
   + "".join(f"<h2>{g_month_name(m)}</h2>"
   + (f'<p>The {plink(_spm)} is listed here for Dec 4, 2026 as an <b>unconfirmed leak</b>, not an official Wizards announcement. See that page for what press reports of the leak say, and what still has no official source.</p>' if m == "2026-12" and _spm.get("status") != "confirmed" else "")
   + ("".join(guide_item(r) for r in rs) if rs else "<p>Nothing scheduled yet.</p>") for m, rs in g_by.items())
@@ -2309,11 +2388,13 @@ g_list = g_items + g_tba
 g_ld = [
  {"@context": "https://schema.org", "@type": "Article", "headline": G_H1, "url": g_url, "mainEntityOfPage": g_url, "image": OG_IMAGE, "datePublished": G_PUBLISHED, "dateModified": PD,
   "author": {"@id": f"{SITE_URL}/#org"}, "publisher": {"@id": f"{SITE_URL}/#org"}, "isPartOf": {"@id": f"{SITE_URL}/#website"},
-  "description": "Every Magic: The Gathering product releasing October to December 2026, with dates, prices, buy/skip verdicts, a November 2026 buy/preorder table, dated Star Trek street prices, Black Friday buy-now-or-wait calls and holiday gift picks."},
+  "description": ("Every Magic: The Gathering product releasing October to December 2026, with dates, prices, buy/skip verdicts, a December 2026 buy/preorder table, dated Star Trek street prices, a Black Friday 2026 recap and holiday gift picks."
+                  if G_LEAD_IS_DEC else
+                  "Every Magic: The Gathering product releasing October to December 2026, with dates, prices, buy/skip verdicts, a November 2026 buy/preorder table, dated Star Trek street prices, Black Friday buy-now-or-wait calls and holiday gift picks.")},
  {"@context": "https://schema.org", **ORG},
  {"@context": "https://schema.org", "@type": "ItemList", "name": "MTG releases, October to December 2026", "numberOfItems": len(g_list),
   "itemListElement": [{"@type": "ListItem", "position": i+1, "url": f"{SITE_URL}/p/{r['slug']}.html", "name": r["name"]} for i, r in enumerate(g_list)]},
- {"@context": "https://schema.org", "@type": "ItemList", "name": "Black Friday 2026: buy now or wait", "numberOfItems": len(bf_rows),
+ {"@context": "https://schema.org", "@type": "ItemList", "name": g_bf_h2, "numberOfItems": len(bf_rows),
   "itemListElement": [{"@type": "ListItem", "position": i+1, "name": plain(c), "description": p + " Call: " + v + ". " + plain(w)} for i, (c, p, v, w) in enumerate(bf_rows)]},
  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "MTG Drops", "item": f"{SITE_URL}/"},
@@ -2336,7 +2417,13 @@ if _g_types & _G_LD_BAN:
     raise SystemExit("fall guide JSON-LD must not include Review/AggregateRating/Rating/Event: " + str(sorted(_g_types & _G_LD_BAN)))
 if _g_types - _G_LD_OK:
     raise SystemExit("fall guide JSON-LD has unexpected types: " + str(sorted(_g_types - _G_LD_OK)))
-G_DESC = "What MTG to buy or preorder in November 2026, with Star Trek street prices and Black Friday 2026 buy-now-or-wait calls, plus every Oct–Dec release."
+G_DESC = (
+ "What MTG to buy or preorder in December 2026: holiday gift picks, Star Trek and Nauctis prices, and every Oct–Dec 2026 release with buy/skip calls."
+ if G_LEAD_IS_DEC else
+ "What MTG to buy or preorder in November 2026, with Star Trek street prices, plus holiday gift picks and every Oct–Dec release."
+)
+if not 70 <= len(G_DESC) <= 160:
+    raise SystemExit(f"fall guide meta_desc length {len(G_DESC)} not in 70-160: {G_DESC!r}")
 page(G_TITLE, G_DESC, g_body, G_SLUG, g_ld)
 _g_html = open(os.path.join("dist", G_SLUG)).read()
 _assert_faq_match(_g_html, "<h2>FAQ</h2>")
@@ -2346,6 +2433,30 @@ if "Proposed" in _g_html:
     raise SystemExit("Proposed copy still on the fall guide")
 if "Buy now on a Star Trek Play Booster box or Bundle" not in _g_html:
     raise SystemExit("fall guide FAQ is missing the Buy now Star Trek box/Bundle call")
+_g_head = _g_html.split("</head>", 1)[0]
+_g_main = re.search(r"<main>(.*)</main>", _g_html, flags=re.S)
+_g_main = _g_main.group(1) if _g_main else _g_html
+_g_first_h2 = re.search(r"<h2[^>]*>.*?</h2>", _g_main)
+_g_first_h2 = _g_first_h2.group(0) if _g_first_h2 else ""
+if G_LEAD_IS_DEC:
+    if "What MTG to buy or preorder in December 2026" not in _g_head and G_DESC not in _g_head:
+        raise SystemExit("fall guide meta/og is not the December frame")
+    if "Black Friday 2026 buy-now-or-wait" in _g_head:
+        raise SystemExit("fall guide meta still has Black Friday buy-now-or-wait phrasing")
+    if "What MTG to buy or preorder in December 2026" not in _g_first_h2:
+        raise SystemExit("fall guide first H2 is not December: " + _g_first_h2)
+    if "<h2>November 2026</h2>" not in _g_html:
+        raise SystemExit("fall guide lost the November 2026 month section")
+    if "spider-mania-commander" in "".join(p for _, p, *_ in dec_rows):
+        raise SystemExit("December lead table should not include Spider-Mania")
+    if G_BF_PASSED:
+        if "Black Friday 2026 recap" not in _g_html:
+            raise SystemExit("fall guide is missing the Black Friday recap heading")
+        if _g_html.find('<h2 id="gifts">Best picks for gifts</h2>') > _g_html.find(f'<h2 id="{G_BF_ID}">'):
+            raise SystemExit("Black Friday recap should sit below the gift picks")
+else:
+    if "What MTG to buy or preorder in November 2026" not in _g_first_h2:
+        raise SystemExit("fall guide first H2 is not November: " + _g_first_h2)
 # ---- Guide 2: Star Trek release guide (facts from Wizards' Collecting Star Trek article and WPN product listing; verdicts from releases.json) ----
 ST_SRC = {"collect": "https://magic.wizards.com/en/news/feature/collecting-star-trek",
           "wpn": "https://wpn.wizards.com/en/products/star-trek"}
@@ -2718,7 +2829,10 @@ for _slug in ("nauctis-the-sunken-realm", "nauctis-commander"):
     _phtml = open(os.path.join("dist", f"p/{_slug}.html")).read()
     if NAU_SLUG not in _phtml: raise SystemExit("/p/" + _slug + ".html is missing the Nauctis guide link")
     if "Price: TBA" in _phtml or "Cards unrevealed" in _phtml: raise SystemExit("/p/" + _slug + ".html still says TBA/unrevealed")
-GUIDES = [(G_SLUG, G_H1, "Every Magic product from October to December 2026, grouped by month, with prices, buy/skip verdicts, a dated Star Trek preorder price table, Black Friday buy-now-or-wait calls with dated retailer early-sale windows, holiday gift picks and a week-by-week table of what to buy or preorder in November 2026."),
+GUIDES = [(G_SLUG, G_H1, (
+            "Every Magic product from October to December 2026, grouped by month, with prices, buy/skip verdicts, a December 2026 buy/preorder table, a dated Star Trek preorder price table, a Black Friday 2026 recap with dated retailer early-sale windows, holiday gift picks and the November 2026 week-by-week table."
+            if G_LEAD_IS_DEC else
+            "Every Magic product from October to December 2026, grouped by month, with prices, buy/skip verdicts, a dated Star Trek preorder price table, Black Friday buy-now-or-wait calls with dated retailer early-sale windows, holiday gift picks and a week-by-week table of what to buy or preorder in November 2026.")),
           (ST_SLUG, ST_H1, "Everything in the Nov 13, 2026 Star Trek set: every product and MSRP, the four Commander decks, key dates, signed cards and what to buy."),
           (NAU_SLUG, NAU_H1, "The first MTG set of 2027: Feb 5 release, Jan 29–Feb 4 prerelease, every MSRP, the four Commander decks, Abyssal Lotus and Sunken Treasures, and whether to preorder now."),
           (Y_SLUG, Y_H1, "Every 2027 MTG set and Commander deck on our calendar: Nauctis, Darkhold Destiny, Titanbreach and Zhalfir, with dates, MSRPs and preorder status.")]
@@ -2910,7 +3024,7 @@ The page links to TCGplayer and sometimes Amazon. Those are affiliate links. See
 - {SITE_URL}/calendar.ics — iCalendar feed of dated releases (all-day events). The event URL is the product page. When a placeholder is included, its event URL is the home page.
 - {SITE_URL}/feed.xml — RSS of every product that has a page, upcoming and delayed first, then already released. Each item links to the product page and uses the note as the description.
 - {SITE_URL}/llms.txt — curated text overview. The Releases section lists every product that has a page, in that same order. Each line has the date, type, and status, and notes when an item is delayed. The Main pages section links the calendar, guides, newsletter, and feeds.
-- {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#november-2026 — a week-by-week buy/preorder table for November 2026 only, on the fall/holiday guide, with a dated Star Trek preorder price table under that heading (#star-trek-preorder-prices). It is not a general weekly feed. The Black Friday buy-now-or-wait section is {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#black-friday-2026. That section includes dated retailer early-sale windows (Target Thu Nov 5 – Sat Nov 7, Walmart Nov 12–15 and Nov 23–29, and a line that Amazon has not announced US Black Friday dates yet; last checked Nov 5, 2026). It does not change the published buy/wait/skip calls. Other months on that guide are listed under their own headings. The 2027 schedule is {SITE_URL}/guides/mtg-2027-release-schedule.html.
+- {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#{"december-2026" if G_LEAD_IS_DEC else "november-2026"} — the lead buy/preorder table on the fall/holiday guide ({"December 2026, covering Zeta (Dec 9), Doomsdrop (Dec 16), and already-published Star Trek and Nauctis calls" if G_LEAD_IS_DEC else "November 2026 only"}), with a dated Star Trek preorder price table (#star-trek-preorder-prices). It is not a general weekly feed. The November 2026 week-by-week table remains at {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#november-2026. The {"Black Friday 2026 recap" if G_BF_PASSED else "Black Friday buy-now-or-wait section"} is {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#black-friday-2026. That section includes dated retailer early-sale windows (Target Thu Nov 5 – Sat Nov 7, Walmart Nov 12–15 and Nov 23–29, and a line that Amazon has not announced US Black Friday dates yet; last checked Nov 5, 2026). It does not change the published buy/wait/skip calls. Other months on that guide are listed under their own headings. The 2027 schedule is {SITE_URL}/guides/mtg-2027-release-schedule.html.
 - {SITE_URL}/newsletter.html — describes the free Monday email "What's Dropping" (US Central time). The signup form posts to Buttondown. There is no newsletter API.
 
 ## Asking a question
