@@ -692,7 +692,7 @@
     "name": "Secret Lair x MSCHF: The Zeta Set (re-release)",
     "type": "Secret Lair",
     "release_date": "2026-12-09",
-    "window": "Dec 9, 2026: single 24-hour order window; every order filled; shipping estimated 2H 2027",
+    "window": "Wed Dec 9, 2026: single 24-hour order window; every order filled; shipping estimated 2H 2027. Start time and purchase limit TBA by Wizards as of Dec 6, 2026",
     "source": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
     "note": "Wizards confirmed a 24-hour print-to-demand window, so there's no need to rush or pay scalper prices. Orders are estimated to ship in the second half of 2027.",
     "status": "confirmed",
@@ -730,7 +730,7 @@
       "fulfillment and 2H 2027 shipping": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
       "Pauper legality": "https://magic.wizards.com/en/news/announcements/on-the-zeta-set-in-pauper"
     },
-    "last_checked": "2026-12-02"
+    "last_checked": "2026-12-06"
   },
   {
     "slug": "nauctis-the-sunken-realm",

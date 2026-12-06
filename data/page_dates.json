@@ -9,7 +9,7 @@
  },
  "guides/mtg-releases-fall-holiday-2026.html": {
   "date": "2026-12-06",
-  "hash": "93a206cbea67a8aa"
+  "hash": "74d11d183a01eabc"
  },
  "guides/nauctis-the-sunken-realm-release-guide.html": {
   "date": "2026-12-04",
@@ -20,8 +20,8 @@
   "hash": "0104a24492c63a39"
  },
  "index.html": {
-  "date": "2026-12-05",
-  "hash": "0b9fc395aa02a547"
+  "date": "2026-12-06",
+  "hash": "1a922a1d91f7c718"
  },
  "newsletter.html": {
   "date": "2026-10-23",
@@ -132,16 +132,16 @@
   "hash": "0413150a86b0495c"
  },
  "p/zeta-set-rerelease.html": {
-  "date": "2026-12-03",
-  "hash": "b5b938226ccf8cad"
+  "date": "2026-12-06",
+  "hash": "e7f702c83412f4b2"
  },
  "p/zhalfir.html": {
   "date": "2026-11-19",
   "hash": "881dd818e379fdc7"
  },
  "secret-lair.html": {
-  "date": "2026-12-05",
-  "hash": "c8076d565a9184e3"
+  "date": "2026-12-06",
+  "hash": "285e439f5583c0db"
  },
  "sponsor.html": {
   "date": "2026-11-19",
