@@ -266,9 +266,9 @@ h_sold = [r for r in public if r.get("sold_out")]
 # Verdict phrases are the ones already in each release's note (no new verdicts).
 SL_NEXT_CHECKED = "2026-11-24"  # date the curated next-drop facts below were re-checked against their release entries
 SL_NEXT_COPY = {
-    "secret-lair-my-arrakis-my-superdrop": dict(win=("9 AM PT", "pre-queue from 8 AM PT", "while supplies last"), anchor="Mixed — Spice is sold out at the Wizards Secret Lair store",
-        time="9 AM PT / 11 AM CT", home_time="9 AM PT / 11 AM CT, pre-queue from 8 AM PT", extra=" (while supplies last; the pre-queue opens at 8 a.m. PT)", lead="Mixed — Spice is sold out at the Wizards Secret Lair store (checked Dec 5, 2026); if you still want it, compare aftermarket prices on TCGplayer before paying over MSRP. Wait on non-foil Balance of Power and Deserts of Arrakis for WPN stores; Balance of Power is still available at the Secret Lair store. Foil editions and the bundle are collector calls.",
-        after="mixed: Spice is sold out at Wizards; wait on the non-foils; Balance of Power is still available"),
+    "secret-lair-my-arrakis-my-superdrop": dict(win=("9 AM PT", "pre-queue from 8 AM PT", "while supplies last"), anchor="Mixed — Spice, Deserts of Arrakis and the Everything Bundle are sold out at the Wizards Secret Lair store",
+        time="9 AM PT / 11 AM CT", home_time="9 AM PT / 11 AM CT, pre-queue from 8 AM PT", extra=" (while supplies last; the pre-queue opens at 8 a.m. PT)", lead="Mixed — Spice, Deserts of Arrakis and the Everything Bundle are sold out at the Wizards Secret Lair store (checked Dec 5, 2026); if you still want them, compare aftermarket prices on TCGplayer before paying over MSRP. Wait on non-foil Balance of Power and Deserts of Arrakis for WPN stores; Balance of Power is still available at the Secret Lair store (low stock). Foil Balance of Power is a collector call.",
+        after="mixed: Spice, Deserts of Arrakis and the Everything Bundle are sold out at Wizards; wait on the non-foils; Balance of Power is still available"),
     "countdown-kit-marvels-history-of-heroes": dict(win=("9 AM PT", "limited quantity"), anchor="Wait unless you're a Marvel collector",
         time="9 AM PT", home_time="9 AM PT", extra=" (limited quantity)", lead="Wait unless you're a Marvel collector, and price out the singles.",
         after="wait unless you're a Marvel collector"),
@@ -1509,12 +1509,12 @@ def doomsdrop_expand(r):
 
 ARRAKIS_SLUG = "secret-lair-my-arrakis-my-superdrop"
 ARRAKIS_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop"
-# Owner-approved public wording from /workspace/mtgdrops/drafts/2026-11-24-dune-verdicts.md (t187s1187).
-ARRAKIS_MIXED = ("Mixed — Spice is sold out at the Wizards Secret Lair store (checked Dec 5, 2026); "
-                 "if you still want it, compare aftermarket prices on TCGplayer before paying over MSRP. "
+# Owner-approved public wording, updated for sold-out stock (t187s1187, t220s1402, t220s1410).
+ARRAKIS_MIXED = ("Mixed — Spice, Deserts of Arrakis and the Everything Bundle are sold out at the Wizards Secret Lair store "
+                 "(checked Dec 5, 2026); if you still want them, compare aftermarket prices on TCGplayer before paying over MSRP. "
                  "Wait on non-foil Balance of Power and Deserts of Arrakis for WPN stores; "
-                 "Balance of Power is still available at the Secret Lair store. "
-                 "Foil editions and the bundle are collector calls.")
+                 "Balance of Power is still available at the Secret Lair store (low stock). "
+                 "Foil Balance of Power is a collector call.")
 ARRAKIS_CAVEAT = ("Reprint prices are live Scryfall TCGplayer market prices (prices.usd / prices.usd_foil) "
                   "for the cheapest current paper printing of each card, pulled at 12:37 AM CT (America/Chicago) "
                   "on Nov 24, 2026. The unreleased Secret Lair printings have no Scryfall price and are left out "
@@ -1561,8 +1561,9 @@ def arrakis_deepen():
         "cheap because it was just reprinted. Do not treat the promo as covering a weak cart.</p>"
         "<p>A collector who wanted both foils <b>and</b> Spice could hit the promo and free shipping at $159.97 without "
         "the bundle, and that cart included the only drop whose reprints beat list on Nov 24. "
-        "Spice is sold out at the Wizards Secret Lair store as of Dec 5, 2026 (product 1255784), "
-        "so that official-cart math no longer applies for new Spice orders.</p>"
+        "Spice, Deserts of Arrakis and the Everything Bundle are sold out at the Wizards Secret Lair store as of Dec 5, 2026, "
+        "so that official-cart math no longer applies for new orders of those SKUs. "
+        "Balance of Power and its foil edition were still on sale at low stock on that check.</p>"
     )
 
 def _assert_arrakis_page(path):
@@ -1583,10 +1584,10 @@ def _assert_arrakis_page(path):
     needles = [
         "Wait: the eight legends are new-to-Magic and have no market prices yet (Scryfall)",
         "Buy only if you really like Dune; otherwise skip.",
-        "Wait: the four reprints total $6.93",
-        "Buy only if you want foil Shai-Hulud or the Dune art; otherwise skip.",
+        "The four reprints totaled $6.93",
+        "The cheapest existing foils of the four reprints totaled $13.93",
         "Sold out at the Wizards Secret Lair store (checked Dec 5, 2026, product 1255784).",
-        "Skip unless you already want all four editions; if you do, the bundle is the slightly better official buy.",
+        "That official-cart math no longer applies for new bundle orders.",
         "$179.96",
         "$4.97",
         "$159.97",
@@ -1599,16 +1600,26 @@ def _assert_arrakis_page(path):
         raise SystemExit("Arrakis page is missing: " + "; ".join(missing))
     if "Buy if you need Darksteel Forge or Revel in Riches" in html_text:
         raise SystemExit("Arrakis Spice buy_guide still tells people to buy from Wizards")
+    if "Balance of Power / Deserts of Arrakis" in html_text:
+        raise SystemExit("Arrakis prices are still combined; split Balance of Power and Deserts of Arrakis")
     avails_by_name = {}
     for o in _page_ld(html_text):
         if o.get("@type") == "Product":
             for off in (o.get("offers") or []):
                 if isinstance(off, dict) and off.get("name"):
                     avails_by_name[off["name"]] = off.get("availability")
-    spice_avails = [v for k, v in avails_by_name.items() if "Spice" in k]
+    def avails(pred):
+        return [v for k, v in avails_by_name.items() if pred(k)]
+    spice_avails = avails(lambda k: "Spice" in k)
     if not spice_avails or any(a != "https://schema.org/SoldOut" for a in spice_avails):
         raise SystemExit("Spice Offer must be SoldOut, got " + repr(spice_avails))
-    bop = [v for k, v in avails_by_name.items() if "Balance of Power" in k]
+    deserts = avails(lambda k: "Deserts of Arrakis" in k)
+    if not deserts or any(a != "https://schema.org/SoldOut" for a in deserts):
+        raise SystemExit("Deserts of Arrakis Offers must be SoldOut, got " + repr(deserts))
+    bundle = avails(lambda k: "Everything Bundle" in k)
+    if not bundle or any(a != "https://schema.org/SoldOut" for a in bundle):
+        raise SystemExit("Everything Bundle Offer must be SoldOut, got " + repr(bundle))
+    bop = avails(lambda k: "Balance of Power" in k)
     if not bop or any(a != "https://schema.org/InStock" for a in bop):
         raise SystemExit("Balance of Power Offers must stay InStock, got " + repr(bop))
 
@@ -1875,7 +1886,8 @@ sl_past = sorted([r for r in sl if sl_bucket(r) == "past"], key=lambda r: r["rel
 def sl_price(r):
     ps = r.get("prices") or []
     if not ps: return "TBA"
-    return "; ".join(f"{p['label']} {fmt(p)}" + (" (sold out)" if p.get("sold_out") else "") for p in ps[:3]) + ("; more options on the product page" if len(ps) > 3 else "")
+    show = ps if any(p.get("sold_out") for p in ps) else ps[:3]
+    return "; ".join(f"{p['label']} {fmt(p)}" + (" (sold out)" if p.get("sold_out") else "") for p in show) + ("; more options on the product page" if len(show) < len(ps) else "")
 def sl_when(r):
     if not dated(r): return "Date TBA"
     if r.get("delayed"): return f"Delayed: was due {nice_date(r)}; Wizards says stock may arrive shortly after"
@@ -1896,7 +1908,7 @@ def sl_card(r):
     st = badges(r)
     return (f'<div class=card data-type="Secret Lair"><h3><a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a>{st}</h3>'
             f'<p><b>Date:</b> {E(sl_when(r))}</p>' + (f'<p><b>Sale details:</b> {E(trim(r["window"], 170))}</p>' if r.get("window") else "") +
-            f'<p><b>Price:</b> {E(sl_price(r))}</p><p><b>Contents:</b> {E(cont)}</p><p><b>Our verdict:</b> {E(sl_hub_note(r, n=400 if r["slug"] == ARRAKIS_SLUG else 240))}</p>'
+            f'<p><b>Price:</b> {E(sl_price(r))}</p><p><b>Contents:</b> {E(cont)}</p><p><b>Our verdict:</b> {E(sl_hub_note(r, n=450 if r["slug"] == ARRAKIS_SLUG else 240))}</p>'
             f'<p><a href="{BASE}/p/{r["slug"]}.html">Full details, card list and sources →</a></p>{checked(r)}</div>')
 def sl_section(h, rs, empty):
     return f"<h2>{E(h)}</h2>" + ("".join(sl_card(r) for r in rs) if rs else f"<p>{E(empty)}</p>")
