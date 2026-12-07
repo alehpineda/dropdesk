@@ -2233,6 +2233,7 @@ dec_rows = [
   "No verdict yet",
   nv_nau_set["note"] + " " + nv_nau_cmd["note"]),
 ]
+LYLGS_SRC = "https://magic.wizards.com/en/news/announcements/love-your-local-game-store-returns-with-a-new-sol-ring-promo"
 g_dec_html = (f'<h2 id="{G_DEC_ID}">What MTG to buy or preorder in December 2026</h2>'
   + checked({"last_checked": G_DEC_CHECKED, "source": nv_doom["source"], "field_sources": {"zeta": nv_zeta["source"], "st": nv_st["source"], "nau": nv_nau_set["source"]}})
   + "<p>December drops already on our calendar, plus the Star Trek (in stores) and Nauctis (preorder) calls we have already published. Click a product for its sources. "
@@ -2240,7 +2241,10 @@ g_dec_html = (f'<h2 id="{G_DEC_ID}">What MTG to buy or preorder in December 2026
   + "<table><tr><th>Date</th><th>Product</th><th>MSRP</th><th>Buy / Wait / Skip</th><th>Why</th></tr>"
   + "".join(f"<tr><td>{E(d)}</td><td>{p}</td><td>{E(m)}</td><td><b>{E(v)}</b></td><td>{E(w)}</td></tr>" for d, p, m, v, w in dec_rows) + "</table>"
   + f'<p>Street prices for Star Trek products are in <a href="#star-trek-preorder-prices">Star Trek preorder prices, Nov 9</a>, in the November section below. '
-  f'The <a href="#{G_NOV_ID}">November 2026 buy/preorder table</a> is kept further down this page.</p>')
+  f'The <a href="#{G_NOV_ID}">November 2026 buy/preorder table</a> is kept further down this page.</p>'
+  + f'<p id="lgs-sol-ring"><b>Free Sol Ring promo at local game stores (from Dec 11).</b> Wizards\' Love Your Local Game Store promotion returns Dec 11, 2026 in North America, Asia-Pacific and Japan (Jan 8, 2027 elsewhere): spend $50 on Magic sealed product in one in-person visit at a participating WPN store and get one traditional foil retro-frame Sol Ring promo. '
+  'One per customer, in-store only (not shipped orders), event entry fees don\'t count, and there is no end date: stores hand them out while supplies last. Whether a preorder counts is up to each store, so ask before you pay. '
+  f'If you were already buying Star Trek or Nauctis sealed, putting it into one $50 local-store visit gets you the promo. Source: <a href="{LYLGS_SRC}" rel=nofollow>Wizards, Dec 4, 2026</a>.</p>')
 _rf = g_r("secret-lair-chaos-vault-reality-fracture")
 G_BF_ID = "black-friday-2026"
 _st_sku_href = f"{BASE}/guides/star-trek-mtg-release-guide.html#per-sku-wait-skip"
@@ -2977,6 +2981,9 @@ def ics_events(rs):
             ev.append((r["slug"] + "-prerelease", p0, p1 + datetime.timedelta(days=1), short_name(r) + " prerelease (local game stores)", f"Prerelease events at local game stores, the week before the {nice_date(r)} release (Wizards). Details: {link}", link, stamp, False))
     return ev
 CYBER_LINK = tcg("Magic The Gathering")
+LYLGS_EVENT = ("lgs-sol-ring-promo-2026", datetime.date(2026, 12, 11), datetime.date(2026, 12, 12), "Love Your Local Game Store: Sol Ring promo starts (NA/APAC/Japan)",
+               "Spend $50 on Magic sealed product in one in-person visit at a participating WPN store to get one traditional foil retro-frame Sol Ring promo. Starts Dec 11, 2026 in North America, Asia-Pacific and Japan; Jan 8, 2027 in other regions. One per customer, no end date, while supplies last; each store decides whether preorders count. Source: " + LYLGS_SRC,
+               LYLGS_SRC, "20261207T000000Z", False)
 CYBER_EVENT = ("tcgplayer-cyber-weekend-2026", "20261128T140000Z", "20261202T040000Z", "TCGplayer Cyber Weekend (10% store credit)",
                "TCGplayer Cyber Weekend: Nov 28, 2026 9 AM ET through Dec 1, 2026 11 PM ET. Buyers earn 10% store credit on all products (subscribers 13%+). Source: TCGplayer announcement to affiliates, Nov 16, 2026. Shop: " + CYBER_LINK,
                CYBER_LINK, "20261123T000000Z", True)
@@ -2992,7 +2999,7 @@ def ics(name, desc, rs, extra=()):
                   "SUMMARY:" + ics_esc(summ), "DESCRIPTION:" + ics_esc(dsc), f"URL:{link}", "TRANSP:TRANSPARENT", "END:VEVENT"]
     L.append("END:VCALENDAR")
     return b"".join(ics_fold(l) + b"\r\n" for l in L)
-open("dist/calendar.ics", "wb").write(ics("MTG Drops: MTG release calendar", "Every upcoming Magic: The Gathering release from mtgdrops.com", data, [CYBER_EVENT]))
+open("dist/calendar.ics", "wb").write(ics("MTG Drops: MTG release calendar", "Every upcoming Magic: The Gathering release from mtgdrops.com", data, [CYBER_EVENT, LYLGS_EVENT]))
 open("dist/secret-lair.ics", "wb").write(ics("MTG Drops: Secret Lair drops", "Secret Lair drop dates from mtgdrops.com/secret-lair.html", [r for r in data if r["type"] == "Secret Lair"]))
 # Persist page dates (committed). Only pages built this run are kept.
 _pd_new = json.dumps(dict(sorted(new_dates.items())), indent=1, sort_keys=True) + "\n"
