@@ -116,6 +116,7 @@ def sl_bucket(r):
     if not dated(r) or not sl_sale_open(r): return "up"
     if sl_sale_ended(r): return "past"
     if r.get("on_sale"): return "now"  # leftover / while-supplies-last stock confirmed on the official store
+    if r.get("store_offer") in ("PreOrder", "InStock"): return "now"  # official store Offer confirmed PreOrder/InStock with CTA not SOLD_OUT (stock-check-rules.md): no known sale_end, so the 30-day default is not a sale end (Set Phasers, Dune Balance of Power; Dec 8, 2026)
     if r.get("sale_end"): return "now"
     return "now" if (TODAY - datetime.date.fromisoformat(r["release_date"])).days <= SL_ONSALE_DAYS else "past"
 def is_up(r): return r["release_date"] >= today or bool(r.get("delayed"))  # TBA sorts after digits, so counts as upcoming
