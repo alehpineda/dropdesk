@@ -1765,5 +1765,26 @@
     "placeholder": true,
     "short_name": "Unannounced Universes Beyond Set (Nov 2027)",
     "last_checked": "2026-10-30"
+  },
+  {
+    "slug": "star-wars",
+    "name": "Magic: The Gathering | Star Wars",
+    "type": "Universes Beyond",
+    "universe": "Star Wars",
+    "release_date": "TBA",
+    "announced_year": 2027,
+    "window": "Announced Dec 8, 2026. The first Star Wars set is coming in 2027, for tabletop and Magic: The Gathering Arena. Lucasfilm and Wizards say more details will be unveiled early next year. No release date has been announced",
+    "source": "https://www.starwars.com/news/star-wars-magic-the-gathering",
+    "note": "Announced Dec 8, 2026: Lucasfilm and Wizards of the Coast announced a multi-year Star Wars collaboration, starting in 2027 with the first Magic: The Gathering Star Wars set. No release date, products or prices yet, so no verdict.",
+    "status": "confirmed",
+    "short_name": "Star Wars",
+    "seo_title": "Star Wars MTG: Announced for 2027, Date TBA | MTG Drops",
+    "meta_desc": "Star Wars comes to Magic: The Gathering in 2027, announced Dec 8, 2026. No release date yet. What Lucasfilm and Wizards said, and what is still TBA.",
+    "field_sources": {
+      "Dec 8, 2026 announcement": "https://www.starwars.com/news/star-wars-magic-the-gathering",
+      "Wizards news hub video, Dec 8, 2026": "https://magic.wizards.com/en/news",
+      "Wizards of the Coast on X, Dec 8, 2026": "https://x.com/wizards_magic/status/2130384417977712819"
+    },
+    "last_checked": "2026-12-09"
   }
 ]

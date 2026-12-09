@@ -4,12 +4,12 @@
   "hash": "05cc611b7856f210"
  },
  "guides/mtg-2027-release-schedule.html": {
-  "date": "2026-12-04",
-  "hash": "f3c458d90afbff95"
+  "date": "2026-12-09",
+  "hash": "6c14c018b4b3fb54"
  },
  "guides/mtg-releases-fall-holiday-2026.html": {
-  "date": "2026-12-07",
-  "hash": "210f98750998e519"
+  "date": "2026-12-09",
+  "hash": "dc7216ec7f1eca74"
  },
  "guides/nauctis-the-sunken-realm-release-guide.html": {
   "date": "2026-12-04",
@@ -20,8 +20,8 @@
   "hash": "0104a24492c63a39"
  },
  "index.html": {
-  "date": "2026-12-07",
-  "hash": "274cc695eb2b244f"
+  "date": "2026-12-09",
+  "hash": "8fc21b70d03582f7"
  },
  "newsletter.html": {
   "date": "2026-10-23",
@@ -123,6 +123,10 @@
   "date": "2026-11-23",
   "hash": "40d04490d15af9a1"
  },
+ "p/star-wars.html": {
+  "date": "2026-12-09",
+  "hash": "4f7126b0f50b208e"
+ },
  "p/unannounced-ub-aug-2027.html": {
   "date": "2026-11-19",
   "hash": "f35fb312f14d018c"
@@ -132,8 +136,8 @@
   "hash": "0413150a86b0495c"
  },
  "p/zeta-set-rerelease.html": {
-  "date": "2026-12-06",
-  "hash": "e7f702c83412f4b2"
+  "date": "2026-12-09",
+  "hash": "61851058975165c4"
  },
  "p/zhalfir.html": {
   "date": "2026-11-19",
