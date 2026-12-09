@@ -1323,73 +1323,89 @@ ZETA_PAUPER = "https://magic.wizards.com/en/news/announcements/on-the-zeta-set-i
 SPM_WIKI = "https://mtg.wiki/page/Template:Upcoming_events"
 SPM_POLYGON = "https://www.polygon.com/magic-mtg-spider-man-commander-deck-christmas/"
 SPM_GAMER = "https://www.thegamer.com/magic-the-gathering-spider-man-commander-deck-leak/"
-ZETA_CHECKED = "Dec 6, 2026"
+ZETA_CHECKED = "Dec 9, 2026"
 ZETA_THEGAMER = "https://www.thegamer.com/mtg-zeta-set-card-prices-rising/"
 ZETA_CARDBOARD = "https://www.thecardboardchronicles.com/post/revisiting-the-zeta-set-relaunch"
+ZETA_XPOST = "https://x.com/MTGSecretLair/status/2130714598919573806"  # @MTGSecretLair, Dec 9, 2026 17:22 UTC (11:22 AM CT): "available now"
 SPM_CHECKED = "Dec 5, 2026"
 
 def zeta_expand(r):
     ann, upd, pau = phasers_link(ZETA_ANN, "Sep 1, 2026 announcement"), phasers_link(ZETA_UPDATE, "Oct 1, 2026 update"), phasers_link(ZETA_PAUPER, "On The Zeta Set in Pauper")
     store = phasers_link(SL_STORE, "MagicSecretLair.com")
+    xpost = phasers_link(ZETA_XPOST, "@MTGSecretLair post (Dec 9, 11:22 AM CT)")
     tg, cc = phasers_link(ZETA_THEGAMER, "TheGamer (Nov 25, 2026)"), phasers_link(ZETA_CARDBOARD, "The Cardboard Chronicles")
-    lead = (
-        f"<p><b>Quick answer (checked {ZETA_CHECKED}):</b> The Zeta Set re-release goes on sale Wednesday, Dec 9, 2026, "
-        f"for one 24-hour window at {store}, at $19.92 per 7-card pack. This rerun is print-to-demand: Wizards says every order "
-        f"placed in the window will be filled. It is a second release of the same Secret Lair x MSCHF product; if you searched for a Zeta Set reprint date, Dec 9 is it. "
-        f"Orders are estimated to ship in the second half of 2027 ({upd}). Price and date: {ann}.</p>")
-    mid = (
-        f"<h2>What time does the Zeta Set sale start, and is there a limit?</h2>"
+    hub = f'<a href="{BASE}/secret-lair.html#ship-dates">Secret Lair ship-date table</a>'
+    ct = chicago_today()
+    sale_day, after = ct == datetime.date(2026, 12, 9), ct > datetime.date(2026, 12, 9)
+    closed = ct > datetime.date(2026, 12, 10)  # 24 hours from a Dec 9 open has ended by Dec 11 in any US zone
+    if closed:
+        status = f"<p><b>Status (Dec 9, 2026 sale):</b> The 24-hour order window opened on Wed Dec 9, 2026 and has closed. Wizards announced it as “available now” in an {xpost}.</p>"
+    elif after:
+        status = f"<p><b>Status:</b> The 24-hour order window opened on Wed Dec 9, 2026. Wizards announced it as “available now” in an {xpost} and hasn't posted an exact end time; 24 hours from that post is about 11:22 AM CT on Thu Dec 10.</p>"
+    elif sale_day:
+        status = f"<p><b>On sale now — Wed Dec 9, 2026, 24-hour window.</b> Wizards' {xpost} says the Chaos Vault is open for a 24-hour limited order window and every order placed during that time will be fulfilled. Wizards hasn't posted an exact start or end time; 24 hours from that post is about 11:22 AM CT on Thu Dec 10.</p>"
+    else:
+        status = ""
+    when = ("ran for one 24-hour window starting Wednesday, Dec 9, 2026" if after else "is on sale now, Wednesday, Dec 9, 2026, for one 24-hour window")
+    lead = status + (
+        f"<p><b>Quick answer (checked {ZETA_CHECKED}):</b> The Zeta Set re-release {when} "
+        f"at {store}, at $19.92 per 7-card pack. It is print-to-demand: every order placed in the window is filled, so it can't sell out. "
+        f"It is a second sale of the same Secret Lair x MSCHF product, not a new set. "
+        f"Orders are estimated to begin shipping in the second half of 2027 ({upd}), so it is not a Christmas 2026 gift.</p>")
+    missed = (
+        f"<h2>Missed the Zeta Set re-release? What now</h2>"
+        f"<p>The Dec 9 window was the only re-release Wizards has announced. As of {ZETA_CHECKED}, Wizards hasn't announced another Zeta Set sale ({ann}, {upd}). "
+        "If you missed it, the only route is singles or sealed packs from other players. There is no rush: Dec 9 orders don't ship until the second half of 2027, "
+        "so resale supply from this run won't exist for months, and our call stays the same: no need to pay scalper prices.</p>") if after else ""
+    mid = missed + (
+        f"<h2>What time does the Zeta Set sale start and end, and is there a limit?</h2>"
         "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
         f"<tr><td>Sale date</td><td>Wednesday, Dec 9, 2026, one 24-hour window</td><td>Wizards, {upd}</td></tr>"
-        f"<tr><td>Start time</td><td>TBA as of {ZETA_CHECKED}</td><td>Not in the Oct 1 update; no @MTGSecretLair post as of {ZETA_CHECKED}</td></tr>"
-        f"<tr><td>Purchase limit</td><td>TBA as of {ZETA_CHECKED}</td><td>Not in Wizards' posts as of {ZETA_CHECKED}</td></tr>"
+        f"<tr><td>Window open</td><td>Open by 11:22 AM CT, Dec 9 (“available now”); exact start time not posted by Wizards (checked {ZETA_CHECKED})</td><td>{xpost}</td></tr>"
+        f"<tr><td>Window end</td><td>Not posted by Wizards (checked {ZETA_CHECKED}); about 11:22 AM CT Thu Dec 10 if counted from the post</td><td>{xpost}</td></tr>"
+        f"<tr><td>Purchase limit</td><td>Not posted by Wizards (checked {ZETA_CHECKED})</td><td>Not in Wizards' articles or the Dec 9 post</td></tr>"
         f"<tr><td>Price</td><td>$19.92 per 7-card pack</td><td>Wizards, {ann}</td></tr>"
         "</table>"
-        f"<p>Wizards hasn't published a start time or a purchase limit for Dec 9. Some outlets report 9 AM PT and a 12-pack limit per account "
-        f"({tg} says both; {cc} reports 9 AM PT and credits the 12-pack figure to TheGamer). Wizards hasn't confirmed either. "
-        "The Sep 1 announcement's pre-sale checklist still shows an 8 AM PT pre-queue and 9 AM PT go-live, but that checklist was written for the September queue sale. "
-        "Check the product page on Dec 9 before you plan a budget around 12 packs.</p>"
-        f"<h2>How the Dec 9 order window works</h2>"
-        f"<p>Per Wizards' {upd}, the re-release is a single 24-hour limited order window on Dec 9, 2026, at {store}. "
-        "Every order placed during that window will be fulfilled, so it is not a race for a fixed pile of leftover stock.</p>"
-        "<h2>How to order on Dec 9</h2>"
+        f"<p>Before the sale, some outlets reported a 9 AM PT start and a 12-pack limit per account ({tg}, {cc}). Wizards' Dec 9 post doesn't state either, "
+        "so check the limit on the product page itself.</p>"
+        "<h2>How to order</h2>"
         "<ol>"
-        f"<li>Before Dec 9, create or sign in to your Wizards account and check that {store} logs you in.</li>"
-        "<li>Save your shipping address and payment method in the account so checkout is quick.</li>"
-        "<li>On Wednesday, Dec 9, open the Zeta Set product page any time during the 24-hour window. Wizards says every order in the window is filled, so you don't need to be there at the first minute.</li>"
-        "<li>Check the per-account limit on the product page. Wizards hasn't published one; outlets report 12 packs.</li>"
-        "<li>Finish checkout. Adding packs to your cart doesn't reserve them.</li>"
+        f"<li>Sign in to your Wizards account at {store} with your shipping address and payment saved.</li>"
+        "<li>Open the Zeta Set product page while the 24-hour window is open. Every order in the window is filled, so there is no first-minute race.</li>"
+        "<li>Check the per-account limit shown on the product page, then finish checkout. Adding packs to your cart doesn't reserve them.</li>"
         "<li>Keep the order confirmation email. If you complete an order and no confirmation arrives, contact Secret Lair customer support.</li>"
         "</ol>"
-        f"<h2>When will it ship?</h2>"
-        f"<p>Wizards estimates these Dec 9 orders will begin shipping in the second half of 2027, and says more timing "
-        f"details will come closer to the sale ({upd}). That is not a Christmas 2026 gift.</p>")
+        f"<h2>When will my Zeta order ship?</h2>"
+        f"<p>Wizards estimates Dec 9 orders will begin shipping in the second half of 2027 and says more timing details will follow ({upd}). "
+        f"That is not a Christmas 2026 gift. Wizards' US ship windows for every current drop are in our {hub}.</p>")
     deepen = (
         f"<h2>Is the Zeta Set legal, and what about Pauper?</h2>"
         f"<p>These are reprints with playtest-inspired treatments. The {ann} notes that common cards from this release "
         f"will affect Pauper legality. In the {pau} article (Sep 4, 2026), Gavin Verhey wrote for the Pauper Format Panel "
         "that the twelve cards printed at common for the first time in this set are legal in tabletop Pauper as of Sep 7, 2026 "
         "(Magic Online followed on Sep 23, 2026). Narcomoeba and Price of Progress were banned from Pauper when that took effect.</p>"
-        f"<h2>Add Dec 9 to your calendar</h2>"
-        f"<p>The re-release is already on our calendar as an all-day event on Dec 9, 2026, because Wizards has not published a start hour. "
+        f"<h2>Calendar</h2>"
+        f"<p>The re-release is on our calendar as an all-day event on Dec 9, 2026. "
         f"{ics_link('calendar.ics')} for every release, or {ics_link('secret-lair.ics')} for Secret Lair dates only.</p>")
     faqs = [
-        ("When is the Zeta Set re-release?",
-         f"Wednesday, Dec 9, 2026, in one 24-hour window at {store}. Wizards says everyone who orders during that window will have it fulfilled. Source: {upd}."),
+        ("When is the Zeta Set coming out?",
+         f"The re-release sale is Wednesday, Dec 9, 2026, one 24-hour window at {store}; orders are estimated to begin shipping in the second half of 2027. Sources: {upd} and {xpost}."),
         ("How much is the Zeta Set?",
          f"$19.92 per 7-card pack at {store}, per Wizards' {ann}."),
-        ("What time does the Zeta Set sale start?",
-         f"Wizards hasn't published a start time for Dec 9 (TBA as of {ZETA_CHECKED}). Some outlets report 9 AM PT ({tg}, {cc}); Wizards hasn't confirmed it."),
+        ("What time does the Zeta Set sale start and end?",
+         f"Wizards hasn't posted exact times (checked {ZETA_CHECKED}). Its {xpost} said the 24-hour window was open, so it closes about 11:22 AM CT on Thu Dec 10 if counted from that post. Some outlets had reported a 9 AM PT start ({tg}, {cc}); Wizards hasn't confirmed it."),
         ("Is there a purchase limit on the Zeta Set re-release?",
-         f"Not confirmed by Wizards as of {ZETA_CHECKED}. {tg} reports 12 packs per account, the same as the September sale. Check the product page on Dec 9."),
+         f"Wizards hasn't posted one (checked {ZETA_CHECKED}). {tg} reported 12 packs per account, the same as the September sale. The product page shows the limit that applies."),
+        ("Will every Zeta order be filled?",
+         f"Yes. Wizards says every order placed during the 24-hour window will be fulfilled, so it can't sell out during the window. Sources: {upd} and {xpost}."),
         ("Is the Zeta Set a reprint or a rerun?",
          f"It is a rerun: a second sale of the same Secret Lair x MSCHF: The Zeta Set product at $19.92, printed to demand for every order in the Dec 9 window. Sources: {ann} and {upd}."),
-        ("Do I need to be online at the exact start?",
-         f"No. Wizards says everyone who orders during the 24-hour window will have it fulfilled, so there is no first-minute race. Source: {upd}."),
         ("When will Zeta Set orders ship?",
-         f"Wizards estimates Dec 9 orders will begin shipping in the second half of 2027, with more timing details closer to the sale. Source: {upd}."),
+         f"Wizards estimates Dec 9 orders will begin shipping in the second half of 2027, with more timing details to come. Source: {upd}. See our {hub} for other drops."),
         ("Will Zeta Set orders arrive by Christmas?",
          f"No. Wizards estimates these orders will begin shipping in the second half of 2027, so this is not a Christmas 2026 gift. Source: {upd}."),
+        ("Will the Zeta Set be re-released again?",
+         f"Wizards hasn't announced another Zeta Set sale after Dec 9, 2026 (checked {ZETA_CHECKED}). Sources: {ann} and {upd}."),
         (f"Should I buy {short_name(r)}?", E(r["note"])),
         ("What's in the Zeta Set?",
          "Each copy is one Zeta Booster with 7 randomized cards: 3 commons, 2 uncommons, 1 wildcard of any rarity, and 1 rare or mythic rare. There are 121 different cards in the set. Most use a black-and-white photocopy treatment; 10% are photocopy negative and 5% have the color banding treatment. Source: Wizards' Sep 1, 2026 announcement."),
