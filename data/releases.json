@@ -705,9 +705,9 @@
     "name": "Secret Lair x MSCHF: The Zeta Set (re-release)",
     "type": "Secret Lair",
     "release_date": "2026-12-09",
-    "window": "Single 24-hour order window, listed by Wizards as Dec 9 – Dec 10, 2026 (open per @MTGSecretLair post at 11:22 AM CT Dec 9); every order filled; shipping estimated 2H 2027: US Aug – Nov 2027 per Wizards' shipping-status page (updated Dec 9, 2026). Exact start/end time and purchase limit not posted by Wizards as of Dec 10, 2026",
+    "window": "Single 24-hour order window, listed by Wizards as Dec 9 – Dec 10, 2026 (open per @MTGSecretLair post at 11:22 AM CT Dec 9); every order filled; shipping estimated 2H 2027: US Aug – Nov 2027 per Wizards' shipping-status page (updated Dec 9, 2026). Ended 8:59 AM PT Dec 10, 2026 (store page: No longer available); window opened 9:00 AM PT Dec 9 per the store page; no purchase limit shown",
     "source": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
-    "note": "Wizards confirmed a 24-hour print-to-demand window, so there's no need to rush or pay scalper prices. US orders are estimated to ship August – November 2027.",
+    "note": "Wizards ran a 24-hour print-to-demand window (Dec 9–10, 2026) and the sale has ended; every order placed in it will be filled, so there's no need to pay scalper prices. US orders are estimated to ship August – November 2027.",
     "status": "confirmed",
     "prices": [
       {
@@ -745,7 +745,8 @@
       "Dec 9 window open (available now)": "https://x.com/MTGSecretLair/status/2130714598919573806",
       "Dec 9 – Dec 10 sale window, Aug – Nov 2027 US ship estimate, Pre-Production status": "https://secretlair-support.wizards.com/hc/en-us/articles/5149533669652-Secret-Lair-Production-and-Shipping-Status"
     },
-    "last_checked": "2026-12-10"
+    "last_checked": "2026-12-10",
+    "sale_end": "2026-12-10T08:59:00-08:00"
   },
   {
     "slug": "nauctis-the-sunken-realm",

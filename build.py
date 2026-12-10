@@ -1324,6 +1324,7 @@ SPM_WIKI = "https://mtg.wiki/page/Template:Upcoming_events"
 SPM_POLYGON = "https://www.polygon.com/magic-mtg-spider-man-commander-deck-christmas/"
 SPM_GAMER = "https://www.thegamer.com/magic-the-gathering-spider-man-commander-deck-leak/"
 ZETA_CHECKED = "Dec 10, 2026"
+ZETA_STORE_PAGE = "https://secretlair.wizards.com/us/product/1256600/secret-lair-x-mschf-the-zeta-set-24-hour-order-window"  # real-browser check Dec 10, 2026 ~1:00 PM CT: "NO LONGER AVAILABLE", no sold-out badge; "All orders placed between Wed Dec 9, 2026 9:00 AM PT and Thu Dec 10, 2026 8:59 AM PT will be fulfilled"; ships est. Aug 2027 N. America, Sep 2027 EU/UK
 ZETA_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated December 9, 2026" (fetched Dec 10, 2026): Zeta 24-Hour Order Window Dec 9 – Dec 10, 2026; US release est. Aug 2027, US ship est. Aug – Nov 2027; EU/UK release est. Sep 2027, ship est. Sep – Dec 2027; Pre-Production
 ZETA_THEGAMER = "https://www.thegamer.com/mtg-zeta-set-card-prices-rising/"
 ZETA_CARDBOARD = "https://www.thecardboardchronicles.com/post/revisiting-the-zeta-set-relaunch"
@@ -1339,11 +1340,13 @@ def zeta_expand(r):
     shp = phasers_link(PHASERS_SHIP, f"Secret Lair shipping-status page (updated {ZETA_SHIP_UPDATED})")
     ct = chicago_today()
     sale_day, after = ct == datetime.date(2026, 12, 9), ct > datetime.date(2026, 12, 9)
+    ended = ct >= datetime.date(2026, 12, 10)  # window confirmed closed on the store page Dec 10, 2026 (8:59 AM PT / 10:59 AM CT)
+    sp = phasers_link(ZETA_STORE_PAGE, "Secret Lair product page")
     closed = ct > datetime.date(2026, 12, 10)  # 24 hours from a Dec 9 open has ended by Dec 11 in any US zone
     if closed:
         status = f"<p><b>Status (Dec 9, 2026 sale):</b> The 24-hour order window opened on Wed Dec 9, 2026 and has closed. Wizards announced it as “available now” in an {xpost}. Wizards' {shp} lists the sale window as Dec 9 – Dec 10, 2026 and the order status as Pre-Production.</p>"
     elif after:
-        status = f"<p><b>Status (checked {ZETA_CHECKED}):</b> The 24-hour order window opened on Wed Dec 9, 2026. Wizards announced it as “available now” in an {xpost}. Wizards' {shp} lists the sale window as Dec 9 – Dec 10, 2026 but gives no exact end time; 24 hours from that post is about 11:22 AM CT on Thu Dec 10.</p>"
+        status = f"<p><b>Status (checked {ZETA_CHECKED}): the sale has ended.</b> The 24-hour order window ran from 9:00 AM PT Wed Dec 9, 2026 to 8:59 AM PT Thu Dec 10 (10:59 AM CT). Wizards announced it as “available now” in an {xpost}. The {sp} now reads “No longer available”; it does not say sold out, and Wizards says every order placed in the window will be fulfilled. Wizards' {shp} lists the order status as Pre-Production.</p>"
     elif sale_day:
         status = f"<p><b>On sale now — Wed Dec 9, 2026, 24-hour window.</b> Wizards' {xpost} says the Chaos Vault is open for a 24-hour limited order window and every order placed during that time will be fulfilled. Wizards hasn't posted an exact start or end time; 24 hours from that post is about 11:22 AM CT on Thu Dec 10.</p>"
     else:
@@ -1351,32 +1354,34 @@ def zeta_expand(r):
     when = ("ran for one 24-hour window starting Wednesday, Dec 9, 2026" if after else "is on sale now, Wednesday, Dec 9, 2026, for one 24-hour window")
     lead = status + (
         f"<p><b>Quick answer (checked {ZETA_CHECKED}):</b> The Zeta Set re-release {when} "
-        f"at {store}, at $19.92 per 7-card pack. It is print-to-demand: every order placed in the window is filled, so it can't sell out. "
+        f"at {store}, at $19.92 per 7-card pack. It is print-to-demand: every order placed in the window is filled, so it " + ("didn't sell out; the window closed." if ended else "can't sell out.") + " "
         f"It is a second sale of the same Secret Lair x MSCHF product, not a new set. "
         f"Wizards' {shp} estimates US orders will ship August – November 2027 (US store release estimated August 2027; EU/UK shipping September – December 2027), with status Pre-Production. It is not a Christmas 2026 gift.</p>")
     missed = (
         f"<h2>Missed the Zeta Set re-release? What now</h2>"
         f"<p>The Dec 9 window was the only re-release Wizards has announced. As of {ZETA_CHECKED}, Wizards hasn't announced another Zeta Set sale ({ann}, {upd}). "
-        "If you missed it, the only route is singles or sealed packs from other players. There is no rush: Wizards estimates US orders from this window ship August – November 2027, "
+        f"If you missed it, the only route is singles or sealed packs from other players: check current aftermarket prices on <a href=\"{tcg('The Zeta Set')}\" rel=\"sponsored nofollow\">TCGplayer</a> (affiliate link). There is no rush: Wizards estimates US orders from this window ship August – November 2027, "
         "so resale supply from this run won't exist for months, and our call stays the same: no need to pay scalper prices.</p>") if after else ""
     mid = missed + (
         f"<h2>What time does the Zeta Set sale start and end, and is there a limit?</h2>"
         "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
         f"<tr><td>Sale date</td><td>Wednesday, Dec 9, 2026, one 24-hour window</td><td>Wizards, {upd}</td></tr>"
-        f"<tr><td>Window open</td><td>Open by 11:22 AM CT, Dec 9 (“available now”); exact start time not posted by Wizards (checked {ZETA_CHECKED})</td><td>{xpost}</td></tr>"
-        f"<tr><td>Window end</td><td>Dec 10, 2026 (sale window Dec 9 – Dec 10); exact end time not posted by Wizards (checked {ZETA_CHECKED}); about 11:22 AM CT Thu Dec 10 if counted from the post</td><td>{shp}; {xpost}</td></tr>"
-        f"<tr><td>Purchase limit</td><td>Not posted by Wizards (checked {ZETA_CHECKED})</td><td>Not in Wizards' articles or the Dec 9 post</td></tr>"
+        f"<tr><td>Window open</td><td>{"9:00 AM PT (11:00 AM CT) Wed Dec 9, 2026" if ended else "Open by 11:22 AM CT, Dec 9 (“available now”); exact start time not posted by Wizards (checked " + ZETA_CHECKED + ")"}</td><td>{sp if ended else xpost}</td></tr>"
+        f"<tr><td>Window end</td><td>{"Closed 8:59 AM PT (10:59 AM CT) Thu Dec 10, 2026; the page reads “No longer available” (checked " + ZETA_CHECKED + ")" if ended else "Dec 10, 2026 (sale window Dec 9 – Dec 10); exact end time not posted by Wizards (checked " + ZETA_CHECKED + "); about 11:22 AM CT Thu Dec 10 if counted from the post"}</td><td>{sp if ended else shp + "; " + xpost}</td></tr>"
+        f"<tr><td>Purchase limit</td><td>{"None shown on the closed product page (checked " + ZETA_CHECKED + ")" if ended else "Not posted by Wizards (checked " + ZETA_CHECKED + ")"}</td><td>{sp if ended else "Not in Wizards' articles or the Dec 9 post"}</td></tr>"
         f"<tr><td>Price</td><td>$19.92 per 7-card pack</td><td>Wizards, {ann}</td></tr>"
         "</table>"
-        f"<p>Before the sale, some outlets reported a 9 AM PT start and a 12-pack limit per account ({tg}, {cc}). Wizards' Dec 9 post doesn't state either, "
-        "so check the limit on the product page itself.</p>"
-        "<h2>How to order</h2>"
-        "<ol>"
-        f"<li>Sign in to your Wizards account at {store} with your shipping address and payment saved.</li>"
-        "<li>Open the Zeta Set product page while the 24-hour window is open. Every order in the window is filled, so there is no first-minute race.</li>"
-        "<li>Check the per-account limit shown on the product page, then finish checkout. Adding packs to your cart doesn't reserve them.</li>"
-        "<li>Keep the order confirmation email. If you complete an order and no confirmation arrives, contact Secret Lair customer support.</li>"
-        "</ol>"
+        + (f"<p>Before the sale, some outlets reported a 9 AM PT start and a 12-pack limit per account ({tg}, {cc}). The window has closed and the product page shows no limit.</p>" if ended else "".join([
+            f"<p>Before the sale, some outlets reported a 9 AM PT start and a 12-pack limit per account ({tg}, {cc}). Wizards' Dec 9 post doesn't state either, ",
+            "so check the limit on the product page itself.</p>",
+            "<h2>How to order</h2>",
+            "<ol>",
+            f"<li>Sign in to your Wizards account at {store} with your shipping address and payment saved.</li>",
+            "<li>Open the Zeta Set product page while the 24-hour window is open. Every order in the window is filled, so there is no first-minute race.</li>",
+            "<li>Check the per-account limit shown on the product page, then finish checkout. Adding packs to your cart doesn't reserve them.</li>",
+            "<li>Keep the order confirmation email. If you complete an order and no confirmation arrives, contact Secret Lair customer support.</li>",
+            "</ol>"
+        ])) +
         f"<h2>When will my Zeta order ship?</h2>"
         f"<p>Wizards added the Dec 9 – Dec 10 order window to its {shp}. Its estimates, checked {ZETA_CHECKED}:</p>"
         "<table><tr><th>Store</th><th>Release date (est.)</th><th>Expected shipping (est.)</th><th>Order status</th></tr>"
@@ -1400,11 +1405,11 @@ def zeta_expand(r):
         ("How much is the Zeta Set?",
          f"$19.92 per 7-card pack at {store}, per Wizards' {ann}."),
         ("What time does the Zeta Set sale start and end?",
-         f"Wizards hasn't posted exact times (checked {ZETA_CHECKED}); its {shp} lists the window as Dec 9 – Dec 10, 2026. Its {xpost} said the 24-hour window was open, so it closes about 11:22 AM CT on Thu Dec 10 if counted from that post. Some outlets had reported a 9 AM PT start ({tg}, {cc}); Wizards hasn't confirmed it."),
+         f"It ran from 9:00 AM PT Wed Dec 9, 2026 to 8:59 AM PT Thu Dec 10 (10:59 AM CT), per the {sp} (checked {ZETA_CHECKED}). It has ended. Outlets had reported the 9 AM PT start ({tg}, {cc})."),
         ("Is there a purchase limit on the Zeta Set re-release?",
-         f"Wizards hasn't posted one (checked {ZETA_CHECKED}). {tg} reported 12 packs per account, the same as the September sale. The product page shows the limit that applies."),
+         f"The {sp} shows no purchase limit (checked {ZETA_CHECKED}), and the window has ended. {tg} had reported 12 packs per account, the same as the September sale; Wizards did not confirm it."),
         ("Will every Zeta order be filled?",
-         f"Yes. Wizards says every order placed during the 24-hour window will be fulfilled, so it can't sell out during the window. Sources: {upd} and {xpost}."),
+         f"Yes. Wizards says every order placed during the 24-hour window will be fulfilled, so it didn't sell out; the window just closed. Sources: {upd} and {xpost}."),
         ("Is the Zeta Set a reprint or a rerun?",
          f"It is a rerun: a second sale of the same Secret Lair x MSCHF: The Zeta Set product at $19.92, printed to demand for every order in the Dec 9 window. Sources: {ann} and {upd}."),
         ("When will Zeta Set orders ship?",
