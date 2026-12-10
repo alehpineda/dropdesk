@@ -705,9 +705,9 @@
     "name": "Secret Lair x MSCHF: The Zeta Set (re-release)",
     "type": "Secret Lair",
     "release_date": "2026-12-09",
-    "window": "Wed Dec 9, 2026: single 24-hour order window (open per @MTGSecretLair post at 11:22 AM CT Dec 9); every order filled; shipping estimated 2H 2027. Exact start/end time and purchase limit not posted by Wizards as of Dec 9, 2026",
+    "window": "Single 24-hour order window, listed by Wizards as Dec 9 – Dec 10, 2026 (open per @MTGSecretLair post at 11:22 AM CT Dec 9); every order filled; shipping estimated 2H 2027: US Aug – Nov 2027 per Wizards' shipping-status page (updated Dec 9, 2026). Exact start/end time and purchase limit not posted by Wizards as of Dec 10, 2026",
     "source": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
-    "note": "Wizards confirmed a 24-hour print-to-demand window, so there's no need to rush or pay scalper prices. Orders are estimated to ship in the second half of 2027.",
+    "note": "Wizards confirmed a 24-hour print-to-demand window, so there's no need to rush or pay scalper prices. US orders are estimated to ship August – November 2027.",
     "status": "confirmed",
     "prices": [
       {
@@ -736,15 +736,16 @@
       ]
     ],
     "short_name": "The Zeta Set re-release",
-    "seo_title": "Zeta Set Re-release: Dec 9 Sale, Ships 2H 2027 | MTG Drops",
-    "meta_desc": "The Zeta Set re-release sale is Dec 9, 2026: one 24-hour window at MagicSecretLair.com for $19.92. Every order is filled; orders ship 2H 2027 (est.).",
+    "seo_title": "Zeta Set Re-release Ships Aug–Nov 2027 (Est.) | MTG Drops",
+    "meta_desc": "The Zeta Set re-release ran one 24-hour window, Dec 9–10, 2026, at $19.92. Every order is filled; Wizards estimates US shipping Aug–Nov 2027.",
     "field_sources": {
       "price, contents, Dec 9 window": "https://magic.wizards.com/en/news/announcements/chaos-vault-the-zeta-set-puts-the-playtest-in-your-hands",
       "fulfillment and 2H 2027 shipping": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
       "Pauper legality": "https://magic.wizards.com/en/news/announcements/on-the-zeta-set-in-pauper",
-      "Dec 9 window open (available now)": "https://x.com/MTGSecretLair/status/2130714598919573806"
+      "Dec 9 window open (available now)": "https://x.com/MTGSecretLair/status/2130714598919573806",
+      "Dec 9 – Dec 10 sale window, Aug – Nov 2027 US ship estimate, Pre-Production status": "https://secretlair-support.wizards.com/hc/en-us/articles/5149533669652-Secret-Lair-Production-and-Shipping-Status"
     },
-    "last_checked": "2026-12-09"
+    "last_checked": "2026-12-10"
   },
   {
     "slug": "nauctis-the-sunken-realm",

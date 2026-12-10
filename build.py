@@ -1323,7 +1323,8 @@ ZETA_PAUPER = "https://magic.wizards.com/en/news/announcements/on-the-zeta-set-i
 SPM_WIKI = "https://mtg.wiki/page/Template:Upcoming_events"
 SPM_POLYGON = "https://www.polygon.com/magic-mtg-spider-man-commander-deck-christmas/"
 SPM_GAMER = "https://www.thegamer.com/magic-the-gathering-spider-man-commander-deck-leak/"
-ZETA_CHECKED = "Dec 9, 2026"
+ZETA_CHECKED = "Dec 10, 2026"
+ZETA_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated December 9, 2026" (fetched Dec 10, 2026): Zeta 24-Hour Order Window Dec 9 – Dec 10, 2026; US release est. Aug 2027, US ship est. Aug – Nov 2027; EU/UK release est. Sep 2027, ship est. Sep – Dec 2027; Pre-Production
 ZETA_THEGAMER = "https://www.thegamer.com/mtg-zeta-set-card-prices-rising/"
 ZETA_CARDBOARD = "https://www.thecardboardchronicles.com/post/revisiting-the-zeta-set-relaunch"
 ZETA_XPOST = "https://x.com/MTGSecretLair/status/2130714598919573806"  # @MTGSecretLair, Dec 9, 2026 17:22 UTC (11:22 AM CT): "available now"
@@ -1335,13 +1336,14 @@ def zeta_expand(r):
     xpost = phasers_link(ZETA_XPOST, "@MTGSecretLair post (Dec 9, 11:22 AM CT)")
     tg, cc = phasers_link(ZETA_THEGAMER, "TheGamer (Nov 25, 2026)"), phasers_link(ZETA_CARDBOARD, "The Cardboard Chronicles")
     hub = f'<a href="{BASE}/secret-lair.html#ship-dates">Secret Lair ship-date table</a>'
+    shp = phasers_link(PHASERS_SHIP, f"Secret Lair shipping-status page (updated {ZETA_SHIP_UPDATED})")
     ct = chicago_today()
     sale_day, after = ct == datetime.date(2026, 12, 9), ct > datetime.date(2026, 12, 9)
     closed = ct > datetime.date(2026, 12, 10)  # 24 hours from a Dec 9 open has ended by Dec 11 in any US zone
     if closed:
-        status = f"<p><b>Status (Dec 9, 2026 sale):</b> The 24-hour order window opened on Wed Dec 9, 2026 and has closed. Wizards announced it as “available now” in an {xpost}.</p>"
+        status = f"<p><b>Status (Dec 9, 2026 sale):</b> The 24-hour order window opened on Wed Dec 9, 2026 and has closed. Wizards announced it as “available now” in an {xpost}. Wizards' {shp} lists the sale window as Dec 9 – Dec 10, 2026 and the order status as Pre-Production.</p>"
     elif after:
-        status = f"<p><b>Status:</b> The 24-hour order window opened on Wed Dec 9, 2026. Wizards announced it as “available now” in an {xpost} and hasn't posted an exact end time; 24 hours from that post is about 11:22 AM CT on Thu Dec 10.</p>"
+        status = f"<p><b>Status (checked {ZETA_CHECKED}):</b> The 24-hour order window opened on Wed Dec 9, 2026. Wizards announced it as “available now” in an {xpost}. Wizards' {shp} lists the sale window as Dec 9 – Dec 10, 2026 but gives no exact end time; 24 hours from that post is about 11:22 AM CT on Thu Dec 10.</p>"
     elif sale_day:
         status = f"<p><b>On sale now — Wed Dec 9, 2026, 24-hour window.</b> Wizards' {xpost} says the Chaos Vault is open for a 24-hour limited order window and every order placed during that time will be fulfilled. Wizards hasn't posted an exact start or end time; 24 hours from that post is about 11:22 AM CT on Thu Dec 10.</p>"
     else:
@@ -1351,18 +1353,18 @@ def zeta_expand(r):
         f"<p><b>Quick answer (checked {ZETA_CHECKED}):</b> The Zeta Set re-release {when} "
         f"at {store}, at $19.92 per 7-card pack. It is print-to-demand: every order placed in the window is filled, so it can't sell out. "
         f"It is a second sale of the same Secret Lair x MSCHF product, not a new set. "
-        f"Orders are estimated to begin shipping in the second half of 2027 ({upd}), so it is not a Christmas 2026 gift.</p>")
+        f"Wizards' {shp} estimates US orders will ship August – November 2027 (US store release estimated August 2027; EU/UK shipping September – December 2027), with status Pre-Production. It is not a Christmas 2026 gift.</p>")
     missed = (
         f"<h2>Missed the Zeta Set re-release? What now</h2>"
         f"<p>The Dec 9 window was the only re-release Wizards has announced. As of {ZETA_CHECKED}, Wizards hasn't announced another Zeta Set sale ({ann}, {upd}). "
-        "If you missed it, the only route is singles or sealed packs from other players. There is no rush: Dec 9 orders don't ship until the second half of 2027, "
+        "If you missed it, the only route is singles or sealed packs from other players. There is no rush: Wizards estimates US orders from this window ship August – November 2027, "
         "so resale supply from this run won't exist for months, and our call stays the same: no need to pay scalper prices.</p>") if after else ""
     mid = missed + (
         f"<h2>What time does the Zeta Set sale start and end, and is there a limit?</h2>"
         "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
         f"<tr><td>Sale date</td><td>Wednesday, Dec 9, 2026, one 24-hour window</td><td>Wizards, {upd}</td></tr>"
         f"<tr><td>Window open</td><td>Open by 11:22 AM CT, Dec 9 (“available now”); exact start time not posted by Wizards (checked {ZETA_CHECKED})</td><td>{xpost}</td></tr>"
-        f"<tr><td>Window end</td><td>Not posted by Wizards (checked {ZETA_CHECKED}); about 11:22 AM CT Thu Dec 10 if counted from the post</td><td>{xpost}</td></tr>"
+        f"<tr><td>Window end</td><td>Dec 10, 2026 (sale window Dec 9 – Dec 10); exact end time not posted by Wizards (checked {ZETA_CHECKED}); about 11:22 AM CT Thu Dec 10 if counted from the post</td><td>{shp}; {xpost}</td></tr>"
         f"<tr><td>Purchase limit</td><td>Not posted by Wizards (checked {ZETA_CHECKED})</td><td>Not in Wizards' articles or the Dec 9 post</td></tr>"
         f"<tr><td>Price</td><td>$19.92 per 7-card pack</td><td>Wizards, {ann}</td></tr>"
         "</table>"
@@ -1376,8 +1378,13 @@ def zeta_expand(r):
         "<li>Keep the order confirmation email. If you complete an order and no confirmation arrives, contact Secret Lair customer support.</li>"
         "</ol>"
         f"<h2>When will my Zeta order ship?</h2>"
-        f"<p>Wizards estimates Dec 9 orders will begin shipping in the second half of 2027 and says more timing details will follow ({upd}). "
-        f"That is not a Christmas 2026 gift. Wizards' US ship windows for every current drop are in our {hub}.</p>")
+        f"<p>Wizards added the Dec 9 – Dec 10 order window to its {shp}. Its estimates, checked {ZETA_CHECKED}:</p>"
+        "<table><tr><th>Store</th><th>Release date (est.)</th><th>Expected shipping (est.)</th><th>Order status</th></tr>"
+        "<tr><td>US</td><td>August 2027</td><td>August 2027 – November 2027</td><td>Pre-Production</td></tr>"
+        "<tr><td>EU/UK</td><td>September 2027</td><td>September 2027 – December 2027</td><td>Pre-Production</td></tr>"
+        "</table>"
+        f"<p>Pre-Production means the manufacturer is preparing for production; the cards are not being printed yet. Wizards marks these dates as subject to change. "
+        f"This narrows its earlier “second half of 2027” estimate ({upd}). It is not a Christmas 2026 gift. Wizards' US ship windows for every current drop are in our {hub}.</p>")
     deepen = (
         f"<h2>Is the Zeta Set legal, and what about Pauper?</h2>"
         f"<p>These are reprints with playtest-inspired treatments. The {ann} notes that common cards from this release "
@@ -1389,11 +1396,11 @@ def zeta_expand(r):
         f"{ics_link('calendar.ics')} for every release, or {ics_link('secret-lair.ics')} for Secret Lair dates only.</p>")
     faqs = [
         ("When is the Zeta Set coming out?",
-         f"The re-release sale is Wednesday, Dec 9, 2026, one 24-hour window at {store}; orders are estimated to begin shipping in the second half of 2027. Sources: {upd} and {xpost}."),
+         f"The re-release sale was one 24-hour window at {store}, listed by Wizards as Dec 9 – Dec 10, 2026. US orders are estimated to ship August – November 2027. Sources: {shp} and {xpost}."),
         ("How much is the Zeta Set?",
          f"$19.92 per 7-card pack at {store}, per Wizards' {ann}."),
         ("What time does the Zeta Set sale start and end?",
-         f"Wizards hasn't posted exact times (checked {ZETA_CHECKED}). Its {xpost} said the 24-hour window was open, so it closes about 11:22 AM CT on Thu Dec 10 if counted from that post. Some outlets had reported a 9 AM PT start ({tg}, {cc}); Wizards hasn't confirmed it."),
+         f"Wizards hasn't posted exact times (checked {ZETA_CHECKED}); its {shp} lists the window as Dec 9 – Dec 10, 2026. Its {xpost} said the 24-hour window was open, so it closes about 11:22 AM CT on Thu Dec 10 if counted from that post. Some outlets had reported a 9 AM PT start ({tg}, {cc}); Wizards hasn't confirmed it."),
         ("Is there a purchase limit on the Zeta Set re-release?",
          f"Wizards hasn't posted one (checked {ZETA_CHECKED}). {tg} reported 12 packs per account, the same as the September sale. The product page shows the limit that applies."),
         ("Will every Zeta order be filled?",
@@ -1401,9 +1408,11 @@ def zeta_expand(r):
         ("Is the Zeta Set a reprint or a rerun?",
          f"It is a rerun: a second sale of the same Secret Lair x MSCHF: The Zeta Set product at $19.92, printed to demand for every order in the Dec 9 window. Sources: {ann} and {upd}."),
         ("When will Zeta Set orders ship?",
-         f"Wizards estimates Dec 9 orders will begin shipping in the second half of 2027, with more timing details to come. Source: {upd}. See our {hub} for other drops."),
+         f"Wizards estimates US orders will ship August – November 2027 (US store release estimated August 2027), and EU/UK orders September – December 2027. Status: Pre-Production. Source: {shp}. See our {hub} for other drops."),
+        ("What does Pre-Production mean for my Zeta order?",
+         f"Wizards defines Pre-Production as the manufacturer preparing for production, so the cards are not being printed yet. Wizards' later stages, in its own order, are In Production, Preparing for Fulfillment, Shipping and Shipping Completed. Source: {shp}."),
         ("Will Zeta Set orders arrive by Christmas?",
-         f"No. Wizards estimates these orders will begin shipping in the second half of 2027, so this is not a Christmas 2026 gift. Source: {upd}."),
+         f"No. Wizards estimates US orders will ship August – November 2027, so this is not a Christmas 2026 gift. Source: {shp}."),
         ("Will the Zeta Set be re-released again?",
          f"Wizards hasn't announced another Zeta Set sale after Dec 9, 2026 (checked {ZETA_CHECKED}). Sources: {ann} and {upd}."),
         (f"Should I buy {short_name(r)}?", E(r["note"])),
@@ -1999,7 +2008,7 @@ _s_rows = [
  (plink(_s_dune, short_name(_s_dune)) if _s_dune else None, "Nov 30, 2026", "Dec 3, 2026 – Mar 3, 2027", "Shipping", _SHIPPING_NOW),
  ((plink(_s_corn, short_name(_s_corn)) + " (incl. the three Jim Henson's Labyrinth drops and Artist Series: Véronique Meignaud)") if _s_corn else None, "Oct 12, 2026", "Dec 15, 2026 – Mar 15, 2027", "Preparing for Fulfillment", "Unlikely. Shipping hasn't started, and the window opens Dec 15."),
  (plink(_s_ph, short_name(_s_ph)) if _s_ph and "Dec 17, 2026 – Mar 17, 2027" in (_s_ph.get("window") or "") else None, "Nov 9, 2026", "Dec 17, 2026 – Mar 17, 2027", "Preparing for Fulfillment", "Unlikely. Shipping hasn't started, and the window opens Dec 17."),
- (plink(_s_zeta, short_name(_s_zeta)) if _s_zeta_2h27 else None, "Dec 9, 2026 (24 hours)", "Estimated 2H 2027 (Wizards' announcement; not yet on the status page)", "Not listed yet", "No."),
+ (plink(_s_zeta, short_name(_s_zeta)) if _s_zeta_2h27 else None, "Dec 9, 2026 (24 hours)", "Estimated Aug 2027 – Nov 2027 (status page updated Dec 9, 2026; checked Dec 10)", "Pre-Production", "No."),
  (plink(_s_doom, short_name(_s_doom)) if _s_doom_tba else None, "Dec 16, 2026", "Not posted as of Dec 8, 2026", "Not listed yet", "No. The sale is Dec 16 and no ship window is posted."),
 ]
 _s_rows = [x for x in _s_rows if x[0]]
