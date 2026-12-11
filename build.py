@@ -1619,7 +1619,8 @@ def _assert_arrakis_page(path):
         if banned in html_text:
             raise SystemExit("draft label still public on Arrakis page: " + banned)
     needles = [
-        "Wait: the eight legends are new-to-Magic and have no market prices yet (Scryfall)",
+        "Wait: the eight legends are new-to-Magic and early post-ship singles asks for them have started appearing on TCGplayer",
+        "the early post-ship singles asks on TCGplayer are volatile and several cards are still unpriced",
         "Buy only if you really like Dune; otherwise skip.",
         "The four reprints totaled $6.93",
         "The cheapest existing foils of the four reprints totaled $13.93",
