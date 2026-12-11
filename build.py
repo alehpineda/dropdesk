@@ -1329,7 +1329,7 @@ ZETA_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated 
 ZETA_THEGAMER = "https://www.thegamer.com/mtg-zeta-set-card-prices-rising/"
 ZETA_CARDBOARD = "https://www.thecardboardchronicles.com/post/revisiting-the-zeta-set-relaunch"
 ZETA_XPOST = "https://x.com/MTGSecretLair/status/2130714598919573806"  # @MTGSecretLair, Dec 9, 2026 17:22 UTC (11:22 AM CT): "available now"
-SPM_CHECKED = "Dec 5, 2026"
+SPM_CHECKED = "Dec 11, 2026"
 
 def zeta_expand(r):
     ann, upd, pau = phasers_link(ZETA_ANN, "Sep 1, 2026 announcement"), phasers_link(ZETA_UPDATE, "Oct 1, 2026 update"), phasers_link(ZETA_PAUPER, "On The Zeta Set in Pauper")
@@ -1429,7 +1429,8 @@ def zeta_expand(r):
 def spider_mania_expand(r):
     poly, gamer, wiki = phasers_link(SPM_POLYGON, "Polygon (Sep 25, 2026)"), phasers_link(SPM_GAMER, "TheGamer (Sep 28, 2026)"), phasers_link(SPM_WIKI, "mtg.wiki")
     lead = (
-        f"<p><b>Quick answer (checked {SPM_CHECKED}):</b> Wizards of the Coast has not officially announced a Spider-Mania Commander deck. "
+        f"<p><b>When does the Spider-Man Commander deck come out?</b> Wizards hasn't announced one, so there is no release date. A leaked Dec 4, 2026 date passed with no release, no new date has been announced, and nothing is up for preorder (checked {SPM_CHECKED}). If Wizards announces it, our calendar and newsletter will carry the date.</p>"
+        f"<p><b>Details (checked {SPM_CHECKED}):</b> Wizards of the Coast has not officially announced a Spider-Mania Commander deck. "
         f"A leak, first posted by @MTGOSalseo on X and reported by {poly} and {gamer}, gave a date of Dec 4, 2026. That leaked date passed with no official announcement or release. "
         f"As of {SPM_CHECKED}, {wiki}'s upcoming-events list no longer includes Spider-Mania or the Dec 4 date; it previously read “December 4 (likely cancelled)” (as of Dec 2, 2026). "
         f"Treat every detail below as unconfirmed until Wizards publishes it.</p>")
@@ -1466,19 +1467,21 @@ def spider_mania_expand(r):
     if kit: rel_bits.append(plink(kit))
     rel_bits.append(f'<a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">every MTG product releasing this fall/holiday 2026</a>')
     deepen = (
+        "<h2>Can you preorder Spider-Mania?</h2>"
+        f"<p>No. Wizards has not announced the product, so there is no official listing to preorder (checked {SPM_CHECKED}). Be careful with any “preorder” listing that shows up before Wizards announces the deck: there is no official price, date or product page to match it against. "
+        f"For a status alert, subscribe to our release calendar ({ics_link('calendar.ics')}) or join the newsletter below; we add the date when Wizards posts it.</p>"
         "<h2>Will it arrive by Christmas?</h2>"
-        "<p>Unknown. Wizards has not announced the product, and no retailer has published a ship date that we can cite. Do not count on it as a Christmas gift.</p>"
-        f"<p>Wanting a Spider-Man deck for Christmas? Check what is actually orderable in <a href=\"{BASE}/guides/mtg-releases-fall-holiday-2026.html\">our fall/holiday 2026 guide</a>.</p>"
+        f"<p>No: no product has been announced, so it can't ship by Dec 25. For gifts that do, see <a href=\"{BASE}/guides/mtg-releases-fall-holiday-2026.html#gifts-by-budget\">gifts by budget</a> in our fall/holiday guide and the <a href=\"{BASE}/secret-lair.html#ship-dates\">Secret Lair ship-date table</a>.</p>"
         "<p>Related: " + ", ".join(rel_bits) + ".</p>")
     faqs = [
+        ("Is the Spider-Man Commander deck coming out in December?",
+         f"There is no official December release. The only dated listing was Dec 4, and that leaked date passed with no announcement or release. {wiki} no longer lists it (checked {SPM_CHECKED})."),
         ("Is the Spider-Mania Commander deck real?",
          f"It is unconfirmed. Wizards has not announced it. A leak first posted by @MTGOSalseo on X, and reported by {poly} and {gamer}, describes the deck. The leaked Dec 4, 2026 date passed with no official announcement or release. {wiki}'s upcoming-events list no longer includes it (checked {SPM_CHECKED})."),
         ("When does the Spider-Man Commander deck come out?",
          f"The leaked Dec 4, 2026 date passed with no official announcement or release. Wizards has not confirmed any release date. {wiki} no longer lists the date (checked {SPM_CHECKED}). Sources: {poly}, {gamer}."),
         ("Is the Spider-Mania Commander deck cancelled?",
          f"The leaked Dec 4 date passed with no release. {wiki} no longer lists the product (checked {SPM_CHECKED}); it previously marked Dec 4 as “likely cancelled” (Dec 2, 2026). Wizards has not said anything either way, so treat it as unconfirmed."),
-        ("Is the Spider-Man Commander deck coming out in December?",
-         f"There is no official December release. The only dated listing was Dec 4, and that leaked date passed with no announcement or release. {wiki} no longer lists it (checked {SPM_CHECKED})."),
         ("How much will Spider-Mania cost?",
          f"Wizards has not listed an MSRP, and {gamer} says no price appears in the leak. TheGamer noted that Universes Beyond precons typically cost about $74.99 regular / $159.99 Collector’s Edition; that is not a Spider-Mania price. This page keeps the price as TBA."),
         ("Who are the Spider-Mania commanders?",
@@ -1486,7 +1489,7 @@ def spider_mania_expand(r):
         ("Is there a collector / foil edition?",
          f"The leak, as reported by {poly}, describes a Collector’s Edition in which all cards are surge foil. Wizards has not confirmed it."),
         ("Can I preorder Spider-Mania?",
-         "No official preorder is up. Wizards has not announced the product, so there is nothing official to preorder yet."),
+         f"No. Wizards has not announced the product, so there is no official preorder (checked {SPM_CHECKED}). Treat any “preorder” listing posted before an official announcement with caution."),
         (f"Should I buy {short_name(r)}?", E(r["note"])),
         ("Is Commander also called EDH?", "Yes. Commander is also called EDH."),
     ]
@@ -1723,7 +1726,7 @@ for r in data:
         tinfo = "<h2>Is Mood Swings a Magic Secret Lair drop?</h2><p>No. Mood Swings is a Mark Rosewater prototype trading card game sold in the Secret Lair Chaos Vault. It is not a Magic: The Gathering Secret Lair drop and contains no Magic cards.</p>"
     else:
         ti = TYPE_INFO.get(r["type"]); tinfo = f"<h2>{E(ti[0])}</h2><p>{E(ti[1])}</p>" if ti else ""
-    howto = f"<h2>{HOWTO[0]}</h2><p>{E(HOWTO[1])}</p>" if not r.get("placeholder") and not released(r) else ""
+    howto = f"<h2>{HOWTO[0]}</h2><p>{E(HOWTO[1])}</p>" if not r.get("placeholder") and not released(r) and r["slug"] != "spider-mania-commander" else ""
     rel = related(r)
     relhtml = "<h2>Related releases</h2><ul>" + "".join(f'<li><a href="{BASE}/p/{x["slug"]}.html">{E(display_name(x))}</a> — {nice_date(x)}</li>' for x in rel) + "</ul>"
     _sl_sale = r["type"] == "Secret Lair" and not r.get("retail")  # a Secret Lair date is a sale date, not a release/ship date
