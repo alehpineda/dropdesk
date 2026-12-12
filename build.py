@@ -390,6 +390,34 @@ home_faq.append(("When do MTG Black Friday deals start?",
 home_faq.append(("How often is the MTG Drops calendar updated?", "We check official Wizards of the Coast announcements and reputable MTG news every Tuesday and Friday. Each entry shows the date it was last checked and links to its sources."))
 home_faq.append(("How do I add MTG release dates to Google Calendar?",
  "Use the Add to Google Calendar link on this page (https://calendar.google.com/calendar/r?cid=webcal://mtgdrops.com/calendar.ics). If it does not open a subscribe dialog, in Google Calendar choose Other calendars, then From URL, and paste https://mtgdrops.com/calendar.ics. Apple Calendar can open webcal://mtgdrops.com/calendar.ics. Outlook can subscribe from the web with the same https URL. The file itself is https://mtgdrops.com/calendar.ics. Secret Lair dates alone are a separate feed at https://mtgdrops.com/secret-lair.ics."))
+# Answer-first block + 6-month schedule (SEO & AEO brief 2026-12-12). Dates come only from releases.json entries.
+_h6_end = (TODAY + datetime.timedelta(days=183)).isoformat()
+_h6 = [r for r in public if dated(r) and not r.get("delayed") and r.get("status") == "confirmed" and today <= r["release_date"] <= _h6_end and not is_past(r)]
+_h6_dates = sorted({r["release_date"] for r in _h6})
+_h_sets_after = [r for r in public if dated(r) and r["type"] in SETS and r.get("status") == "confirmed" and h_next and r["release_date"] > h_next["release_date"]][:2]
+_h_pre = sorted([r for r in public if r.get("prerelease_dates") and r["prerelease_dates"][-1] >= today and r.get("status") == "confirmed"], key=lambda r: r["prerelease_dates"][0])
+h_pre = _h_pre[0] if _h_pre else None
+home_answer = ""
+if h_next:
+    home_answer = (f'<p id=next-mtg-set><b>What\'s the next MTG set?</b> The next Magic set is {plink(h_next, h_next["name"])}, releasing {nice_date(h_next)}'
+                   + (f' (prerelease {E(h_next["prerelease"])})' if h_next.get("prerelease") else "") + "."
+                   + (f' Before that, the {plink(h_sl, short_name(h_sl))} goes on sale {nice_date(h_sl)}.' if h_sl and h_sl["release_date"] < h_next["release_date"] else "")
+                   + (' After that: ' + and_list([f"{plink(r, short_name(r))} ({nice_date(r)})" for r in _h_sets_after]) + "." if _h_sets_after else "") + "</p>")
+home_sched = ""
+if _h6_dates:
+    _rows = ""
+    for d in _h6_dates:
+        rs = [r for r in _h6 if r["release_date"] == d]
+        _rows += (f'<tr><td>{nice_date(rs[0])}</td><td>' + " + ".join(plink(r, short_name(r)) for r in rs) + "</td><td>" + E(" / ".join(dict.fromkeys(r["type"] for r in rs)))
+                  + f'</td><td><a href="{BASE}/p/{rs[0]["slug"]}.html">Buy or skip</a></td></tr>')
+    home_sched = ('<h2 id=release-schedule>MTG release schedule: next 6 months</h2>'
+                  '<table><tr><th>Date</th><th>Product</th><th>Type</th><th>Our call</th></tr>' + _rows + '</table>'
+                  f'<p>Full lists: <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a> and <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">fall/holiday 2026 releases</a>.</p>')
+home_pre = (f'<p><b>Next prerelease:</b> {plink(h_pre, h_pre["name"])} prerelease events run {E(h_pre["prerelease"])} at local game stores.</p>' if h_pre else "")
+if h_pre: home_faq.insert(1, ("When is the next MTG prerelease?", f'{plink(h_pre, h_pre["name"])} prerelease events run {E(h_pre["prerelease"])} at local game stores, before the {nice_date(h_pre)} release.'))
+_h_dec = [r for r in _h6 if r["release_date"][:7] == today[:7]]
+if _h_dec: home_faq.insert(2, (f"Are there any more MTG releases in {TODAY.strftime('%B %Y')}?", "Yes: " + and_list([f"{plink(r, short_name(r))} ({nice_date(r)})" for r in _h_dec])
+                               + f'. See the <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">fall/holiday 2026 guide</a> for gifts and ship dates.'))
 home_faq_html = "<h2>MTG release FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in home_faq)
 # How-to sits next to the existing calendar.ics links. It does not add a new feed file.
 CAL_HOWTO = (
@@ -413,7 +441,7 @@ home_ld = [{"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE
            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in home_faq]},
            {"@context": "https://schema.org", "@type": "ItemList", "@id": f"{SITE_URL}/#releases", "name": "Upcoming Magic: The Gathering releases", "itemListElement": [{"@type": "ListItem", "position": i+1, "url": f"{SITE_URL}/p/{r['slug']}.html", "name": r["name"]} for i, r in enumerate([r for r in up if not r.get("placeholder")])]}]
 page("MTG Release Calendar 2026–2027 | MTG Drops", HOME_DESC,
-     f"<h1>MTG Release Calendar 2026–2027</h1><p><b>What's dropping in Magic.</b> Last updated: {tdate()}</p><p class=about><small><b>About MTG Drops:</b> {E(ABOUT)} {ABOUT_FEED}</small></p><p>Every upcoming MTG product, with a short buy/skip note. New: <a href=\"{BASE}/guides/mtg-releases-fall-holiday-2026.html\">every MTG product releasing this fall/holiday 2026</a>, with gift picks, the <a href=\"{BASE}/guides/star-trek-mtg-release-guide.html\">MTG Star Trek release guide</a>, and the <a href=\"{BASE}/secret-lair.html\">Secret Lair drop schedule</a>.</p>{FORM}<p class=disc><small>{DISCLOSURE_HTML}</small></p><p><b>Calendar feed:</b> {ics_link("calendar.ics")}</p>{CAL_HOWTO}{home_next_sl}<div class=f>{btns}</div>" + months + home_faq_html + js, "index.html", home_ld)
+     f"<h1>MTG Release Calendar 2026–2027</h1><p><b>What's dropping in Magic.</b> Last updated: {tdate()}</p>{home_answer}{home_sched}{home_pre}{home_next_sl}<p class=about><small><b>About MTG Drops:</b> {E(ABOUT)} {ABOUT_FEED}</small></p><p>Every upcoming MTG product, with a short buy/skip note. New: <a href=\"{BASE}/guides/mtg-releases-fall-holiday-2026.html\">every MTG product releasing this fall/holiday 2026</a>, with gift picks, the <a href=\"{BASE}/guides/star-trek-mtg-release-guide.html\">MTG Star Trek release guide</a>, and the <a href=\"{BASE}/secret-lair.html\">Secret Lair drop schedule</a>.</p>{FORM}<p class=disc><small>{DISCLOSURE_HTML}</small></p><p><b>Calendar feed:</b> {ics_link("calendar.ics")}</p>{CAL_HOWTO}<div class=f>{btns}</div>" + months + home_faq_html + js, "index.html", home_ld)
 _home_html = open(os.path.join("dist", "index.html")).read()
 if "When do MTG Black Friday deals start?" not in _home_html or "#black-friday-2026" not in _home_html:
     raise SystemExit("home is missing the Black Friday FAQ deep link")
