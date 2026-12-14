@@ -1459,6 +1459,41 @@ def zeta_expand(r):
     ]
     return lead, mid, deepen, faqs
 
+CORN_SLUG = "secret-lair-corn-maze-superdrop"
+CORN_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated December 9, 2026" (API fetch Dec 14, 2026): Corn Maze Superdrop, sale Oct 12, 2026 - while supplies last; US store release Dec 14, 2026, US ship Dec 15, 2026 - Mar 15, 2027; EU/UK release Jan 18, 2027, ship Jan 19 - Apr 19, 2027; US and EU/UK status Preparing for Fulfillment; Labyrinth x3, Meignaud, KPop, Zombies, Treefolk, See Machine all listed
+CORN_CHECKED = "Dec 14, 2026"
+
+def corn_maze_expand(r, base_faq):
+    shp = phasers_link(PHASERS_SHIP, f"Secret Lair shipping-status page (updated {CORN_SHIP_UPDATED})")
+    hub = f'<a href="{BASE}/secret-lair.html#ship-dates">Secret Lair ship-date table</a>'
+    xmas = f'<a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html#christmas-2026">Will it arrive by Christmas? table</a>'
+    opened = chicago_today() >= datetime.date(2026, 12, 15)
+    win = ("Wizards' US ship window opened Dec 15, 2026 and runs to Mar 15, 2027" if opened else "Wizards expects US orders to start shipping Dec 15, 2026, with the window running to Mar 15, 2027")
+    lead = (f"<p><b>Quick answer (checked {CORN_CHECKED}):</b> The Jim Henson's Labyrinth Secret Lair drops (Fear Me, Love Me; Should You Need Us; Through the Labyrinth) are part of the Corn Maze Superdrop. "
+            f"{win} (US store release Dec 14, 2026). EU/UK orders are expected to ship Jan 19 – Apr 19, 2027. "
+            f"Wizards' {shp} lists the order status as Preparing for Fulfillment for both regions. A window is when orders are expected to ship, not a delivery date.</p>")
+    mid = ("<h2>When will my Labyrinth Secret Lair ship?</h2>"
+           f"<p>Wizards' estimates for the whole Corn Maze Superdrop (all three Labyrinth drops, Artist Series: Véronique Meignaud, KPop Demon Hunters, Marvel Zombies, Peace, Love, &amp; Treefolk and Manufactured Grounds), from its {shp}, last checked {CORN_CHECKED}:</p>"
+           "<table><tr><th>Store</th><th>Store release</th><th>Expected shipping</th><th>Order status</th><th>Arrives by Dec 25?</th></tr>"
+           "<tr><td>US</td><td>Dec 14, 2026</td><td>Dec 15, 2026 – Mar 15, 2027</td><td>Preparing for Fulfillment</td><td>Unlikely</td></tr>"
+           "<tr><td>EU/UK</td><td>Jan 18, 2027</td><td>Jan 19, 2027 – Apr 19, 2027</td><td>Preparing for Fulfillment</td><td>No</td></tr>"
+           "</table>"
+           "<p>Preparing for Fulfillment means production is complete and the cards are being freighted to the fulfillment provider and prepped for shipping. The next status is Shipping, when orders are going out to customers. Watch for your shipping email; Secret Lair windows run about three months, so some orders go out near the end.</p>"
+           "<h2>Will the Labyrinth Secret Lair arrive by Christmas?</h2>"
+           f"<p>Don't count on it. US shipping only starts Dec 15 and runs to Mar 15, 2027, so most orders won't arrive by Dec 25. See the {hub} for every recent drop, or the {xmas} for gifts that can still arrive in time.</p>")
+    faqs = [
+        ("When does the Labyrinth Secret Lair ship?",
+         f"The three Jim Henson's Labyrinth drops ship with the Corn Maze Superdrop. Wizards expects US orders to ship Dec 15, 2026 – Mar 15, 2027 and EU/UK orders Jan 19 – Apr 19, 2027, with status Preparing for Fulfillment (checked {CORN_CHECKED}). Source: {shp}."),
+        ("Will the Corn Maze Superdrop arrive by Christmas?",
+         f"Unlikely in the US and no in the EU/UK. US shipping starts Dec 15, 2026 and runs to Mar 15, 2027; EU/UK shipping starts Jan 19, 2027. Source: {shp}. More gift timing in our {hub}."),
+        ("Why hasn't my Secret Lair shipped yet?",
+         f"If your drop shows Preparing for Fulfillment, production is done and stock is being moved to the warehouse and prepped for shipping; orders haven't started going out. For the Corn Maze Superdrop, Wizards' US ship window is Dec 15, 2026 – Mar 15, 2027, so an order can ship any time in that range. Source: {shp}."),
+        ("What is the Corn Maze Superdrop?",
+         "Wizards' Oct 12, 2026 Secret Lair superdrop of eight Halloween-season drops at $29.99 non-foil / $39.99 foil each, including the three Jim Henson's Labyrinth drops. It came with a free foil Maze of Ith promo per $199 spent, while supplies lasted."),
+    ]
+    shown = faqs + [(q, E(a)) for q, a in base_faq if not q.startswith("When did")]
+    return lead, mid, shown
+
 def spider_mania_expand(r):
     poly, gamer, wiki = phasers_link(SPM_POLYGON, "Polygon (Sep 25, 2026)"), phasers_link(SPM_GAMER, "TheGamer (Sep 28, 2026)"), phasers_link(SPM_WIKI, "mtg.wiki")
     lead = (
@@ -1800,6 +1835,11 @@ for r in data:
         faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
         phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
+    elif r["slug"] == CORN_SLUG:
+        lead_html, mid_html, shown = corn_maze_expand(r, faq)
+        faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
+        phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
     elif r["slug"] == "spider-mania-commander":
         lead_html, mid_html, deepen_html, shown = spider_mania_expand(r)
         faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
@@ -2048,7 +2088,7 @@ _s_rows = [
  (plink(_s_xl, short_name(_s_xl)) + " (preprinted stock)" if _s_xl else None, "Nov 16–29, 2026", "Dec 2, 2026 – Mar 2, 2027", "Shipping", _SHIPPING_NOW),
  (plink(_s_xl, short_name(_s_xl)) + " (preorder stock)" if _s_xl else None, "Nov 16–29, 2026", "Estimated Aug 2027", "In Production", "No."),
  (plink(_s_dune, short_name(_s_dune)) if _s_dune else None, "Nov 30, 2026", "Dec 3, 2026 – Mar 3, 2027", "Shipping", _SHIPPING_NOW),
- ((plink(_s_corn, short_name(_s_corn)) + " (incl. the three Jim Henson's Labyrinth drops and Artist Series: Véronique Meignaud)") if _s_corn else None, "Oct 12, 2026", "Dec 15, 2026 – Mar 15, 2027", "Preparing for Fulfillment", "Unlikely. Shipping hasn't started, and the window opens Dec 15."),
+ ((plink(_s_corn, "Jim Henson's Labyrinth (Corn Maze Superdrop)") + " (all three Labyrinth drops, plus Artist Series: Véronique Meignaud and the rest of the superdrop)") if _s_corn else None, "Oct 12, 2026", "Dec 15, 2026 – Mar 15, 2027", "Preparing for Fulfillment", "Unlikely. The US window runs Dec 15 – Mar 15, and Wizards' last update (Dec 9) showed it not yet shipping."),
  (plink(_s_ph, short_name(_s_ph)) if _s_ph and "Dec 17, 2026 – Mar 17, 2027" in (_s_ph.get("window") or "") else None, "Nov 9, 2026", "Dec 17, 2026 – Mar 17, 2027", "Preparing for Fulfillment", "Unlikely. Shipping hasn't started, and the window opens Dec 17."),
  (plink(_s_zeta, short_name(_s_zeta)) if _s_zeta_2h27 else None, "Dec 9, 2026 (24 hours)", "Estimated Aug 2027 – Nov 2027 (status page updated Dec 9, 2026; checked Dec 10)", "Pre-Production", "No."),
  (plink(_s_doom, short_name(_s_doom)) if _s_doom_tba else None, "Dec 16, 2026", "Not posted as of Dec 8, 2026", "Not listed yet", "No. The sale is Dec 16 and no ship window is posted."),
@@ -2070,7 +2110,7 @@ sl_ship_faq = [
  ("When will my Secret Lair order ship?",
   f"Check Wizards' Secret Lair Production and Shipping Status page, which lists an estimated ship window and order status for each sale. As of Dec 8, 2026 (page updated Nov 30, 2026), US orders for My Arrakis, My Superdrop (Dec 3, 2026 – Mar 3, 2027), Extra Life preprinted stock (Dec 2, 2026 – Mar 2, 2027), the Reality Fracture Bundle Bundles (Nov 19, 2026 – Feb 19, 2027) and the Marvel Countdown Kit (Nov 4, 2026 – Feb 4, 2027) are shipping. Corn Maze Superdrop (Dec 15, 2026 – Mar 15, 2027) and Set Phasers to Superdrop (Dec 17, 2026 – Mar 17, 2027) are preparing for fulfillment. A window is an estimate of when orders ship, not a delivery date."),
  ("When does the Labyrinth Secret Lair ship?",
-  "The Jim Henson's Labyrinth drops (Fear Me, Love Me; Should You Need Us; Through the Labyrinth) were part of the Corn Maze Superdrop, which went on sale Oct 12, 2026. Wizards lists the US store release as Dec 14, 2026 and expected US shipping as Dec 15, 2026 – Mar 15, 2027 (EU/UK: Jan 19 – Apr 19, 2027), with status Preparing for Fulfillment, as of Dec 8, 2026. The same window covers Artist Series: Véronique Meignaud."),
+  "The Jim Henson's Labyrinth drops (Fear Me, Love Me; Should You Need Us; Through the Labyrinth) were part of the Corn Maze Superdrop, which went on sale Oct 12, 2026. Wizards lists the US store release as Dec 14, 2026 and expected US shipping as Dec 15, 2026 – Mar 15, 2027 (EU/UK: Jan 19 – Apr 19, 2027), with status Preparing for Fulfillment (page updated Dec 9, 2026; checked Dec 14, 2026). The same window covers Artist Series: Véronique Meignaud."),
  ("Will a Secret Lair order arrive before Christmas?",
   "Only if it is already shipping, and even then it isn't guaranteed, because Wizards gives a ship window, not a delivery date. As of Dec 8, 2026, Corn Maze (from Dec 15) and Set Phasers (from Dec 17) had not started shipping, the Zeta Set re-release is estimated to ship in 2H 2027, and Doomsdrop (Dec 16) has no ship window posted."),
  ("Why hasn't my Secret Lair shipped yet?",
