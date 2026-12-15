@@ -369,7 +369,8 @@ def sl_next_copy(linked):
 if h_sl:
     _hc = sl_cost(h_sl, home=True)
     home_next_sl = (sl_dated_line(h_sl) + f'<p><b>Next Secret Lair drop:</b> {sl_drop_link(h_sl)} goes on sale {nice_date(h_sl)}{sl_time(h_sl, home=True)} '
-                    f'({_hc + ", " if _hc else ""}MagicSecretLair.com). <a href="{BASE}/secret-lair.html">Secret Lair schedule</a>.</p>'
+                    f'({_hc + ", " if _hc else ""}MagicSecretLair.com). <a href="{BASE}/secret-lair.html">Secret Lair schedule</a>.'
+                    + (f' <a href="{BASE}/p/{h_sl["slug"]}.html">Doomsdrop sale details</a>.' if h_sl["slug"] == "secret-lair-marvel-doomsdrop" else "") + '</p>'
                     + checked({"last_checked": sl_checked_date([h_sl]), "source": h_sl["source"]}, with_sources=False))
 else:
     home_next_sl = f'<p><b>Next Secret Lair drop:</b> TBA. No upcoming Secret Lair sale has a date on our calendar yet. <a href="{BASE}/secret-lair.html">Secret Lair schedule</a>.</p>'
@@ -1571,6 +1572,8 @@ DOOMSDROP_STORE = "https://secretlair.wizards.com/us/#doomsdrop"
 DOOMSDROP_MARVEL = "https://www.marvel.com/articles/culture-lifestyle/magic-the-gathering-marvel-darkhold-destiny-original-story-tie-in-comic"
 DOOMSDROP_CHECKED = "Dec 15, 2026"
 DOOMSDROP_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop"
+DOOMSDROP_X_LATEST = "https://x.com/MTGSecretLair/status/2132539889996468556"  # latest official post as of Dec 15, 2026 check (posted Dec 14; no sale time)
+DOOMSDROP_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated December 9, 2026" (API fetch Dec 15, 2026): Doomsdrop not listed
 
 def doomsdrop_expand(r):
     """Dec 16 sale expansion. Official facts only: the Dec 14 Wizards announcement (contents, prices) and @MTGSecretLair posts. No invented sale time or Christmas delivery."""
@@ -1579,13 +1582,22 @@ def doomsdrop_expand(r):
     store = phasers_link(DOOMSDROP_STORE, "GET NOTIFIED on the official Secret Lair store")
     store_home = phasers_link(SL_STORE, "MagicSecretLair.com")
     hub = f'<a href="{BASE}/secret-lair.html">Secret Lair hub</a>'
+    hub_ship = f'<a href="{BASE}/secret-lair.html#ship-dates">Secret Lair ship-date tracker</a>'
+    xlatest = phasers_link(DOOMSDROP_X_LATEST, "latest official post (Dec 14, 2026)")
+    shp = phasers_link(PHASERS_SHIP, f"Secret Lair shipping-status page (updated {DOOMSDROP_SHIP_UPDATED})")
+    after = chicago_today() > datetime.date(2026, 12, 16)
     lead = (
         f"<p><b>Quick answer (checked {DOOMSDROP_CHECKED}):</b> Marvel: Doomsdrop is three Marvel Secret Lair drops (The Will of Doom, Bound by Fate, Squirrel Girl) arriving Dec 16, 2026, per {ann}. "
         "Each drop is $29.99 non-foil or $39.99 foil, with three bundles at $85.99, $114.99 and $199.99. "
         f"The sale time is not announced as of {DOOMSDROP_CHECKED}.</p>")
-    mid = (
+    missed = (
+        "<h2>Missed Doomsdrop? What now</h2>"
+        f"<p>The Dec 16, 2026 sale is the only Doomsdrop sale Wizards has announced ({ann}). Secret Lair drops are usually not restocked once the sale ends or stock sells out. "
+        f"If you missed it, the route is singles from other players: check current aftermarket prices on <a href=\"{tcg('Secret Lair Marvel Doom')}\" rel=\"sponsored nofollow\">TCGplayer</a> (affiliate link). "
+        f"Ship dates for Dec 16 orders will appear on the {hub_ship} once Wizards lists them.</p>") if after else ""
+    mid = missed + (
         "<h2>Doomsdrop release date and sale time</h2>"
-        f"<p>The sale date is Dec 16, 2026, per {ann} and {xpost}. The sale start time is TBA as of {DOOMSDROP_CHECKED}: neither names an hour.</p>"
+        f"<p>The sale date is Dec 16, 2026, per {ann} and {xpost}. The sale start time is TBA as of {DOOMSDROP_CHECKED}: neither the announcement nor Secret Lair's {xlatest} names an hour.</p>"
         "<h2>What's in Doomsdrop</h2>"
         f"<p>Per {ann}, Doomsdrop is a trio of drops that each feature Doctor Doom's likeness to varying degrees:</p>"
         "<ul>"
@@ -1603,22 +1615,25 @@ def doomsdrop_expand(r):
         "</ul>")
     deepen = (
         "<h2>Will Doomsdrop arrive by Christmas?</h2>"
-        f"<p>Wizards has not published a shipping window for Doomsdrop. The sale is Dec 16, 2026, so any shipping would start after the sale. Christmas arrival is not confirmed. Do not count on it as a Christmas gift. For how Secret Lair shipping is usually listed, see the {hub} (it cites Wizards' official shipping-status page).</p>")
+        f"<p>Wizards has not published a shipping window for Doomsdrop: its {shp} does not list Doomsdrop yet (checked {DOOMSDROP_CHECKED}). The sale is Dec 16, 2026, so any shipping would start after the sale. Christmas arrival is not confirmed. Do not count on it as a Christmas gift. Ship windows for every drop are on the {hub_ship}.</p>")
     faqs = [
         ("When does the Doomsdrop Secret Lair come out?",
          f"Dec 16, 2026, per {ann}. Sale time is TBA as of {DOOMSDROP_CHECKED}."),
         ("What time does Doomsdrop go on sale?",
-         f"TBA as of {DOOMSDROP_CHECKED}. Wizards' Dec 14 announcement and the official Dec 1 post name the Dec 16 date only."),
+         f"TBA as of {DOOMSDROP_CHECKED}. Wizards' Dec 14 announcement and Secret Lair's official X posts (latest Dec 14) name the Dec 16 date only."),
         ("What cards are in Doomsdrop?",
          f"Three drops: The Will of Doom (Praetor's Grasp as The Clutches of Doctor Doom, Court of Ambition, Infernal Grasp, Necropotence, Command Tower), Bound by Fate (Wrath of God, Bolt Bend, Whir of Invention, Decree of Pain, Red and Blue Elemental Blast) and Squirrel Girl (Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard), per {ann}."),
         ("How much is the Doomsdrop Secret Lair?",
          f"Each drop is $29.99 non-foil or $39.99 foil. Bundles: $85.99 (three non-foil), $114.99 (three foil), $199.99 (all six editions), per {ann}."),
         ("Will Doomsdrop ship before Christmas?",
-         f"Wizards has not published a shipping window for this drop. The sale is Dec 16, 2026, so shipping would be after the sale. Christmas arrival is not confirmed."),
+         f"Wizards has not published a shipping window for this drop; its shipping-status page (updated {DOOMSDROP_SHIP_UPDATED}) does not list Doomsdrop as of {DOOMSDROP_CHECKED}. The sale is Dec 16, 2026, so shipping would be after the sale. Christmas arrival is not confirmed."),
         ("Is Doomsdrop a Doctor Doom Secret Lair?",
          f"Yes. Wizards says each of the three drops features Doctor Doom's likeness to varying degrees, per {ann}."),
         (f"Should I buy {short_name(r)}?", E(r["note"])),
     ]
+    if after:
+        faqs.insert(0, ("I missed Doomsdrop, can I still get it?",
+            f"Wizards has announced only the Dec 16, 2026 sale. Secret Lair drops are usually not restocked, so the route now is singles from other players, for example on TCGplayer."))
     return lead, mid, deepen, faqs
 
 ARRAKIS_SLUG = "secret-lair-my-arrakis-my-superdrop"
@@ -2030,7 +2045,7 @@ def sl_card(r):
     return (f'<div class=card data-type="Secret Lair"><h3><a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a>{st}</h3>'
             f'<p><b>Date:</b> {E(sl_when(r))}</p>' + (f'<p><b>Sale details:</b> {E(trim(r["window"], 170))}</p>' if r.get("window") else "") +
             f'<p><b>Price:</b> {E(sl_price(r))}</p><p><b>Contents:</b> {E(cont)}</p><p><b>Our verdict:</b> {E(sl_hub_note(r, n=450 if r["slug"] == ARRAKIS_SLUG else 240))}</p>'
-            f'<p><a href="{BASE}/p/{r["slug"]}.html">Full details, card list and sources →</a></p>{checked(r)}</div>')
+            f'<p><a href="{BASE}/p/{r["slug"]}.html">{"Doomsdrop sale details, card list and sources" if r["slug"] == DOOMSDROP_SLUG else "Full details, card list and sources"} →</a></p>{checked(r)}</div>')
 def sl_section(h, rs, empty):
     return f"<h2>{E(h)}</h2>" + ("".join(sl_card(r) for r in rs) if rs else f"<p>{E(empty)}</p>")
 def names(rs): return "; ".join(f"{short_name(r)} (" + ("delayed, was due " if r.get("delayed") else "") + f"{nice_date(r) if dated(r) else 'date TBA'})" for r in rs)
