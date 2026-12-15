@@ -479,18 +479,60 @@
     "name": "Secret Lair Drop Series: Marvel: Doomsdrop",
     "type": "Secret Lair",
     "release_date": "2026-12-16",
-    "window": "Arrives Dec 16, 2026, per Secret Lair's official X account (Dec 1, 2026 post). Sale time, prices and card list are not announced yet as of Dec 12, 2026",
-    "source": "https://x.com/MTGSecretLair/status/2127809953536548925",
-    "note": "Doctor Doom-focused Secret Lair drop with other Marvel guests (teased at NYCC 2026, Marvel's Oct 9 announcement). Secret Lair's official X account says Doomsdrop arrives Dec 16, 2026; no sale time, price or card list yet, so wait until the contents are revealed.",
+    "window": "Arrives Dec 16, 2026 at MagicSecretLair.com, per Wizards (Dec 14, 2026 announcement). Three drops plus three bundles; sale time is not announced yet as of Dec 15, 2026",
+    "source": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
+    "note": "Doomsdrop is three Marvel Secret Lair drops arriving Dec 16, 2026: The Will of Doom (Doctor Doom; Praetor's Grasp as 'The Clutches of Doctor Doom', Court of Ambition, Infernal Grasp, Necropotence, Command Tower), Bound by Fate (Wrath of God, Bolt Bend, Whir of Invention, Decree of Pain, Red and Blue Elemental Blast) and Squirrel Girl (Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard). Each is $29.99 non-foil or $39.99 foil per Wizards. Sale time isn't announced yet, so wait for launch-day stock and singles prices before paying bundle money.",
     "status": "confirmed",
     "short_name": "Marvel: Doomsdrop Secret Lair",
     "field_sources": {
-      "release_date": "https://x.com/MTGSecretLair/status/2127809953536548925",
+      "release_date": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
       "announcement": "https://www.marvel.com/articles/culture-lifestyle/magic-the-gathering-marvel-darkhold-destiny-original-story-tie-in-comic",
-      "store Get Notified slide": "https://secretlair.wizards.com/us/#doomsdrop"
+      "store Get Notified slide": "https://secretlair.wizards.com/us/#doomsdrop",
+      "window": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
+      "prices": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
+      "contents": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
+      "Dec 14, 2026 X post": "https://x.com/MTGSecretLair/status/2132539889996468556"
     },
     "verdict": "wait",
-    "last_checked": "2026-12-12"
+    "last_checked": "2026-12-15",
+    "prices": [
+      {
+        "label": "The Will of Doom, non-foil",
+        "usd": 29.99
+      },
+      {
+        "label": "The Will of Doom, foil",
+        "usd": 39.99
+      },
+      {
+        "label": "Bound by Fate, non-foil",
+        "usd": 29.99
+      },
+      {
+        "label": "Bound by Fate, foil",
+        "usd": 39.99
+      },
+      {
+        "label": "Squirrel Girl, non-foil",
+        "usd": 29.99
+      },
+      {
+        "label": "Squirrel Girl, foil",
+        "usd": 39.99
+      },
+      {
+        "label": "Victory by Any Means Non-Foil Bundle (3 drops)",
+        "usd": 85.99
+      },
+      {
+        "label": "Power and Purpose Foil Bundle (3 drops)",
+        "usd": 114.99
+      },
+      {
+        "label": "Doom Demands Everything Bundle (6 editions)",
+        "usd": 199.99
+      }
+    ]
   },
   {
     "slug": "star-trek",

@@ -1568,28 +1568,33 @@ DOOMSDROP_SLUG = "secret-lair-marvel-doomsdrop"
 DOOMSDROP_X = "https://x.com/MTGSecretLair/status/2127809953536548925"
 DOOMSDROP_STORE = "https://secretlair.wizards.com/us/#doomsdrop"
 DOOMSDROP_MARVEL = "https://www.marvel.com/articles/culture-lifestyle/magic-the-gathering-marvel-darkhold-destiny-original-story-tie-in-comic"
-DOOMSDROP_CHECKED = "Dec 5, 2026"
+DOOMSDROP_CHECKED = "Dec 15, 2026"
+DOOMSDROP_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop"
 
 def doomsdrop_expand(r):
-    """Dec 16 sale expansion. Official facts only: the Dec 1 @MTGSecretLair post and the Dec 5 store check. No invented time, price, card list, or Christmas delivery."""
+    """Dec 16 sale expansion. Official facts only: the Dec 14 Wizards announcement (contents, prices) and @MTGSecretLair posts. No invented sale time or Christmas delivery."""
     xpost = phasers_link(DOOMSDROP_X, "Secret Lair's official X account (Dec 1, 2026)")
+    ann = phasers_link(DOOMSDROP_ANN, "Wizards' Dec 14, 2026 announcement")
     store = phasers_link(DOOMSDROP_STORE, "GET NOTIFIED on the official Secret Lair store")
     store_home = phasers_link(SL_STORE, "MagicSecretLair.com")
-    marvel = phasers_link(DOOMSDROP_MARVEL, "Marvel's Oct 9, 2026 announcement")
     hub = f'<a href="{BASE}/secret-lair.html">Secret Lair hub</a>'
     lead = (
-        f"<p><b>Quick answer (checked {DOOMSDROP_CHECKED}):</b> Marvel: Doomsdrop is a Doctor Doom Secret Lair drop arriving Dec 16, 2026, per {xpost}. "
-        f"Sale time, prices, and the card list are not announced as of {DOOMSDROP_CHECKED}. "
-        f"A Dec 5 check of the official store showed only a Doomsdrop hero slide with a GET NOTIFIED button (no date, sale time, prices, or card list), "
-        "and a check of Wizards news that day found no article listing those details.</p>")
+        f"<p><b>Quick answer (checked {DOOMSDROP_CHECKED}):</b> Marvel: Doomsdrop is three Marvel Secret Lair drops (The Will of Doom, Bound by Fate, Squirrel Girl) arriving Dec 16, 2026, per {ann}. "
+        "Each drop is $29.99 non-foil or $39.99 foil, with three bundles at $85.99, $114.99 and $199.99. "
+        f"The sale time is not announced as of {DOOMSDROP_CHECKED}.</p>")
     mid = (
         "<h2>Doomsdrop release date and sale time</h2>"
-        f"<p>The sale date is Dec 16, 2026, per {xpost}. The sale start time is TBA as of {DOOMSDROP_CHECKED}: the Dec 1 post does not name an hour, and the official store slide showed no time on that check.</p>"
+        f"<p>The sale date is Dec 16, 2026, per {ann} and {xpost}. The sale start time is TBA as of {DOOMSDROP_CHECKED}: neither names an hour.</p>"
         "<h2>What's in Doomsdrop</h2>"
-        f"<p>Official details are still thin. {marvel} and the NYCC 2026 tease describe a Doctor Doom-focused Secret Lair drop with other Marvel guests. "
-        f"As of {DOOMSDROP_CHECKED}, Wizards has not revealed a card list, and the official store slide lists no cards. The card list is TBA. This page will update when Wizards reveals it.</p>"
+        f"<p>Per {ann}, Doomsdrop is a trio of drops that each feature Doctor Doom's likeness to varying degrees:</p>"
+        "<ul>"
+        "<li><b>Secret Lair x Marvel: The Will of Doom</b>: Praetor's Grasp as &quot;The Clutches of Doctor Doom&quot;, Court of Ambition, Infernal Grasp, Necropotence, Command Tower. $29.99 non-foil, $39.99 foil.</li>"
+        "<li><b>Secret Lair x Marvel: Bound by Fate</b>: Wrath of God, Bolt Bend, Whir of Invention, Decree of Pain, Red Elemental Blast, Blue Elemental Blast. $29.99 non-foil, $39.99 foil.</li>"
+        "<li><b>Secret Lair x Marvel: Squirrel Girl</b>: Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard. $29.99 non-foil, $39.99 foil.</li>"
+        "</ul>"
+        "<p>Bundles: Victory by Any Means Non-Foil Bundle (all three non-foil) $85.99; Power and Purpose Foil Bundle (all three foil) $114.99; Doom Demands Everything Bundle (all six editions) $199.99.</p>"
         "<h2>How to buy Doomsdrop</h2>"
-        f"<p>Doomsdrop will be sold at {store_home}. As of {DOOMSDROP_CHECKED}, the store is not taking orders for it: the only official action is {store} on the #doomsdrop hero slide. There is no live buy link or price to list.</p>"
+        f"<p>Doomsdrop will be sold at {store_home} starting Dec 16, 2026. As of {DOOMSDROP_CHECKED}, there is no live buy link; the official action is {store} on the #doomsdrop slide.</p>"
         "<ul>"
         f"<li>Open {store_home} and use GET NOTIFIED on the Doomsdrop slide so you get the official sale alert.</li>"
         "<li>Have a Wizards account ready, with shipping and payment saved, before Dec 16.</li>"
@@ -1600,17 +1605,17 @@ def doomsdrop_expand(r):
         f"<p>Wizards has not published a shipping window for Doomsdrop. The sale is Dec 16, 2026, so any shipping would start after the sale. Christmas arrival is not confirmed. Do not count on it as a Christmas gift. For how Secret Lair shipping is usually listed, see the {hub} (it cites Wizards' official shipping-status page).</p>")
     faqs = [
         ("When does the Doomsdrop Secret Lair come out?",
-         f"Dec 16, 2026, per {xpost}. Sale time is TBA as of {DOOMSDROP_CHECKED}."),
+         f"Dec 16, 2026, per {ann}. Sale time is TBA as of {DOOMSDROP_CHECKED}."),
         ("What time does Doomsdrop go on sale?",
-         f"TBA as of {DOOMSDROP_CHECKED}. The official Dec 1 post names the Dec 16 date only, and the official store slide showed no start time on that check."),
+         f"TBA as of {DOOMSDROP_CHECKED}. Wizards' Dec 14 announcement and the official Dec 1 post name the Dec 16 date only."),
         ("What cards are in Doomsdrop?",
-         f"The card list is TBA as of {DOOMSDROP_CHECKED}. {marvel} describes a Doctor Doom-focused drop with other Marvel guests, but Wizards has not revealed the cards. This page will update when official spoilers land."),
+         f"Three drops: The Will of Doom (Praetor's Grasp as The Clutches of Doctor Doom, Court of Ambition, Infernal Grasp, Necropotence, Command Tower), Bound by Fate (Wrath of God, Bolt Bend, Whir of Invention, Decree of Pain, Red and Blue Elemental Blast) and Squirrel Girl (Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard), per {ann}."),
         ("How much is the Doomsdrop Secret Lair?",
-         f"Pricing has not been announced yet (TBA as of {DOOMSDROP_CHECKED}). The official store slide showed no price."),
+         f"Each drop is $29.99 non-foil or $39.99 foil. Bundles: $85.99 (three non-foil), $114.99 (three foil), $199.99 (all six editions), per {ann}."),
         ("Will Doomsdrop ship before Christmas?",
          f"Wizards has not published a shipping window for this drop. The sale is Dec 16, 2026, so shipping would be after the sale. Christmas arrival is not confirmed."),
         ("Is Doomsdrop a Doctor Doom Secret Lair?",
-         f"Yes. It is a Doctor Doom-focused Secret Lair drop, with other Marvel guests, per {marvel} and the NYCC 2026 tease."),
+         f"Yes. Wizards says each of the three drops features Doctor Doom's likeness to varying degrees, per {ann}."),
         (f"Should I buy {short_name(r)}?", E(r["note"])),
     ]
     return lead, mid, deepen, faqs
@@ -1739,16 +1744,16 @@ def _assert_doomsdrop_page(path):
     if title != "Marvel: Doomsdrop Secret Lair Release Date | MTG Drops":
         raise SystemExit("Doomsdrop title changed: " + title)
     desc = re.search(r'<meta name=description content="([^"]*)"', html_text).group(1)
-    if not html.unescape(desc).startswith("Marvel: Doomsdrop Secret Lair release date: Dec 16, 2026. Doctor Doom-focused"):
+    if not html.unescape(desc).startswith("Marvel: Doomsdrop Secret Lair release date: Dec 16, 2026. Doomsdrop is three Marvel Secret Lair drops"):
         raise SystemExit("Doomsdrop meta description changed: " + desc)
     needles = [
-        "Quick answer (checked Dec 5, 2026)",
+        "Quick answer (checked Dec 15, 2026)",
         "Doomsdrop release date and sale time",
         "What's in Doomsdrop",
         "How to buy Doomsdrop",
         "Will Doomsdrop arrive by Christmas?",
         "GET NOTIFIED",
-        "TBA as of Dec 5, 2026",
+        "TBA as of Dec 15, 2026",
         "Christmas arrival is not confirmed",
         "When does the Doomsdrop Secret Lair come out?",
         "What time does Doomsdrop go on sale?",
@@ -1758,12 +1763,12 @@ def _assert_doomsdrop_page(path):
         "Is Doomsdrop a Doctor Doom Secret Lair?",
         "2127809953536548925",
         "secretlair.wizards.com/us/#doomsdrop",
-        "wait until the contents are revealed",
+        "Sale time isn't announced yet",
     ]
     missing = [n for n in needles if n not in html_text]
     if missing:
         raise SystemExit("Doomsdrop page is missing: " + "; ".join(missing))
-    for banned in ("$29.99", "$39.99", "Buy on Amazon", "arrives by Christmas", "will arrive by Christmas", "9 a.m. PT"):
+    for banned in ("Buy on Amazon", "arrives by Christmas", "will arrive by Christmas", "9 a.m. PT"):
         if banned in html_text:
             raise SystemExit("Doomsdrop page has banned wording: " + banned)
     _assert_faq_match(html_text, "<h2>FAQ</h2>")
@@ -2495,7 +2500,7 @@ g_xmas_html = ("" if not G_XMAS_ON else (
 g_xmas_faq = [] if not G_XMAS_ON else [x for x in [
  ("What MTG comes out in December 2026?",
   f"{short_name(nv_zeta)}: Dec 9, 2026, a single 24-hour order window at {fmt(nv_zeta['prices'][0])}, with orders shipping in the second half of 2027. "
-  f"{short_name(nv_doom)}: Dec 16, 2026 (sale time, prices and card list TBA as of Dec 7, 2026; our call: Wait). "
+  f"{short_name(nv_doom)}: Dec 16, 2026 (three drops at $29.99 non-foil or $39.99 foil per Wizards, sale time TBA as of Dec 15, 2026; our call: Wait). "
   f"Wizards expects US Corn Maze Superdrop orders to ship from Dec 15 and Set Phasers to Superdrop orders from Dec 17. These are ship dates, not new sales. "
   f"Wizards' Love Your Local Game Store Sol Ring promo {'started' if _lylgs_started else 'starts'} Dec 11 in North America."
   + (" The Spider-Mania Commander deck's leaked Dec 4 date passed with no release, and Wizards has not announced it." if _spm_unannounced else "")),
