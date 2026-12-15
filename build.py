@@ -1274,7 +1274,8 @@ def nauctis_precons_deepen():
     sections = []
     for d in NAU_PRECON_DECKS:
         sections.append(
-            f"<h3>{E(d['name'])}</h3>"
+            f"<h3 id={d['name'].lower().replace(' ', '-')}>{E(d['name'])}</h3>"
+            f"<p><b>Verdict for {E(d['name'])}:</b> Wait for lists. The full decklist isn't out yet, so there is no buy call for this deck (same as the page verdict).</p>"
             f"<p>The official Amazon listing names <b>{E(d['commander'])}</b> and describes the deck as follows: "
             f"{E(d['strategy'])} That suits {E(d['suits'])}. "
             "Amazon also says the deck includes 12 cards new to Magic, two Traditional Foil mythic legends that can be commander "
