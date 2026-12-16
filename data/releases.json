@@ -479,9 +479,9 @@
     "name": "Secret Lair Drop Series: Marvel: Doomsdrop",
     "type": "Secret Lair",
     "release_date": "2026-12-16",
-    "window": "Arrives Dec 16, 2026 at MagicSecretLair.com, per Wizards (Dec 14, 2026 announcement). Three drops plus three bundles; sale time is not announced yet as of Dec 15, 2026",
+    "window": "On sale Dec 16, 2026 at MagicSecretLair.com, per Wizards (Dec 14, 2026 announcement). Three drops plus three bundles. Secret Lair's official X account posted 'Available now' at 11:00 AM CT (9 AM PT) on Dec 16, 2026; store buy buttons still read Coming soon at 11:52 AM CT",
     "source": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
-    "note": "Doomsdrop is three Marvel Secret Lair drops arriving Dec 16, 2026: The Will of Doom (Doctor Doom; Praetor's Grasp as 'The Clutches of Doctor Doom', Court of Ambition, Infernal Grasp, Necropotence, Command Tower), Bound by Fate (Wrath of God, Bolt Bend, Whir of Invention, Decree of Pain, Red and Blue Elemental Blast) and Squirrel Girl (Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard). Each is $29.99 non-foil or $39.99 foil per Wizards. Sale time isn't announced yet, so wait for launch-day stock and singles prices before paying bundle money.",
+    "note": "Doomsdrop is three Marvel Secret Lair drops arriving Dec 16, 2026: The Will of Doom (Doctor Doom; Praetor's Grasp as 'The Clutches of Doctor Doom', Court of Ambition, Infernal Grasp, Necropotence, Command Tower), Bound by Fate (Wrath of God, Bolt Bend, Whir of Invention, Decree of Pain, Red and Blue Elemental Blast) and Squirrel Girl (Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard). Each is $29.99 non-foil or $39.99 foil per Wizards. Secret Lair's official X account said 'Available now' at 11:00 AM CT Dec 16, but store buttons still read Coming soon at 11:52 AM CT, so wait for launch-day stock and singles prices before paying bundle money.",
     "status": "confirmed",
     "short_name": "Marvel: Doomsdrop Secret Lair",
     "field_sources": {
@@ -492,7 +492,8 @@
       "prices": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
       "contents": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
       "Dec 14, 2026 X post": "https://x.com/MTGSecretLair/status/2132539889996468556",
-      "product pages": "https://secretlair.wizards.com/us/en/doomsdrop"
+      "product pages": "https://secretlair.wizards.com/us/en/doomsdrop",
+      "Dec 16, 2026 X post (Available now)": "https://x.com/MTGSecretLair/status/2133245831977349157"
     },
     "verdict": "wait",
     "last_checked": "2026-12-16",
