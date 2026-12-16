@@ -1571,6 +1571,7 @@ DOOMSDROP_X = "https://x.com/MTGSecretLair/status/2127809953536548925"
 DOOMSDROP_STORE = "https://secretlair.wizards.com/us/#doomsdrop"
 DOOMSDROP_MARVEL = "https://www.marvel.com/articles/culture-lifestyle/magic-the-gathering-marvel-darkhold-destiny-original-story-tie-in-comic"
 DOOMSDROP_CHECKED = "Dec 15, 2026"
+DOOMSDROP_PIDS = {"will": "1253705", "will_f": "1253704", "bound": "1253701", "bound_f": "1253700", "squirrel": "1253703", "squirrel_f": "1253702", "b_nf": "1256739", "b_f": "1256738", "b_all": "1256737"}  # official product pages (fetched Dec 16, 2026, 11:03 AM CT: all Coming soon)
 DOOMSDROP_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop"
 DOOMSDROP_X_LATEST = "https://x.com/MTGSecretLair/status/2132539889996468556"  # latest official post as of Dec 15, 2026 check (posted Dec 14; no sale time)
 DOOMSDROP_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated December 9, 2026" (API fetch Dec 15, 2026): Doomsdrop not listed
@@ -1586,6 +1587,7 @@ def doomsdrop_expand(r):
     xlatest = phasers_link(DOOMSDROP_X_LATEST, "latest official post (Dec 14, 2026)")
     shp = phasers_link(PHASERS_SHIP, f"Secret Lair shipping-status page (updated {DOOMSDROP_SHIP_UPDATED})")
     after = chicago_today() > datetime.date(2026, 12, 16)
+    pl = lambda k, t: phasers_link(SL_STORE + "/product/" + DOOMSDROP_PIDS[k], t)
     lead = (
         f"<p><b>Quick answer (checked {DOOMSDROP_CHECKED}):</b> Marvel: Doomsdrop is three Marvel Secret Lair drops (The Will of Doom, Bound by Fate, Squirrel Girl) arriving Dec 16, 2026, per {ann}. "
         "Each drop is $29.99 non-foil or $39.99 foil, with three bundles at $85.99, $114.99 and $199.99. "
@@ -1606,8 +1608,10 @@ def doomsdrop_expand(r):
         "<li><b>Secret Lair x Marvel: Squirrel Girl</b>: Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard. $29.99 non-foil, $39.99 foil.</li>"
         "</ul>"
         "<p>Bundles: Victory by Any Means Non-Foil Bundle (all three non-foil) $85.99; Power and Purpose Foil Bundle (all three foil) $114.99; Doom Demands Everything Bundle (all six editions) $199.99.</p>"
+        "<p><b>Bundle savings (our math from Wizards' prices):</b> the three non-foil drops cost $89.97 separately, so the non-foil bundle saves $3.98; the three foils cost $119.97, so the foil bundle saves $4.98; all six editions cost $209.94, so the Doom Demands Everything Bundle saves $9.95. Our call stays Wait.</p>"
         "<h2>How to buy Doomsdrop</h2>"
         f"<p>Doomsdrop will be sold at {store_home} starting Dec 16, 2026. As of {DOOMSDROP_CHECKED}, there is no live buy link; the official action is {store} on the #doomsdrop slide.</p>"
+        f"<p>Official product pages (up but showing Coming soon as of Dec 16, 2026, 11:03 AM CT): The Will of Doom ({pl('will', 'non-foil')}, {pl('will_f', 'foil')}), Bound by Fate ({pl('bound', 'non-foil')}, {pl('bound_f', 'foil')}), Squirrel Girl ({pl('squirrel', 'non-foil')}, {pl('squirrel_f', 'foil')}); bundles: {pl('b_nf', 'Victory by Any Means Non-Foil')}, {pl('b_f', 'Power and Purpose Foil')}, {pl('b_all', 'Doom Demands Everything')}.</p>"
         "<ul>"
         f"<li>Open {store_home} and use GET NOTIFIED on the Doomsdrop slide so you get the official sale alert.</li>"
         "<li>Have a Wizards account ready, with shipping and payment saved, before Dec 16.</li>"
@@ -1624,7 +1628,7 @@ def doomsdrop_expand(r):
         ("What cards are in Doomsdrop?",
          f"Three drops: The Will of Doom (Praetor's Grasp as The Clutches of Doctor Doom, Court of Ambition, Infernal Grasp, Necropotence, Command Tower), Bound by Fate (Wrath of God, Bolt Bend, Whir of Invention, Decree of Pain, Red and Blue Elemental Blast) and Squirrel Girl (Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard), per {ann}."),
         ("How much is the Doomsdrop Secret Lair?",
-         f"Each drop is $29.99 non-foil or $39.99 foil. Bundles: $85.99 (three non-foil), $114.99 (three foil), $199.99 (all six editions), per {ann}."),
+         f"Each drop is $29.99 non-foil or $39.99 foil. Bundles: $85.99 (three non-foil, saves $3.98), $114.99 (three foil, saves $4.98), $199.99 (all six editions, saves $9.95), per {ann}."),
         ("Will Doomsdrop ship before Christmas?",
          f"Wizards has not published a shipping window for this drop; its shipping-status page (updated {DOOMSDROP_SHIP_UPDATED}) does not list Doomsdrop as of {DOOMSDROP_CHECKED}. The sale is Dec 16, 2026, so shipping would be after the sale. Christmas arrival is not confirmed."),
         ("Is Doomsdrop a Doctor Doom Secret Lair?",
@@ -1769,6 +1773,8 @@ def _assert_doomsdrop_page(path):
         "How to buy Doomsdrop",
         "Will Doomsdrop arrive by Christmas?",
         "GET NOTIFIED",
+        "Bundle savings",
+        "secretlair.wizards.com/us/en/product/1253705",
         "TBA as of Dec 15, 2026",
         "Christmas arrival is not confirmed",
         "When does the Doomsdrop Secret Lair come out?",
@@ -1914,7 +1920,7 @@ for r in data:
             o_avail = "https://schema.org/SoldOut" if p.get("sold_out") else avail
             o = {"@type": "Offer", "name": p["label"], "price": f"{p['usd']:.2f}", "priceCurrency": p.get("currency", "USD"), "availability": o_avail, "description": odesc}
             if sl_direct:  # Wizards really is the seller (MagicSecretLair.com); retail MSRPs name no seller, since stores sell those
-                o["seller"] = {"@type": "Organization", "name": "Wizards of the Coast", "url": "https://company.wizards.com/en"}; o["url"] = SL_STORE
+                o["seller"] = {"@type": "Organization", "name": "Wizards of the Coast", "url": "https://company.wizards.com/en"}; o["url"] = p.get("url") or SL_STORE
             if sl_direct and dated(r) and r["release_date"] > today: o["availabilityStarts"] = r["release_date"]
             if r.get("sale_end"): o["priceValidUntil"] = r["sale_end"][:10]
             return o

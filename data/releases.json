@@ -491,46 +491,56 @@
       "window": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
       "prices": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
       "contents": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
-      "Dec 14, 2026 X post": "https://x.com/MTGSecretLair/status/2132539889996468556"
+      "Dec 14, 2026 X post": "https://x.com/MTGSecretLair/status/2132539889996468556",
+      "product pages": "https://secretlair.wizards.com/us/en/doomsdrop"
     },
     "verdict": "wait",
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-16",
     "prices": [
       {
         "label": "The Will of Doom, non-foil",
-        "usd": 29.99
+        "usd": 29.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1253705"
       },
       {
         "label": "The Will of Doom, foil",
-        "usd": 39.99
+        "usd": 39.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1253704"
       },
       {
         "label": "Bound by Fate, non-foil",
-        "usd": 29.99
+        "usd": 29.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1253701"
       },
       {
         "label": "Bound by Fate, foil",
-        "usd": 39.99
+        "usd": 39.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1253700"
       },
       {
         "label": "Squirrel Girl, non-foil",
-        "usd": 29.99
+        "usd": 29.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1253703"
       },
       {
         "label": "Squirrel Girl, foil",
-        "usd": 39.99
+        "usd": 39.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1253702"
       },
       {
         "label": "Victory by Any Means Non-Foil Bundle (3 drops)",
-        "usd": 85.99
+        "usd": 85.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1256739"
       },
       {
         "label": "Power and Purpose Foil Bundle (3 drops)",
-        "usd": 114.99
+        "usd": 114.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1256738"
       },
       {
         "label": "Doom Demands Everything Bundle (6 editions)",
-        "usd": 199.99
+        "usd": 199.99,
+        "url": "https://secretlair.wizards.com/us/en/product/1256737"
       }
     ]
   },
