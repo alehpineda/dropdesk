@@ -258,6 +258,10 @@ def sl_sale_open(r):
     Uses the real clock only for a normal build; a BUILD_DATE test build treats sale day as not yet open."""
     if r["release_date"] < today: return True
     if r["release_date"] > today or os.environ.get("BUILD_DATE"): return False
+    # Sale day with no announced hour: the default 9 AM PT guess must not open the sale while the official
+    # product page buy button still reads COMING_SOON (Doomsdrop, Dec 16, 2026). Clear store_cta only after
+    # the CTA init(...) state is no longer COMING_SOON (stock-check-rules.md).
+    if r.get("store_cta") == "COMING_SOON": return False
     from zoneinfo import ZoneInfo
     m = re.search(r"\b(\d{1,2})(?::(\d{2}))?\s*([AP])M PT", r.get("window") or "")
     h, mi = ((int(m.group(1)) % 12 + (12 if m.group(3) == "P" else 0)), int(m.group(2) or 0)) if m else (9, 0)
