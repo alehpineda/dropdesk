@@ -479,7 +479,7 @@
     "name": "Secret Lair Drop Series: Marvel: Doomsdrop",
     "type": "Secret Lair",
     "release_date": "2026-12-16",
-    "window": "On sale Dec 16, 2026 at MagicSecretLair.com, per Wizards (Dec 14, 2026 announcement). Three drops plus three bundles. Secret Lair's official X account posted 'Available now' at 11:00 AM CT (9 AM PT) on Dec 16, 2026; store buy buttons still read Coming soon at 11:52 AM CT",
+    "window": "On sale Dec 16, 2026 at MagicSecretLair.com, per Wizards (Dec 14, 2026 announcement). Three drops plus three bundles. Secret Lair's official X account posted 'Available now' at 11:00 AM CT (9 AM PT) on Dec 16, 2026; store buy buttons still read Coming soon at 11:52 AM CT; Wizards' shipping-status page (updated Dec 16, 2026) lists US store release Dec 17, 2026 and expected US shipping Dec 18, 2026 – Mar 18, 2027, US status Shipping (EU/UK release Jan 19, 2027; shipping Jan 20 – Apr 20, 2027; Preparing for Fulfillment)",
     "source": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
     "note": "Doomsdrop is three Marvel Secret Lair drops arriving Dec 16, 2026: The Will of Doom (Doctor Doom; Praetor's Grasp as 'The Clutches of Doctor Doom', Court of Ambition, Infernal Grasp, Necropotence, Command Tower), Bound by Fate (Wrath of God, Bolt Bend, Whir of Invention, Decree of Pain, Red and Blue Elemental Blast) and Squirrel Girl (Druid's Call, Honored Dreyleader, Scurry of Squirrels, Squirrel Nest, Sol Ring, Swarmyard). Each is $29.99 non-foil or $39.99 foil per Wizards. Secret Lair's official X account said 'Available now' at 11:00 AM CT Dec 16, but store buttons still read Coming soon at 11:52 AM CT, so wait for launch-day stock and singles prices before paying bundle money.",
     "status": "confirmed",
@@ -493,10 +493,11 @@
       "contents": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
       "Dec 14, 2026 X post": "https://x.com/MTGSecretLair/status/2132539889996468556",
       "product pages": "https://secretlair.wizards.com/us/en/doomsdrop",
-      "Dec 16, 2026 X post (Available now)": "https://x.com/MTGSecretLair/status/2133245831977349157"
+      "Dec 16, 2026 X post (Available now)": "https://x.com/MTGSecretLair/status/2133245831977349157",
+      "shipping (status page updated Dec 16, 2026; checked Dec 17, 2026)": "https://secretlair-support.wizards.com/hc/en-us/articles/5149533669652-Secret-Lair-Production-and-Shipping-Status"
     },
     "verdict": "wait",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "prices": [
       {
         "label": "The Will of Doom, non-foil",
@@ -1526,7 +1527,7 @@
     "short_name": "Corn Maze Superdrop",
     "last_checked": "2026-11-27",
     "seo_title": "Labyrinth Secret Lair Ship Date: Dec 15 – Mar 15 | MTG Drops",
-    "meta_desc": "When does the Jim Henson's Labyrinth Secret Lair ship? Corn Maze Superdrop US orders ship Dec 15, 2026 – Mar 15, 2027 (Preparing for Fulfillment, per Wizards). Christmas odds, EU/UK dates, prices."
+    "meta_desc": "When does the Jim Henson's Labyrinth Secret Lair ship? Corn Maze Superdrop US orders ship Dec 15, 2026 – Mar 15, 2027 (US status Shipping, per Wizards). Christmas odds, EU/UK dates, prices."
   },
   {
     "slug": "secret-lair-most-powerful-superdrop",

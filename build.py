@@ -1542,8 +1542,8 @@ def zeta_expand(r):
     return lead, mid, deepen, faqs
 
 CORN_SLUG = "secret-lair-corn-maze-superdrop"
-CORN_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated December 9, 2026" (API fetch Dec 14, 2026): Corn Maze Superdrop, sale Oct 12, 2026 - while supplies last; US store release Dec 14, 2026, US ship Dec 15, 2026 - Mar 15, 2027; EU/UK release Jan 18, 2027, ship Jan 19 - Apr 19, 2027; US and EU/UK status Preparing for Fulfillment; Labyrinth x3, Meignaud, KPop, Zombies, Treefolk, See Machine all listed
-CORN_CHECKED = "Dec 14, 2026"
+CORN_SHIP_UPDATED = "Dec 16, 2026"  # Wizards shipping-status page "Last updated December 16, 2026" (fetch Dec 17, 2026): US status now Shipping, EU/UK Preparing for Fulfillment. Earlier: "Last updated December 9, 2026" (API fetch Dec 14, 2026): Corn Maze Superdrop, sale Oct 12, 2026 - while supplies last; US store release Dec 14, 2026, US ship Dec 15, 2026 - Mar 15, 2027; EU/UK release Jan 18, 2027, ship Jan 19 - Apr 19, 2027; US and EU/UK status Preparing for Fulfillment; Labyrinth x3, Meignaud, KPop, Zombies, Treefolk, See Machine all listed
+CORN_CHECKED = "Dec 17, 2026"
 
 def corn_maze_expand(r, base_faq):
     shp = phasers_link(PHASERS_SHIP, f"Secret Lair shipping-status page (updated {CORN_SHIP_UPDATED})")
@@ -1553,21 +1553,21 @@ def corn_maze_expand(r, base_faq):
     win = ("Wizards' US ship window opened Dec 15, 2026 and runs to Mar 15, 2027" if opened else "Wizards expects US orders to start shipping Dec 15, 2026, with the window running to Mar 15, 2027")
     lead = (f"<p><b>Quick answer (checked {CORN_CHECKED}):</b> The Jim Henson's Labyrinth Secret Lair drops (Fear Me, Love Me; Should You Need Us; Through the Labyrinth) are part of the Corn Maze Superdrop. "
             f"{win} (US store release Dec 14, 2026). EU/UK orders are expected to ship Jan 19 – Apr 19, 2027. "
-            f"Wizards' {shp} lists the order status as Preparing for Fulfillment for both regions. A window is when orders are expected to ship, not a delivery date.</p>")
+            f"Wizards' {shp} lists the US order status as Shipping and the EU/UK status as Preparing for Fulfillment. A window is when orders are expected to ship, not a delivery date.</p>")
     mid = ("<h2>When will my Labyrinth Secret Lair ship?</h2>"
            f"<p>Wizards' estimates for the whole Corn Maze Superdrop (all three Labyrinth drops, Artist Series: Véronique Meignaud, KPop Demon Hunters, Marvel Zombies, Peace, Love, &amp; Treefolk and Manufactured Grounds), from its {shp}, last checked {CORN_CHECKED}:</p>"
            "<table><tr><th>Store</th><th>Store release</th><th>Expected shipping</th><th>Order status</th><th>Arrives by Dec 25?</th></tr>"
-           "<tr><td>US</td><td>Dec 14, 2026</td><td>Dec 15, 2026 – Mar 15, 2027</td><td>Preparing for Fulfillment</td><td>Unlikely</td></tr>"
+           "<tr><td>US</td><td>Dec 14, 2026</td><td>Dec 15, 2026 – Mar 15, 2027</td><td>Shipping</td><td>Possible, not guaranteed: US orders are shipping, but the window runs to Mar 15, 2027</td></tr>"
            "<tr><td>EU/UK</td><td>Jan 18, 2027</td><td>Jan 19, 2027 – Apr 19, 2027</td><td>Preparing for Fulfillment</td><td>No</td></tr>"
            "</table>"
-           "<p>Preparing for Fulfillment means production is complete and the cards are being freighted to the fulfillment provider and prepped for shipping. The next status is Shipping, when orders are going out to customers. Watch for your shipping email; Secret Lair windows run about three months, so some orders go out near the end.</p>"
+           "<p>Shipping means orders are going out to customers. Preparing for Fulfillment means production is complete and the cards are being freighted to the fulfillment provider and prepped for shipping. Watch for your shipping email; Secret Lair windows run about three months, so some orders go out near the end.</p>"
            "<h2>Will the Labyrinth Secret Lair arrive by Christmas?</h2>"
-           f"<p>Don't count on it. US shipping only starts Dec 15 and runs to Mar 15, 2027, so most orders won't arrive by Dec 25. See the {hub} for every recent drop, or the {xmas} for gifts that can still arrive in time.</p>")
+           f"<p>Don't count on it. Wizards lists US orders as Shipping, but the US window runs to Mar 15, 2027, so an order can still ship well after Dec 25. See the {hub} for every recent drop, or the {xmas} for gifts that can still arrive in time.</p>")
     faqs = [
         ("When does the Labyrinth Secret Lair ship?",
-         f"The three Jim Henson's Labyrinth drops ship with the Corn Maze Superdrop. Wizards expects US orders to ship Dec 15, 2026 – Mar 15, 2027 and EU/UK orders Jan 19 – Apr 19, 2027, with status Preparing for Fulfillment (checked {CORN_CHECKED}). Source: {shp}."),
+         f"The three Jim Henson's Labyrinth drops ship with the Corn Maze Superdrop. Wizards expects US orders to ship Dec 15, 2026 – Mar 15, 2027 and EU/UK orders Jan 19 – Apr 19, 2027, with US status Shipping and EU/UK status Preparing for Fulfillment (checked {CORN_CHECKED}). Source: {shp}."),
         ("Will the Corn Maze Superdrop arrive by Christmas?",
-         f"Unlikely in the US and no in the EU/UK. US shipping starts Dec 15, 2026 and runs to Mar 15, 2027; EU/UK shipping starts Jan 19, 2027. Source: {shp}. More gift timing in our {hub}."),
+         f"Possible but not guaranteed in the US, and no in the EU/UK. Wizards lists US orders as Shipping, but the US window runs Dec 15, 2026 – Mar 15, 2027; EU/UK shipping starts Jan 19, 2027. Source: {shp}. More gift timing in our {hub}."),
         ("Why hasn't my Secret Lair shipped yet?",
          f"If your drop shows Preparing for Fulfillment, production is done and stock is being moved to the warehouse and prepped for shipping; orders haven't started going out. For the Corn Maze Superdrop, Wizards' US ship window is Dec 15, 2026 – Mar 15, 2027, so an order can ship any time in that range. Source: {shp}."),
         ("What is the Corn Maze Superdrop?",
@@ -1656,7 +1656,7 @@ DOOMSDROP_X_NOW = "https://x.com/MTGSecretLair/status/2133245831977349157"  # De
 DOOMSDROP_PIDS = {"will": "1253705", "will_f": "1253704", "bound": "1253701", "bound_f": "1253700", "squirrel": "1253703", "squirrel_f": "1253702", "b_nf": "1256739", "b_f": "1256738", "b_all": "1256737"}  # official product pages (fetched Dec 16, 2026, 11:03 and 11:52 AM CT: all Coming soon)
 DOOMSDROP_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop"
 DOOMSDROP_X_LATEST = "https://x.com/MTGSecretLair/status/2132539889996468556"  # Dec 14 post (no sale time); superseded by DOOMSDROP_X_NOW on Dec 16
-DOOMSDROP_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated December 9, 2026" (API fetch Dec 15 and Dec 16, 2026): Doomsdrop not listed
+DOOMSDROP_SHIP_UPDATED = "Dec 16, 2026"  # Wizards shipping-status page "Last updated December 16, 2026" (fetch Dec 17, 2026): Doomsdrop, sale Dec 16, 2026 - while supplies last; US store release Dec 17, 2026, US ship Dec 18, 2026 - Mar 18, 2027, US Shipping; EU/UK release Jan 19, 2027, ship Jan 20 - Apr 20, 2027, Preparing for Fulfillment
 
 def doomsdrop_expand(r):
     """Dec 16 sale expansion. Official facts only: the Dec 14 Wizards announcement (contents, prices) and @MTGSecretLair posts. No invented sale time or Christmas delivery."""
@@ -1678,7 +1678,7 @@ def doomsdrop_expand(r):
         "<h2>Missed Doomsdrop? What now</h2>"
         f"<p>The Dec 16, 2026 sale is the only Doomsdrop sale Wizards has announced ({ann}). Secret Lair drops are usually not restocked once the sale ends or stock sells out. "
         f"If you missed it, the route is singles from other players: check current aftermarket prices on <a href=\"{tcg('Secret Lair Marvel Doom')}\" rel=\"sponsored nofollow\">TCGplayer</a> (affiliate link). "
-        f"Ship dates for Dec 16 orders will appear on the {hub_ship} once Wizards lists them.</p>") if after else ""
+        f"Ship dates for Doomsdrop orders are on the {hub_ship}: Wizards lists expected US shipping as Dec 18, 2026 – Mar 18, 2027, with US status Shipping (shipping-status page updated {DOOMSDROP_SHIP_UPDATED}).</p>") if after else ""
     mid = missed + (
         "<h2>Doomsdrop release date and sale time</h2>"
         f"<p>The sale date is Dec 16, 2026, per {ann} and {xpost}. On sale day, {xnow} at 11:00 AM CT (9 AM PT / 12 PM ET) said &quot;Doomsdrop. Available now.&quot; At our {DOOMSDROP_CTA_CHECK} check, all nine official product pages still showed a Coming soon button, so refresh the store if you cannot check out yet. End time and purchase limit: not posted by Wizards (checked {DOOMSDROP_CTA_CHECK}).</p>"
@@ -1701,7 +1701,7 @@ def doomsdrop_expand(r):
         "</ul>")
     deepen = (
         "<h2>Will Doomsdrop arrive by Christmas?</h2>"
-        f"<p>Wizards has not published a shipping window for Doomsdrop: its {shp} does not list Doomsdrop yet (checked {DOOMSDROP_CHECKED}). The sale is Dec 16, 2026, so any shipping would start after the sale. Christmas arrival is not confirmed. Do not count on it as a Christmas gift. Ship windows for every drop are on the {hub_ship}.</p>")
+        f"<p>Wizards' {shp} lists expected US shipping for Doomsdrop as Dec 18, 2026 – Mar 18, 2027 (US store release Dec 17, 2026), with US status Shipping; EU/UK orders are expected to ship Jan 20 – Apr 20, 2027. A ship window is when orders ship, not a delivery date, and it runs into March, so Christmas arrival is not confirmed. Do not count on it as a Christmas gift. Ship windows for every drop are on the {hub_ship}.</p>")
     faqs = [
         ("When does the Doomsdrop Secret Lair come out?",
          f"Dec 16, 2026, per {ann}. Secret Lair's official X account posted &quot;Available now&quot; at 11:00 AM CT (9 AM PT) that day."),
@@ -1712,7 +1712,7 @@ def doomsdrop_expand(r):
         ("How much is the Doomsdrop Secret Lair?",
          f"Each drop is $29.99 non-foil or $39.99 foil. Bundles: $85.99 (three non-foil, saves $3.98), $114.99 (three foil, saves $4.98), $199.99 (all six editions, saves $9.95), per {ann}."),
         ("Will Doomsdrop ship before Christmas?",
-         f"Wizards has not published a shipping window for this drop; its shipping-status page (updated {DOOMSDROP_SHIP_UPDATED}) does not list Doomsdrop as of {DOOMSDROP_CHECKED}. The sale is Dec 16, 2026, so shipping would be after the sale. Christmas arrival is not confirmed."),
+         f"Not confirmed. Wizards' shipping-status page (updated {DOOMSDROP_SHIP_UPDATED}) lists expected US shipping for Doomsdrop as Dec 18, 2026 – Mar 18, 2027, with US status Shipping (EU/UK Jan 20 – Apr 20, 2027). The window runs into March, so don't count on it by Christmas."),
         ("Is Doomsdrop a Doctor Doom Secret Lair?",
          f"Yes. Wizards says each of the three drops features Doctor Doom's likeness to varying degrees, per {ann}."),
         (f"Should I buy {short_name(r)}?", E(r["note"])),
@@ -2194,7 +2194,7 @@ sl_faq += extra_life_hub_faqs()
 # ---- Hub ship-date tracker (Dec 8, 2026 SEO & AEO brief top pick: "secret lair ship dates").
 # US windows and statuses: Wizards' Secret Lair Production and Shipping Status page (page updated Nov 30, 2026; fetched Dec 8, 2026).
 # Zeta re-release 2H 2027 estimate comes from releases.json (Wizards announcement). Doomsdrop: @MTGSecretLair X posts checked Dec 8, 2026 (latest Dec 1, no ship window).
-SL_SHIP_CHECKED = "2026-12-08"
+SL_SHIP_CHECKED = "2026-12-17"
 _slg = lambda slug: next((r for r in sl if r["slug"] == slug), None) or next((r for r in data if r["slug"] == slug), None)
 _s_corn, _s_rfb, _s_kit, _s_ph = _slg("secret-lair-corn-maze-superdrop"), _slg("secret-lair-reality-fracture-bundle-bundles"), _slg("countdown-kit-marvels-history-of-heroes"), _slg("secret-lair-star-trek-set-phasers-superdrop")
 _s_xl, _s_dune, _s_atl, _s_zeta, _s_doom = _slg("secret-lair-extra-life-rise-of-the-polygons"), _slg("secret-lair-my-arrakis-my-superdrop"), _slg("secret-lair-atlanta"), _slg("zeta-set-rerelease"), _slg("secret-lair-marvel-doomsdrop")
@@ -2211,10 +2211,10 @@ _s_rows = [
  (plink(_s_xl, short_name(_s_xl)) + " (preprinted stock)" if _s_xl else None, "Nov 16–29, 2026", "Dec 2, 2026 – Mar 2, 2027", "Shipping", _SHIPPING_NOW),
  (plink(_s_xl, short_name(_s_xl)) + " (preorder stock)" if _s_xl else None, "Nov 16–29, 2026", "Estimated Aug 2027", "In Production", "No."),
  (plink(_s_dune, short_name(_s_dune)) if _s_dune else None, "Nov 30, 2026", "Dec 3, 2026 – Mar 3, 2027", "Shipping", _SHIPPING_NOW),
- ((plink(_s_corn, "Jim Henson's Labyrinth (Corn Maze Superdrop)") + " (all three Labyrinth drops, plus Artist Series: Véronique Meignaud and the rest of the superdrop)") if _s_corn else None, "Oct 12, 2026", "Dec 15, 2026 – Mar 15, 2027", "Preparing for Fulfillment", "Unlikely. The US window runs Dec 15 – Mar 15, and Wizards' last update (Dec 9) showed it not yet shipping."),
- (plink(_s_ph, short_name(_s_ph)) if _s_ph and "Dec 17, 2026 – Mar 17, 2027" in (_s_ph.get("window") or "") else None, "Nov 9, 2026", "Dec 17, 2026 – Mar 17, 2027", "Preparing for Fulfillment", "Unlikely. Shipping hasn't started, and the window opens Dec 17."),
+ ((plink(_s_corn, "Jim Henson's Labyrinth (Corn Maze Superdrop)") + " (all three Labyrinth drops, plus Artist Series: Véronique Meignaud and the rest of the superdrop)") if _s_corn else None, "Oct 12, 2026", "Dec 15, 2026 – Mar 15, 2027", "Shipping", _SHIPPING_NOW),
+ (plink(_s_ph, short_name(_s_ph)) if _s_ph and "Dec 17, 2026 – Mar 17, 2027" in (_s_ph.get("window") or "") else None, "Nov 9, 2026", "Dec 17, 2026 – Mar 17, 2027", "Shipping", _SHIPPING_NOW),
  (plink(_s_zeta, short_name(_s_zeta)) if _s_zeta_2h27 else None, "Dec 9, 2026 (24 hours)", "Estimated Aug 2027 – Nov 2027 (status page updated Dec 9, 2026; checked Dec 10)", "Pre-Production", "No."),
- (plink(_s_doom, short_name(_s_doom)) if _s_doom_tba else None, "Dec 16, 2026", "Not posted as of Dec 8, 2026", "Not listed yet", "No. The sale is Dec 16 and no ship window is posted."),
+ (plink(_s_doom, short_name(_s_doom)) if _s_doom else None, "Dec 16, 2026", "Dec 18, 2026 – Mar 18, 2027", "Shipping", _SHIPPING_NOW),
 ]
 _s_rows = [x for x in _s_rows if x[0]]
 _s_src = phasers_link(SL_SHIP_SRC_HUB, "Secret Lair Production and Shipping Status page")
@@ -2223,19 +2223,19 @@ sl_ship_html = (
   + checked({"last_checked": SL_SHIP_CHECKED, "source": SL_SHIP_SRC_HUB, "field_sources": {}})
   + f"<p>Wizards posts an estimated ship window for each Secret Lair sale on its {_s_src}. A window is the range when orders are expected to ship, not a delivery date. "
   "\"Shipping\" means orders are going out now. \"Preparing for Fulfillment\" means production is done and stock is being moved to the warehouse, so it hasn't shipped yet. "
-  "US store windows below; the page was last updated by Wizards Nov 30, 2026, and we checked it Dec 8, 2026.</p>"
+  "US store windows below; the page was last updated by Wizards Dec 16, 2026, and we checked it Dec 17, 2026.</p>"
   + "<table><thead><tr><th>Drop</th><th>Sale date</th><th>Wizards' US ship window</th><th>US status</th>" + ("<th>Arrives by Dec 25?</th>" if _s_xmas else "") + "</tr></thead><tbody>"
   + "".join(f"<tr><td>{d}</td><td>{E(sd)}</td><td>{E(w)}</td><td>{E(st)}</td>" + (f"<td><b>{E(x)}</b></td>" if _s_xmas else "") + "</tr>" for d, sd, w, st, x in _s_rows)
   + "</tbody></table>"
-  + (f'<p>Buying a gift? Do not count on either December drop: the Zeta Set (Dec 9) is estimated to ship in 2H 2027, and Doomsdrop (Dec 16) has no ship window posted, so Christmas arrival is not confirmed. For what you can still get in time, see the <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html#christmas-2026">Will it arrive by Christmas? table</a> in our fall/holiday guide.</p>' if _s_xmas else "")
+  + (f'<p>Buying a gift? Do not count on either December drop: the Zeta Set (Dec 9) is estimated to ship in 2H 2027, and Doomsdrop (Dec 16) is shipping in the US, but its window runs Dec 18, 2026 – Mar 18, 2027, so Christmas arrival is not confirmed. For what you can still get in time, see the <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html#christmas-2026">Will it arrive by Christmas? table</a> in our fall/holiday guide.</p>' if _s_xmas else "")
   + "<p><small>EU/UK windows are later for most drops; see the Wizards page. If a window changes, Wizards says it will update that page.</small></p>")
 sl_ship_faq = [
  ("When will my Secret Lair order ship?",
-  f"Check Wizards' Secret Lair Production and Shipping Status page, which lists an estimated ship window and order status for each sale. As of Dec 8, 2026 (page updated Nov 30, 2026), US orders for My Arrakis, My Superdrop (Dec 3, 2026 – Mar 3, 2027), Extra Life preprinted stock (Dec 2, 2026 – Mar 2, 2027), the Reality Fracture Bundle Bundles (Nov 19, 2026 – Feb 19, 2027) and the Marvel Countdown Kit (Nov 4, 2026 – Feb 4, 2027) are shipping. Corn Maze Superdrop (Dec 15, 2026 – Mar 15, 2027) and Set Phasers to Superdrop (Dec 17, 2026 – Mar 17, 2027) are preparing for fulfillment. A window is an estimate of when orders ship, not a delivery date."),
+  f"Check Wizards' Secret Lair Production and Shipping Status page, which lists an estimated ship window and order status for each sale. As of Dec 17, 2026 (page updated Dec 16, 2026), US orders for My Arrakis, My Superdrop (Dec 3, 2026 – Mar 3, 2027), Extra Life preprinted stock (Dec 2, 2026 – Mar 2, 2027), the Reality Fracture Bundle Bundles (Nov 19, 2026 – Feb 19, 2027), the Marvel Countdown Kit (Nov 4, 2026 – Feb 4, 2027), Corn Maze Superdrop (Dec 15, 2026 – Mar 15, 2027), Set Phasers to Superdrop (Dec 17, 2026 – Mar 17, 2027) and Doomsdrop (Dec 18, 2026 – Mar 18, 2027) are shipping. A window is an estimate of when orders ship, not a delivery date."),
  ("When does the Labyrinth Secret Lair ship?",
-  "The Jim Henson's Labyrinth drops (Fear Me, Love Me; Should You Need Us; Through the Labyrinth) were part of the Corn Maze Superdrop, which went on sale Oct 12, 2026. Wizards lists the US store release as Dec 14, 2026 and expected US shipping as Dec 15, 2026 – Mar 15, 2027 (EU/UK: Jan 19 – Apr 19, 2027), with status Preparing for Fulfillment (page updated Dec 9, 2026; checked Dec 14, 2026). The same window covers Artist Series: Véronique Meignaud."),
+  "The Jim Henson's Labyrinth drops (Fear Me, Love Me; Should You Need Us; Through the Labyrinth) were part of the Corn Maze Superdrop, which went on sale Oct 12, 2026. Wizards lists the US store release as Dec 14, 2026 and expected US shipping as Dec 15, 2026 – Mar 15, 2027 (EU/UK: Jan 19 – Apr 19, 2027), with US status Shipping and EU/UK status Preparing for Fulfillment (page updated Dec 16, 2026; checked Dec 17, 2026). The same window covers Artist Series: Véronique Meignaud."),
  ("Will a Secret Lair order arrive before Christmas?",
-  "Only if it is already shipping, and even then it isn't guaranteed, because Wizards gives a ship window, not a delivery date. As of Dec 8, 2026, Corn Maze (from Dec 15) and Set Phasers (from Dec 17) had not started shipping, the Zeta Set re-release is estimated to ship in 2H 2027, and Doomsdrop (Dec 16) has no ship window posted."),
+  "Only if it is already shipping, and even then it isn't guaranteed, because Wizards gives a ship window, not a delivery date. As of Dec 17, 2026, Wizards lists US orders for Corn Maze, Set Phasers and Doomsdrop as Shipping, but their windows run into March 2027, and the Zeta Set re-release is estimated to ship in 2H 2027."),
  ("Why hasn't my Secret Lair shipped yet?",
   "Secret Lair orders ship in a window that often runs about three months, so some orders go out near the end of it. If your drop shows Preparing for Fulfillment on Wizards' shipping-status page, production is done but orders haven't started shipping. In Production means it is still being made. Check the page for your sale; Wizards says it updates it when dates change."),
 ]
@@ -2544,7 +2544,7 @@ g_dec_html = (f'<h2 id="{G_DEC_ID}">What MTG to buy or preorder in December 2026
 # Doomsdrop details: @MTGSecretLair X posts checked Dec 7, 2026 (latest Doomsdrop post Dec 1: "arrives December 16"; nothing newer).
 # Gift picks reuse published verdicts only (each line is dropped if its verdict changes). No new buy calls.
 SL_SHIP_SRC = "https://secretlair-support.wizards.com/hc/en-us/articles/5149533669652-Secret-Lair-Production-and-Shipping-Status"
-XMAS_CHECKED = "2026-12-07"
+XMAS_CHECKED = "2026-12-17"
 G_XMAS_ID = "christmas-2026"
 G_XMAS_ON = G_LEAD_IS_DEC and chicago_today() <= datetime.date(2026, 12, 25)
 _rf = g_r("secret-lair-chaos-vault-reality-fracture")
@@ -2572,10 +2572,10 @@ _ship_rows = [
  (plink(_rfb, _rfb["short_name"]), "Oct 26 (sold out)", "US: Nov 19, 2026 – Feb 19, 2027 · Shipping", "Probably, since it's already shipping. Watch your tracking."),
  (plink(_xl, _xl["short_name"]), "Nov 16–29 (ended)", "US preprinted stock: Dec 2, 2026 – Mar 2, 2027 · Shipping. Preorder stock: estimated Aug 2027", "Maybe, for preprinted stock. Not for preorder stock."),
  (plink(_dune, _dune["short_name"]), "Nov 30", "US: Dec 3, 2026 – Mar 3, 2027 · Shipping", "Maybe. The window runs into March, so wait for your shipping email."),
- (plink(_corn, _corn["short_name"]), "Oct 12", "US: Dec 15, 2026 – Mar 15, 2027 · Preparing for Fulfillment", "Don't count on it."),
- (plink(nv_ph, nv_ph["short_name"]), "Nov 9", "US: Dec 17, 2026 – Mar 17, 2027 · Preparing for Fulfillment", "Don't count on it."),
+ (plink(_corn, _corn["short_name"]), "Oct 12", "US: Dec 15, 2026 – Mar 15, 2027 · Shipping", "Maybe. US orders are shipping, but the window runs to Mar 15. Watch your tracking."),
+ (plink(nv_ph, nv_ph["short_name"]), "Nov 9", "US: Dec 17, 2026 – Mar 17, 2027 · Shipping", "Maybe. US orders are shipping, but the window runs to Mar 17. Watch your tracking."),
  (plink(nv_zeta, short_name(nv_zeta)), "Dec 9 (24 hours)", "Estimated 2H 2027" if _zeta_2h27 else "Not posted", "No."),
- (plink(nv_doom, short_name(nv_doom)), "Dec 16", "Not posted as of Dec 7, 2026", ("No. There's no ship window posted yet." if _doom_past else "No. Not before its Dec 16 sale, and there's no ship window yet.")),
+ (plink(nv_doom, short_name(nv_doom)), "Dec 16", "US: Dec 18, 2026 – Mar 18, 2027 · Shipping", "Maybe. US orders are shipping, but the window runs to Mar 18. Watch your tracking."),
  (f'{plink(nv_nau_set)} and {plink(nv_nau_cmd)}', "Preorder", "Releases Feb 5, 2027", "No (preorder only)."),
 ]
 if _spm_unannounced:
@@ -2583,7 +2583,7 @@ if _spm_unannounced:
 # Guards: the Corn Maze / Set Phasers windows must still match releases.json, or the rows are dropped rather than contradicting the product pages.
 if "Dec 15, 2026" not in (_corn.get("window") or ""): _ship_rows = [x for x in _ship_rows if _corn["slug"] not in x[0]]
 if "Dec 17, 2026 – Mar 17, 2027" not in (nv_ph.get("window") or ""): _ship_rows = [x for x in _ship_rows if nv_ph["slug"] not in x[0]]
-if not _doom_tba: _ship_rows = [x for x in _ship_rows if nv_doom["slug"] not in x[0]]
+# Dec 17, 2026: the Doomsdrop row used to be dropped once prices were listed (if not _doom_tba); it now shows Wizards' posted ship window (status page updated Dec 16, 2026).
 _lylgs_line = (f'Wizards\' <a href="#lgs-sol-ring">Love Your Local Game Store Sol Ring promo</a> {"started" if _lylgs_started else "starts"} Dec 11, 2026 in North America: '
                "spend $50 on Magic sealed product in one in-person visit at a participating WPN store and get one traditional foil retro-frame Sol Ring, while supplies last.")
 _promo_plain = ("Wizards has not announced a holiday-branded promo card, holiday bundle or gift box for 2026. We checked Wizards' news announcements and products pages on Dec 7, 2026. "
@@ -2610,7 +2610,7 @@ _under50 = ("Under $50, with our published verdicts: Star Trek Play Boosters (" 
 g_xmas_html = ("" if not G_XMAS_ON else (
   f'<h2 id="{G_XMAS_ID}">Will it arrive by Christmas?</h2>'
   + checked({"last_checked": XMAS_CHECKED, "source": SL_SHIP_SRC, "field_sources": {"wizards news": LYLGS_SRC}})
-  + f'<p>Secret Lair ship windows below are from Wizards\' <a href="{SL_SHIP_SRC}" rel=nofollow>Secret Lair shipping-status page</a> (page updated Nov 30, 2026; checked Dec 7, 2026). '
+  + f'<p>Secret Lair ship windows below are from Wizards\' <a href="{SL_SHIP_SRC}" rel=nofollow>Secret Lair shipping-status page</a> (page updated Dec 16, 2026; checked Dec 17, 2026). '
   "A window is Wizards' estimate of when orders ship, not a delivery date. \"Shipping\" means orders are going out now. \"Preparing for Fulfillment\" means they haven't started shipping yet. Retail products in stores are the safe gifts.</p>"
   + "<table><tr><th>Product</th><th>Sale / release</th><th>In stores, or Wizards' US ship window and status</th><th>Gift-safe for Dec 25?</th></tr>"
   + "".join(f"<tr><td>{p}</td><td>{E(s)}</td><td>{E(w)}</td><td><b>{E(g)}</b></td></tr>" for p, s, w, g in _ship_rows) + "</table>"
@@ -2631,9 +2631,9 @@ g_xmas_faq = [] if not G_XMAS_ON else [x for x in [
   "For a gift that arrives by Christmas, buy Star Trek (released Nov 13) from a store that has it in stock."
   + (" A Spider-Man holiday Commander deck (Spider-Mania) leaked for Dec 4, but it was never released or announced." if _spm_unannounced else "")),
  ("Will a Secret Lair order arrive by Christmas?",
-  "Probably not, unless it is already shipping. On Wizards' Secret Lair shipping-status page (updated Nov 30, 2026; checked Dec 7, 2026), the US windows are: My Arrakis, My Superdrop Dec 3, 2026 – Mar 3, 2027 (shipping); Extra Life preprinted stock Dec 2, 2026 – Mar 2, 2027 (shipping); "
-  "Countdown Kit Nov 4, 2026 – Feb 4, 2027 (shipping); Reality Fracture Bundle Bundle Nov 19, 2026 – Feb 19, 2027 (shipping); Corn Maze Superdrop Dec 15, 2026 – Mar 15, 2027 and Set Phasers to Superdrop Dec 17, 2026 – Mar 17, 2027 (both preparing for fulfillment). "
-  "The Zeta Set ships in 2H 2027, and Doomsdrop has no ship window yet. A window is an estimate of when orders ship, not a delivery date."),
+  "Probably not, unless it is already shipping. On Wizards' Secret Lair shipping-status page (updated Dec 16, 2026; checked Dec 17, 2026), the US windows are: My Arrakis, My Superdrop Dec 3, 2026 – Mar 3, 2027 (shipping); Extra Life preprinted stock Dec 2, 2026 – Mar 2, 2027 (shipping); "
+  "Countdown Kit Nov 4, 2026 – Feb 4, 2027 (shipping); Reality Fracture Bundle Bundle Nov 19, 2026 – Feb 19, 2027 (shipping); Corn Maze Superdrop Dec 15, 2026 – Mar 15, 2027, Set Phasers to Superdrop Dec 17, 2026 – Mar 17, 2027 and Doomsdrop Dec 18, 2026 – Mar 18, 2027 (all shipping). "
+  "The Zeta Set ships in 2H 2027. A window is an estimate of when orders ship, not a delivery date."),
  ("What's a good MTG gift under $50?", _under50),
  ("Is there an MTG holiday promo card in 2026?", _promo_plain),
 ] if x[1]]
