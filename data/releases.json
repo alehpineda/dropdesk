@@ -544,7 +544,18 @@
         "url": "https://secretlair.wizards.com/us/en/product/1256737"
       }
     ],
-    "store_cta": "COMING_SOON"
+    "store_cta_checked": "2026-12-17T06:04:23-06:00",
+    "store_cta_products": {
+      "1253705": "SOLD_OUT",
+      "1253704": "SOLD_OUT",
+      "1253701": "AVAILABLE",
+      "1253700": "AVAILABLE",
+      "1253703": "SOLD_OUT",
+      "1253702": "SOLD_OUT",
+      "1256739": "SOLD_OUT",
+      "1256738": "SOLD_OUT",
+      "1256737": "SOLD_OUT"
+    }
   },
   {
     "slug": "star-trek",

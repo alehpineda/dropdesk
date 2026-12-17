@@ -16,6 +16,65 @@ CONTEXT7_SITE_KEY = CONTEXT7_ASK_URL.split("siteKey=", 1)[1]
 CONTEXT7_NOTE = f"This site has a search endpoint: {CONTEXT7_ASK_URL}&query=<URL-encoded question>. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so."
 E = html.escape
 data = sorted(json.load(open("data/releases.json")), key=lambda r: r["release_date"])
+# ---- Official store buy-button state per product (stock-check-rules.md). Optional releases.json fields:
+#   "store_cta": "COMING_SOON"            hold: the sale is not open while the store button still reads Coming soon
+#   "store_cta_products": {"<pid>": "SOLD_OUT" | "AVAILABLE" | "COMING_SOON", ...}  one state per official product page
+#   "store_cta_checked": ISO time (CT offset) when those states were read
+# Stock comes only from the product page buy-button init(...) state. Fail closed: unknown states or product ids stop the build.
+STORE_CTA_STATES = {"AVAILABLE", "SOLD_OUT", "COMING_SOON"}
+STORE_CTA_SCHEMA = {"AVAILABLE": "https://schema.org/InStock", "SOLD_OUT": "https://schema.org/SoldOut", "COMING_SOON": "https://schema.org/OutOfStock"}
+def store_pid(u):
+    m = re.search(r"/product/(\d+)", u or "")
+    return m.group(1) if m else None
+def store_cta_hold(r):
+    """True while the store button says Coming soon: the release-level hold, or every per-product CTA still COMING_SOON."""
+    if r.get("store_cta") == "COMING_SOON": return True
+    m = r.get("store_cta_products") or {}
+    return bool(m) and all(v == "COMING_SOON" for v in m.values())
+def store_cta_of(r, p):
+    m = r.get("store_cta_products")
+    if not m: return None
+    pid = store_pid(p.get("url"))
+    if pid not in m: raise SystemExit(f"{r['slug']}: price '{p.get('label')}' has no store_cta_products entry (product id {pid})")
+    return m[pid]
+def store_cta_time(r):
+    from zoneinfo import ZoneInfo
+    dt = datetime.datetime.fromisoformat(r["store_cta_checked"]).astimezone(ZoneInfo("America/Chicago"))
+    return f"{(dt.hour % 12) or 12}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} CT, {MON[dt.month-1]} {dt.day}"
+def _cta_family(label):
+    lab = re.sub(r",\s*(non-foil|foil)$", "", label, flags=re.I)
+    return "the bundles" if "bundle" in lab.lower() else lab
+def _join_and(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+def store_cta_summary(r):
+    """Short stock line from the per-product CTAs, e.g. 'most items sold out, Bound by Fate still available as of 6:04 AM CT, Dec 17'."""
+    m = r.get("store_cta_products")
+    if not m or store_cta_hold(r): return ""
+    fam = {}
+    for p in r.get("prices") or []:
+        st = store_cta_of(r, p)
+        if st: fam.setdefault(_cta_family(p["label"]), set()).add(st)
+    avail = [f for f, v in fam.items() if "AVAILABLE" in v]
+    sold = [f for f, v in fam.items() if v == {"SOLD_OUT"}]
+    soon = [f for f, v in fam.items() if v == {"COMING_SOON"}]
+    when = f" as of {store_cta_time(r)}"
+    if not avail:
+        core = "all items sold out" if not soon else "sold out or coming soon on every product page"
+    elif not sold and not soon:
+        core = "all items still available"
+    elif len(sold) + len(soon) >= len(avail):
+        core = "most items sold out, " + _join_and([f + " still available" for f in avail])
+    else:
+        core = _join_and([f + " sold out" for f in sold + soon]) + ", " + _join_and(avail) + " still available"
+    return core + when
+def store_cta_detail(r):
+    """Per-item stock list from the per-product CTAs."""
+    words = {"AVAILABLE": "available", "SOLD_OUT": "sold out", "COMING_SOON": "coming soon"}
+    return "; ".join(f"{p['label']}: {words[store_cta_of(r, p)]}" for p in r.get("prices") or [] if store_cta_of(r, p))
+for _r in data:
+    for _pid, _st in (_r.get("store_cta_products") or {}).items():
+        if _st not in STORE_CTA_STATES: raise SystemExit(f"{_r['slug']}: unknown store CTA state {_st!r} for product {_pid}")
+    if _r.get("store_cta_products") and not _r.get("store_cta_checked"): raise SystemExit(f"{_r['slug']}: store_cta_products needs store_cta_checked")
 types = sorted({r["type"] for r in data})
 CSS = """body{font-family:system-ui,sans-serif;margin:0;background:#0f1115;color:#e8e8ea}a{color:#7cc4ff}
 header,footer{padding:1rem;background:#171a21}header a{margin-right:1rem}main{max-width:860px;margin:auto;padding:1rem}
@@ -256,19 +315,18 @@ h_cmd27 = [r for r in public if r["release_date"][:4] == "2027" and r["type"] ==
 def sl_sale_open(r):
     """True once a Secret Lair sale has opened: any earlier day, or sale day at/after its opening hour (from the window, default 9 AM PT).
     Uses the real clock only for a normal build; a BUILD_DATE test build treats sale day as not yet open."""
+    # Store button still reads COMING_SOON (Doomsdrop, Dec 16, 2026): the sale is not open, on the sale day or after it.
+    # Clear the hold only after the CTA init(...) state is no longer COMING_SOON (stock-check-rules.md).
+    if store_cta_hold(r): return False
     if r["release_date"] < today: return True
     if r["release_date"] > today or os.environ.get("BUILD_DATE"): return False
-    # Sale day with no announced hour: the default 9 AM PT guess must not open the sale while the official
-    # product page buy button still reads COMING_SOON (Doomsdrop, Dec 16, 2026). Clear store_cta only after
-    # the CTA init(...) state is no longer COMING_SOON (stock-check-rules.md).
-    if r.get("store_cta") == "COMING_SOON": return False
     from zoneinfo import ZoneInfo
     m = re.search(r"\b(\d{1,2})(?::(\d{2}))?\s*([AP])M PT", r.get("window") or "")
     h, mi = ((int(m.group(1)) % 12 + (12 if m.group(3) == "P" else 0)), int(m.group(2) or 0)) if m else (9, 0)
     now = datetime.datetime.now(ZoneInfo("America/Los_Angeles"))
     return now.date().isoformat() > today or (now.hour, now.minute) >= (h, mi)
 sl_dated_next = sorted([r for r in data if r["type"] == "Secret Lair" and not r.get("placeholder") and dated(r) and not r.get("delayed")
-                        and not r.get("sold_out") and not sl_sale_open(r)], key=lambda r: r["release_date"])
+                        and not r.get("sold_out") and not sl_sale_open(r) and r["release_date"] >= today], key=lambda r: r["release_date"])
 h_sl = sl_dated_next[0] if sl_dated_next else None          # next dated sale (None = TBA)
 sl_after = sl_dated_next[1] if len(sl_dated_next) > 1 else None
 h_sold = [r for r in public if r.get("sold_out")]
@@ -358,8 +416,26 @@ def sl_dated_line(r):
         eh = h + 3
         t = f", {h}:{mi:02d} AM PT ({(eh - 1) % 12 + 1}:{mi:02d} {'PM' if eh >= 12 else 'AM'} ET)"
     return f'<p><b>Next drop:</b> <a href="{BASE}/p/{r["slug"]}.html">{E(r.get("seo_name") or short_name(r))}</a>, {sl_date_label(r)}{t}</p>'
+def sl_cta_latest():
+    """Latest opened Secret Lair sale that carries per-product store CTA states (None if none)."""
+    rs = [r for r in data if r.get("store_cta_products") and not store_cta_hold(r) and dated(r) and sl_sale_open(r)]
+    return max(rs, key=lambda r: r["release_date"]) if rs else None
+def sl_cta_status(r, linked):
+    nm = sl_drop_link(r) if linked else display_name(r)
+    b = sl_bucket(r)
+    lead = ("On sale since " if b == "now" else "Went on sale ") + nice_date(r)
+    return f"{nm}: {lead}; {store_cta_summary(r)} at MagicSecretLair.com."
 def sl_next_copy(linked):
-    if not h_sl: return SL_TBA
+    latest = sl_cta_latest()
+    if latest and (not h_sl or h_sl["release_date"] < today):
+        s = sl_cta_status(latest, linked)
+        if h_sl and h_sl is not latest:
+            nm = sl_drop_link(h_sl) if linked else display_name(h_sl)
+            s += f" Next dated sale: {nm}, {nice_date(h_sl)}{sl_time(h_sl)}."
+        elif not h_sl:
+            s += " " + SL_TBA
+        return s
+    if not h_sl or h_sl["release_date"] < today: return SL_TBA
     nm = lambda r: sl_drop_link(r) if linked else display_name(r)
     c = sl_cur(h_sl)
     s = (f"The next dated Secret Lair sale is {nm(h_sl)}, on sale {nice_date(h_sl)}{sl_time(h_sl)}{sl_cost(h_sl)} at MagicSecretLair.com{c['extra'] if c else ''}. "
@@ -1807,11 +1883,16 @@ def _assert_doomsdrop_page(path):
 for r in data:
     sn = short_name(r); pu = f"{SITE_URL}/p/{r['slug']}.html"
     win = f"<p><b>Window:</b> {E(r['window'])}</p>" if r.get("window") else ""
+    _cta_live = bool(r.get("store_cta_products")) and not store_cta_hold(r) and sl_bucket(r) != "up"
+    if _cta_live:
+        _b = sl_bucket(r)
+        win = (f"<p><b>Sale:</b> {E(('On sale since ' if _b == 'now' else 'Went on sale ') + nice_date(r))}; {E(store_cta_summary(r))} at MagicSecretLair.com. "
+               f"Stock per official product page buy button: {E(store_cta_detail(r))}.</p>")
     nau_intro = ""
     nau_body = ""
     sv_html = singles_value_html(r)
     prices = r.get("prices") or []
-    ptab = ("<table><tr><th>Item</th><th>Price (USD)</th></tr>" + "".join(f"<tr><td>{E(p['label'])}</td><td>{fmt(p)}{' (sold out)' if p.get('sold_out') else ''}</td></tr>" for p in prices) + "</table>") if prices else "<p>Price: TBA</p>"
+    ptab = ("<table><tr><th>Item</th><th>Price (USD)</th></tr>" + "".join(f"<tr><td>{E(p['label'])}</td><td>{fmt(p)}{' (sold out)' if p.get('sold_out') or (_cta_live and store_cta_of(r, p) == 'SOLD_OUT') else ''}</td></tr>" for p in prices) + "</table>") if prices else "<p>Price: TBA</p>"
     contents = ("<h2>What's inside</h2><ul>" + "".join(f"<li>{E(c)}</li>" for c in r["contents"]) + "</ul>") if r.get("contents") else ""
     if r.get("inside"):
         contents = "<h2>What's inside</h2>" + "".join(f"<h3>{E(h)}</h3><ul>" + "".join(f"<li>{E(i)}</li>" for i in items) + "</ul>" for h, items in r["inside"]) + (f'<p><small>Product contents per <a href="{E(r["inside_source"])}">Wizards of the Coast</a>.</small></p>' if r.get("inside_source") else "")
@@ -1927,10 +2008,12 @@ for r in data:
     if offers:
         def offer(p):
             o_avail = "https://schema.org/SoldOut" if p.get("sold_out") else avail
+            _cta = store_cta_of(r, p) if sl_direct else None
+            if _cta: o_avail = STORE_CTA_SCHEMA[_cta]  # official product page buy-button state (stock-check-rules.md)
             o = {"@type": "Offer", "name": p["label"], "price": f"{p['usd']:.2f}", "priceCurrency": p.get("currency", "USD"), "availability": o_avail, "description": odesc}
             if sl_direct:  # Wizards really is the seller (MagicSecretLair.com); retail MSRPs name no seller, since stores sell those
                 o["seller"] = {"@type": "Organization", "name": "Wizards of the Coast", "url": "https://company.wizards.com/en"}; o["url"] = p.get("url") or SL_STORE
-            if sl_direct and dated(r) and r["release_date"] > today: o["availabilityStarts"] = r["release_date"]
+            if sl_direct and dated(r) and r["release_date"] > today and not r.get("store_cta_products"): o["availabilityStarts"] = r["release_date"]
             if r.get("sale_end"): o["priceValidUntil"] = r["sale_end"][:10]
             return o
         prod["offers"] = [offer(p) for p in offers]
@@ -2045,7 +2128,9 @@ def sl_when(r):
     if r.get("retail"): return f"Retail release {nice_date(r)} (game stores and online retailers, not a MagicSecretLair.com sale)"
     if r.get("sold_out") and sl_bucket(r) == "past": return f"Went on sale {nice_date(r)}; sold out"
     b = sl_bucket(r)
-    return ("On sale since " if b == "now" else "Went on sale " if b == "past" else "On sale ") + nice_date(r)
+    base = ("On sale since " if b == "now" else "Went on sale " if b == "past" else "On sale ") + nice_date(r)
+    if r.get("store_cta_products") and not store_cta_hold(r) and b != "up": return f"{base}; {store_cta_summary(r)}"
+    return base
 def sl_hub_note(r, n=240):
     """Short hub version of a drop note: keep the sentences that carry the verdict (Wait/Skip/Buy/verdict), else the first sentence. Long notes stay on /p/."""
     note = " ".join(r["note"].split())
@@ -2078,7 +2163,9 @@ def sl_history_table():
         if r.get("retail"): return "Retail release"
         if r.get("delayed"): return "Delayed"
         if r.get("sold_out"): return "Sold out"
-        return {"now": "On sale", "up": "Upcoming", "past": "Ended"}[sl_bucket(r)]
+        st = {"now": "On sale", "up": "Upcoming", "past": "Ended"}[sl_bucket(r)]
+        if r.get("store_cta_products") and not store_cta_hold(r) and st != "Upcoming": return f"{st}; {store_cta_summary(r)}"
+        return st
     body = "".join(f'<tr><td>{E(sl_date_label(r))}</td><td><a href="{BASE}/p/{r["slug"]}.html">{E(r.get("seo_name") or short_name(r))}</a></td><td>{E(pr(r))}</td><td>{E(st(r))}</td></tr>' for r in rows)
     return ('<h2 id="sale-history-2026">2026 Secret Lair sale history</h2>'
             '<p>Every dated Secret Lair sale on our calendar in 2026, newest first. Prices are the official Wizards launch prices from our data (lowest to highest option); status is as of the last check, and our verdicts are on each drop\'s page.</p>'
@@ -2174,6 +2261,10 @@ else:
     SL_TITLE = "Next Secret Lair Drop & 2026 Schedule | MTG Drops"
     SL_H1 = "Secret Lair Drops: Schedule, Prices & Verdicts"
     SL_DESC = "Secret Lair release schedule: drops on sale now, upcoming Secret Lair drops and recent sales, with dates, prices, card lists and buy/skip verdicts."
+    _cta_l = sl_cta_latest()
+    if _cta_l:
+        SL_DESC = f"{short_name(_cta_l)}: {'on sale since' if sl_bucket(_cta_l) == 'now' else 'went on sale'} {nice_iso(_cta_l['release_date'])[:-6]}; {store_cta_summary(_cta_l)}. Next drop TBA."
+        if len(SL_DESC) > 160: SL_DESC = trim(SL_DESC, 160)
 # Fair description of Secret Lair GG from its homepage (fetched 2026-11-09): drop and card database, calendar, BUY/TOSS-UP/SKIP vs sale price. No dig at their copy.
 SL_GG = "https://secretlair.gg/"
 sl_vs = (
