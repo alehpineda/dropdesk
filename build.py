@@ -2352,7 +2352,7 @@ def guide_item(r):
     return (f'<div class=card data-type="{E(r["type"])}"><span class=t>{E(r["type"])}</span>{st}<h3><a href="{BASE}/p/{r["slug"]}.html">{E(display_name(r))}</a></h3>'
             f'<p><b>Date:</b> {nice_date(r)}</p><p><b>Price:</b> {E(price)}</p><p>{vtag(r)}{E(r["note"])}</p>{amz_btn(r)}</div>')
 G_SLUG = "guides/mtg-releases-fall-holiday-2026.html"; g_url = url(G_SLUG)
-G_TITLE = "MTG Holiday 2026: Holiday Card, Promos & Gifts by Christmas"  # Dec 17, 2026 brief: holiday-card words in the title (page() adds no suffix)
+G_TITLE = "MTG Releases Oct–Dec 2026 & Holiday Gift Guide | MTG Drops"
 G_H1 = "Every MTG Product Releasing This Fall/Holiday 2026"
 G_PUBLISHED = "2026-10-17"
 G_MONTHS = ["2026-10", "2026-11", "2026-12"]
@@ -2906,8 +2906,6 @@ if _g_types & _G_LD_BAN:
 if _g_types - _G_LD_OK:
     raise SystemExit("fall guide JSON-LD has unexpected types: " + str(sorted(_g_types - _G_LD_OK)))
 G_DESC = (
- "Is there an MTG holiday card in 2026? Checked Dec 17: the promos Wizards announced, what you can still buy before Christmas, and gifts by budget."
- if G_XMAS_ON else
  "What MTG to buy or preorder in December 2026: holiday gift picks, Star Trek and Nauctis prices, and every Oct–Dec 2026 release with buy/skip calls."
  if G_LEAD_IS_DEC else
  "What MTG to buy or preorder in November 2026, with Star Trek street prices, plus holiday gift picks and every Oct–Dec release."
