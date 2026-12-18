@@ -3109,6 +3109,8 @@ if "$100.00" not in open(os.path.join("dist", "guides/mtg-releases-fall-holiday-
     raise SystemExit("fall guide street-low table was not refreshed to the Nov 9 Play box low")
 # ---- Guide 3: MTG 2027 release schedule (dates/notes from releases.json; set-count and MagicCon facts from Wizards' Jul 17, 2026 announcement) ----
 Y_SRC = "https://magic.wizards.com/en/news/announcements/everything-announced-for-the-magic-multiverse-in-2027"
+Y_BOOSTERS_SRC = "https://magic.wizards.com/en/news/announcements/updating-our-boosters-in-2027"
+Y_ROTATION_SRC = "https://magic.wizards.com/en/news/announcements/banned-and-restricted-october-12-2026"
 Y_SLUG = "guides/mtg-2027-release-schedule.html"; y_url = url(Y_SLUG)
 Y_TITLE = "MTG Sets 2027: Release Schedule & Precons | MTG Drops"
 Y_H1 = "MTG 2027 Release Schedule: Every Set and Commander Deck"
@@ -3148,6 +3150,7 @@ y_body = (f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> 
   + "".join(f"<h2>{g_month_name(m)}</h2>" + "".join(y_item(r) for r in y_items if r["release_date"][:7] == m) for m in y_months)
   + ("<h2>Announced for 2027, date TBA</h2>" + "".join(y_item(r) for r in y_tba) if y_tba else "")
   + "<h2>2027 Commander decks by set</h2><table><tr><th>Set</th><th>Commander decks</th><th>Date</th></tr>" + "".join(f"<tr><td>{short_name(r)}</td><td>{y_link(r)}</td><td>{nice_date(r)}</td></tr>" for r in y_cmd) + "</table><p>Sets not listed have no announced Commander decks yet. Prices are on each product page where known.</p>"
+  + f'<h2 id="what-changes-2027">What changes for 2027 buyers</h2><ul><li><b>God Packs in 2027 Multiverse boosters:</b> Starting with Nauctis: The Sunken Realm and continuing in each Magic Multiverse set (with Universes Beyond sets expected in 2028), 1 in every 1,000 Booster Packs contains a God Pack (14 rare or mythic rare cards plus a celebration card), and 1 in every 300 Collector Boosters contains a Collector God Pack (<a href="{Y_BOOSTERS_SRC}">Wizards booster update, Oct 5, 2026</a>).</li><li><b>2027 Standard rotation (Jan 29, 2027):</b> Rotation triggers with Nauctis: The Sunken Realm prerelease events on Jan 29, 2027. Because rotation shifted to align with calendar years, seven older sets leave Standard at once: Wilds of Eldraine, The Lost Caverns of Ixalan, Murders at Karlov Manor, Outlaws of Thunder Junction, The Big Score, Bloomburrow, and Duskmourn: House of Horror, while Magic: The Gathering Foundations remains legal (<a href="{Y_ROTATION_SRC}">Wizards Oct 12, 2026 announcement</a>; <a href="https://magic.wizards.com/en/formats/standard">Standard format page</a>).</li></ul>'
   + f'<h2>What you can preorder now (Dec 2026)</h2><p>Wizards says preorders are open for <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> (Feb 5, 2027; see our existing early timing call there) and for <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> (Apr 9, 2027; <a href="https://magic.wizards.com/en/news/announcements/marvel-darkhold-destiny-emerges-april-2027">Wizards announcement</a>). WPN lists Darkhold Destiny early access on Apr 2, 2027 (<a href="https://wpn.wizards.com/en/products/marvel-darkhold-destiny">WPN</a>). Kamigawa: Titanbreach and Zhalfir have no preorder details yet. We have no verdict on Darkhold Destiny yet.</p>'
   + "<h2>Should you preorder 2027 sets now?</h2><p>None of the 2027 products has a buy, wait or skip verdict from us yet: card previews, decklists or prices are still missing for each of them. We add a verdict once there's enough to judge, and the weekly email flags it when we do. For Nauctis: The Sunken Realm, our <a href=\"/guides/nauctis-the-sunken-realm-release-guide.html#should-you-preorder\">early preorder timing call</a> (mostly Wait, checked Nov 16, 2026) is on its release guide.</p>"
   + f'<p class=disc><small>{DISCLOSURE_HTML}</small></p>'
@@ -3159,7 +3162,7 @@ y_pub = [r for r in y_items if not r.get("placeholder")]
 y_ld = [
  {"@context": "https://schema.org", "@type": "Article", "headline": Y_H1, "url": y_url, "mainEntityOfPage": y_url, "image": OG_IMAGE, "datePublished": Y_PUBLISHED, "dateModified": PD,
   "author": {"@id": f"{SITE_URL}/#org"}, "publisher": {"@id": f"{SITE_URL}/#org"}, "isPartOf": {"@id": f"{SITE_URL}/#website"},
-  "description": Y_DESC, "citation": [Y_SRC]},
+  "description": Y_DESC, "citation": [Y_SRC, Y_BOOSTERS_SRC, Y_ROTATION_SRC]},
  {"@context": "https://schema.org", **ORG},
  {"@context": "https://schema.org", "@type": "ItemList", "name": "MTG releases in 2027", "numberOfItems": len(y_pub),
   "itemListElement": [{"@type": "ListItem", "position": i+1, "url": f"{SITE_URL}/p/{r['slug']}.html", "name": r["name"]} for i, r in enumerate(y_pub)]},
