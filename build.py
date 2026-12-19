@@ -1444,7 +1444,7 @@ ZETA_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated 
 ZETA_THEGAMER = "https://www.thegamer.com/mtg-zeta-set-card-prices-rising/"
 ZETA_CARDBOARD = "https://www.thecardboardchronicles.com/post/revisiting-the-zeta-set-relaunch"
 ZETA_XPOST = "https://x.com/MTGSecretLair/status/2130714598919573806"  # @MTGSecretLair, Dec 9, 2026 17:22 UTC (11:22 AM CT): "available now"
-SPM_CHECKED = "Dec 11, 2026"
+SPM_CHECKED = "Dec 19, 2026"
 
 def zeta_expand(r):
     ann, upd, pau = phasers_link(ZETA_ANN, "Sep 1, 2026 announcement"), phasers_link(ZETA_UPDATE, "Oct 1, 2026 update"), phasers_link(ZETA_PAUPER, "On The Zeta Set in Pauper")
@@ -1579,7 +1579,7 @@ def corn_maze_expand(r, base_faq):
 def spider_mania_expand(r):
     poly, gamer, wiki = phasers_link(SPM_POLYGON, "Polygon (Sep 25, 2026)"), phasers_link(SPM_GAMER, "TheGamer (Sep 28, 2026)"), phasers_link(SPM_WIKI, "mtg.wiki")
     lead = (
-        f"<p><b>When does the Spider-Man Commander deck come out?</b> Wizards hasn't announced one, so there is no release date. A leaked Dec 4, 2026 date passed with no release, no new date has been announced, and nothing is up for preorder (checked {SPM_CHECKED}). If Wizards announces it, our calendar and newsletter will carry the date.</p>"
+        f"<p><b>When does the Spider-Man Commander deck come out?</b> Wizards of the Coast has not announced a Spider-Man Commander deck (Spider-Mania) or a Spider-Man holiday Commander deck, so there is no release date. A leaked Dec 4, 2026 date passed with no release, no new date has been announced, and nothing is up for preorder (checked {SPM_CHECKED}). If Wizards announces it, our calendar and newsletter will carry the date.</p>"
         f"<p><b>Details (checked {SPM_CHECKED}):</b> Wizards of the Coast has not officially announced a Spider-Mania Commander deck. "
         f"A leak, first posted by @MTGOSalseo on X and reported by {poly} and {gamer}, gave a date of Dec 4, 2026. That leaked date passed with no official announcement or release. "
         f"As of {SPM_CHECKED}, {wiki}'s upcoming-events list no longer includes Spider-Mania or the Dec 4 date; it previously read “December 4 (likely cancelled)” (as of Dec 2, 2026). "
@@ -1621,25 +1621,34 @@ def spider_mania_expand(r):
         f"<p>No. Wizards has not announced the product, so there is no official listing to preorder (checked {SPM_CHECKED}). Be careful with any “preorder” listing that shows up before Wizards announces the deck: there is no official price, date or product page to match it against. "
         f"For a status alert, subscribe to our release calendar ({ics_link('calendar.ics')}) or join the newsletter below; we add the date when Wizards posts it.</p>"
         "<h2>Will it arrive by Christmas?</h2>"
-        f"<p>No: no product has been announced, so it can't ship by Dec 25. For gifts that do, see <a href=\"{BASE}/guides/mtg-releases-fall-holiday-2026.html#gifts-by-budget\">gifts by budget</a> in our fall/holiday guide and the <a href=\"{BASE}/secret-lair.html#ship-dates\">Secret Lair ship-date table</a>.</p>"
+        "<p>No — Wizards has not announced a Spider-Man Commander deck, so there is nothing to buy or ship for Christmas 2026.</p>"
+        "<h2>What Marvel MTG to buy instead</h2>"
+        "<ul>"
+        + (f'<li>{plink(darkhold, "Marvel: Darkhold Destiny Commander Decks")} — 4 confirmed Marvel precons releasing Apr 9, 2027 ($74.99 MSRP each per Wizards).</li>' if darkhold else "")
+        + f'<li><a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html#gifts-by-budget">Fall / Holiday 2026 MTG gifts by budget</a> — confirmed 2026 releases and local game store picks.</li>'
+        + f'<li><a href="{BASE}/secret-lair.html#ship-dates">Secret Lair hub &amp; ship dates</a> — live Doomsdrop status and official Wizards US ship windows.</li>'
+        + "</ul>"
         "<p>Related: " + ", ".join(rel_bits) + ".</p>")
+    darkhold_link = plink(darkhold, "Marvel: Darkhold Destiny Commander Decks") if darkhold else "Marvel: Darkhold Destiny Commander Decks"
     faqs = [
-        ("Is the Spider-Man Commander deck coming out in December?",
-         f"There is no official December release. The only dated listing was Dec 4, and that leaked date passed with no announcement or release. {wiki} no longer lists it (checked {SPM_CHECKED})."),
-        ("Is the Spider-Mania Commander deck real?",
-         f"It is unconfirmed. Wizards has not announced it. A leak first posted by @MTGOSalseo on X, and reported by {poly} and {gamer}, describes the deck. The leaked Dec 4, 2026 date passed with no official announcement or release. {wiki}'s upcoming-events list no longer includes it (checked {SPM_CHECKED})."),
         ("When does the Spider-Man Commander deck come out?",
-         f"The leaked Dec 4, 2026 date passed with no official announcement or release. Wizards has not confirmed any release date. {wiki} no longer lists the date (checked {SPM_CHECKED}). Sources: {poly}, {gamer}."),
+         f"Wizards of the Coast has not announced a Spider-Man (Spider-Mania) Commander deck or a release date (checked {SPM_CHECKED}). The leaked Dec 4, 2026 date passed with no release, and {wiki} no longer lists it."),
+        ("Is the Spider-Man holiday Commander deck coming out in December 2026?",
+         f"No. There is no official December 2026 Spider-Man holiday Commander deck — the leaked Dec 4 date passed with no announcement or release, and {wiki} no longer lists it (checked {SPM_CHECKED})."),
         ("Is the Spider-Mania Commander deck cancelled?",
-         f"The leaked Dec 4 date passed with no release. {wiki} no longer lists the product (checked {SPM_CHECKED}); it previously marked Dec 4 as “likely cancelled” (Dec 2, 2026). Wizards has not said anything either way, so treat it as unconfirmed."),
+         f"The leaked Dec 4, 2026 date passed with no release, and {wiki} no longer lists the product (checked {SPM_CHECKED}); it previously marked Dec 4 as “likely cancelled” (Dec 2, 2026). Wizards has not said anything either way, so treat it as unconfirmed."),
+        ("Is there a Spider-Man Commander deck coming out in 2027?",
+         f"Wizards has not announced a Spider-Man Commander deck for 2027 (checked {SPM_CHECKED}). The confirmed 2027 Marvel precons are the four {darkhold_link}, releasing Apr 9, 2027."),
+        ("Can I preorder Spider-Mania?",
+         f"No. Wizards has not announced the product, so there is no official preorder (checked {SPM_CHECKED}). Treat any “preorder” listing posted before an official announcement with caution."),
+        ("Is the Spider-Mania Commander deck real?",
+         f"It is unconfirmed. Wizards has not announced it. A leak first posted by @MTGOSalseo on X, and reported by {poly} and {gamer}, describes the deck, and the leaked Dec 4, 2026 date passed with no release (checked {SPM_CHECKED})."),
         ("How much will Spider-Mania cost?",
          f"Wizards has not listed an MSRP, and {gamer} says no price appears in the leak. TheGamer noted that Universes Beyond precons typically cost about $74.99 regular / $159.99 Collector’s Edition; that is not a Spider-Mania price. This page keeps the price as TBA."),
         ("Who are the Spider-Mania commanders?",
          f"Only according to the leak: Peter Parker / Spider-Man as the face commander, with Miles Morales and Spider-Gwen / Gwen Stacy as backups, in Jeskai (white, blue, and red). Sources: {poly}, {gamer}. Not confirmed by Wizards."),
         ("Is there a collector / foil edition?",
          f"The leak, as reported by {poly}, describes a Collector’s Edition in which all cards are surge foil. Wizards has not confirmed it."),
-        ("Can I preorder Spider-Mania?",
-         f"No. Wizards has not announced the product, so there is no official preorder (checked {SPM_CHECKED}). Treat any “preorder” listing posted before an official announcement with caution."),
         (f"Should I buy {short_name(r)}?", E(r["note"])),
         ("Is Commander also called EDH?", "Yes. Commander is also called EDH."),
     ]
@@ -2047,8 +2056,9 @@ for r in data:
     # Nauctis Commander: the 4-deck bundle ASIN is currently unavailable, so the main
     # button jumps to the in-page Amazon status table instead of a dead /dp/ link.
     cta_btn = amz_btn(r, href="#nauctis-precons-on-amazon") if r["slug"] == "nauctis-commander" else amz_btn(r)
+    rel_meta = "Not announced (leaked Dec 4, 2026 date passed)" if r["slug"] == "spider-mania-commander" else f'{nice_date(r)} ({E(r["status"])})'
     page(title_for(r), desc,
-         f'{crumbs}<span class=t>{E(r["type"])}</span><h1>{E(display_name(r))}</h1><p><b>Release:</b> {nice_date(r)} ({E(r["status"])}){f" · <b>Prerelease:</b> {E(r['prerelease'])}" if r.get("prerelease") else ""}{" · <b>Sold out</b> at the official store" if r.get("sold_out") else ""}{" · <b>Delayed</b>: stock may arrive after this date" if r.get("delayed") else ""}</p>{win}{nau_intro}{lead_html}<h2>Price</h2>{ptab}{sv_html}{contents}{facts}{nau_body}{mid_html}<h2>Buy or skip?</h2><p>{E(r["note"])}{(" " + E(r["buy_guide_intro"])) if r.get("buy_guide_intro") else ""}</p>{("<ul>" + "".join(f"<li><b>{E(k)}:</b> {E(v)}</li>" for k, v in r["buy_guide"]) + "</ul>") if r.get("buy_guide") else ""}{pre_html}{f"<p><i>{E(r['preorder_call'])}</i></p>" if r.get("preorder_call") else ""}{("<p>Other Commander decks coming in 2027: " + ", ".join(plink(x, x["name"]) + f" ({nice_date(x)})" for x in h_cmd27 if x is not r) + ".</p>") if r.get("preorder_call") and r in h_cmd27 else ""}{deepen_html}<p><a href="{tcg(r.get("tcg_query") or r["name"])}" rel="sponsored nofollow">Check prices on TCGplayer</a></p>{cta_btn}<p class=disc><small>{DISCLOSURE_HTML}</small></p>{tinfo}{howto}{relhtml}{y27}{faqhtml}<p><small>Source: <a href="{E(r["source"])}">{E(r["source"])}</a></small></p>{fsrc}{checked(r, with_sources=False)}<p><small>Last updated: {tdate()}</small></p>{FORM}',
+         f'{crumbs}<span class=t>{E(r["type"])}</span><h1>{E(display_name(r))}</h1><p><b>Release:</b> {rel_meta}{f" · <b>Prerelease:</b> {E(r['prerelease'])}" if r.get("prerelease") else ""}{" · <b>Sold out</b> at the official store" if r.get("sold_out") else ""}{" · <b>Delayed</b>: stock may arrive after this date" if r.get("delayed") else ""}</p>{win}{nau_intro}{lead_html}<h2>Price</h2>{ptab}{sv_html}{contents}{facts}{nau_body}{mid_html}<h2>Buy or skip?</h2><p>{E(r["note"])}{(" " + E(r["buy_guide_intro"])) if r.get("buy_guide_intro") else ""}</p>{("<ul>" + "".join(f"<li><b>{E(k)}:</b> {E(v)}</li>" for k, v in r["buy_guide"]) + "</ul>") if r.get("buy_guide") else ""}{pre_html}{f"<p><i>{E(r['preorder_call'])}</i></p>" if r.get("preorder_call") else ""}{("<p>Other Commander decks coming in 2027: " + ", ".join(plink(x, x["name"]) + f" ({nice_date(x)})" for x in h_cmd27 if x is not r) + ".</p>") if r.get("preorder_call") and r in h_cmd27 else ""}{deepen_html}<p><a href="{tcg(r.get("tcg_query") or r["name"])}" rel="sponsored nofollow">Check prices on TCGplayer</a></p>{cta_btn}<p class=disc><small>{DISCLOSURE_HTML}</small></p>{tinfo}{howto}{relhtml}{y27}{faqhtml}<p><small>Source: <a href="{E(r["source"])}">{E(r["source"])}</a></small></p>{fsrc}{checked(r, with_sources=False)}<p><small>Last updated: {tdate()}</small></p>{FORM}',
          f"p/{r['slug']}.html", main_ld + phasers_ld + [bc], noindex=bool(r.get("placeholder")), og=(card[1], 1200, 630) if card else None)
     if r["slug"] == PHASERS_SLUG: _assert_phasers_page(os.path.join("dist", f"p/{r['slug']}.html"))
     if r["slug"] == EL_SLUG: _assert_extra_life_page(os.path.join("dist", f"p/{r['slug']}.html"))
@@ -2077,7 +2087,7 @@ for r in data:
         if "Is Commander also called EDH?" not in _cmd_faq: raise SystemExit(r["slug"] + " FAQ is missing the EDH question")
         _cmd_title = html.unescape(re.search(r"<title>(.*?)</title>", _cmd_html).group(1))
         if len(_cmd_title) > 60: raise SystemExit(r["slug"] + f" title too long ({len(_cmd_title)}): " + _cmd_title)
-        if "Decklist" not in _cmd_title or "Value" not in _cmd_title or "Verdict" not in _cmd_title:
+        if r["slug"] != "spider-mania-commander" and ("Decklist" not in _cmd_title or "Value" not in _cmd_title or "Verdict" not in _cmd_title):
             raise SystemExit(r["slug"] + " title is missing the Decklist, Value, and Verdict pattern: " + _cmd_title)
         if "Singles value vs box" not in _cmd_html:
             raise SystemExit(r["slug"] + " is missing the singles value vs box line")

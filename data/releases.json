@@ -547,15 +547,15 @@
     ],
     "store_cta_checked": "2026-12-17T10:47:00-06:00",
     "store_cta_products": {
-      "1253705": "SOLD_OUT",
-      "1253704": "SOLD_OUT",
-      "1253701": "AVAILABLE",
       "1253700": "AVAILABLE",
-      "1253703": "SOLD_OUT",
+      "1253701": "AVAILABLE",
       "1253702": "SOLD_OUT",
-      "1256739": "SOLD_OUT",
+      "1253703": "SOLD_OUT",
+      "1253704": "SOLD_OUT",
+      "1253705": "SOLD_OUT",
+      "1256737": "SOLD_OUT",
       "1256738": "SOLD_OUT",
-      "1256737": "SOLD_OUT"
+      "1256739": "SOLD_OUT"
     }
   },
   {
@@ -753,21 +753,22 @@
     "type": "Commander Precon",
     "universe": "Marvel",
     "release_date": "2026-12-04",
-    "window": "The leaked Dec 4, 2026 date passed with no official announcement or release. Wizards has not announced the product or a date. mtg.wiki's upcoming-events list no longer includes it (checked Dec 11, 2026); it previously listed Dec 4 as likely cancelled (Dec 2, 2026)",
+    "window": "The leaked Dec 4, 2026 date passed with no official announcement or release. Wizards has not announced the product or a date. mtg.wiki's upcoming-events list no longer includes it (checked Dec 19, 2026); it previously listed Dec 4 as likely cancelled (Dec 2, 2026)",
     "source": "https://mtg.wiki/page/Template:Upcoming_events",
-    "note": "Wizards has not announced this product. A Dec 4, 2026 date and other details came from a leak first posted by @MTGOSalseo on X and reported by Polygon and TheGamer. That leaked date passed with no official announcement or release. mtg.wiki's upcoming-events list no longer includes it (checked Dec 11, 2026); it previously marked Dec 4 as \"likely cancelled\" (Dec 2, 2026). Wait for an official reveal.",
+    "note": "Wizards has not announced this product. A Dec 4, 2026 date and other details came from a leak first posted by @MTGOSalseo on X and reported by Polygon and TheGamer. That leaked date passed with no official announcement or release. mtg.wiki's upcoming-events list no longer includes it (checked Dec 19, 2026); it previously marked Dec 4 as \"likely cancelled\" (Dec 2, 2026). Wait for an official reveal.",
     "status": "unconfirmed",
     "amazon_query": "Spider-Mania Commander Deck MTG",
     "short_name": "Spider-Mania Commander Deck",
     "verdict": "wait",
-    "meta_desc": "Spider-Mania Commander deck: not announced by Wizards. The leaked Dec 4, 2026 date passed with no release. Leak details, status and our Wait call.",
+    "meta_desc": "No official Spider-Man (Spider-Mania) Commander deck release date (checked Dec 19, 2026). Leaked Dec 4 passed with no release; status, leaks & Wait call.",
     "field_sources": {
       "wiki listing (tentative)": "https://mtg.wiki/page/Template:Upcoming_events",
       "leak coverage (Polygon, Sep 25, 2026)": "https://www.polygon.com/magic-mtg-spider-man-commander-deck-christmas/",
       "leak coverage (TheGamer, Sep 28, 2026)": "https://www.thegamer.com/magic-the-gathering-spider-man-commander-deck-leak/"
     },
-    "last_checked": "2026-12-11",
-    "singles_value": "No official decklist or MSRP yet — the product is still only a leak — so we can't compare singles value to a box price."
+    "last_checked": "2026-12-19",
+    "singles_value": "No official decklist or MSRP yet — the product is still only a leak — so we can't compare singles value to a box price.",
+    "seo_title": "Spider-Man Commander Deck Release Date & Status | MTG Drops"
   },
   {
     "slug": "zeta-set-rerelease",
