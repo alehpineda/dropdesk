@@ -2087,7 +2087,7 @@ for r in data:
         if "Is Commander also called EDH?" not in _cmd_faq: raise SystemExit(r["slug"] + " FAQ is missing the EDH question")
         _cmd_title = html.unescape(re.search(r"<title>(.*?)</title>", _cmd_html).group(1))
         if len(_cmd_title) > 60: raise SystemExit(r["slug"] + f" title too long ({len(_cmd_title)}): " + _cmd_title)
-        if r["slug"] != "spider-mania-commander" and ("Decklist" not in _cmd_title or "Value" not in _cmd_title or "Verdict" not in _cmd_title):
+        if "Decklist" not in _cmd_title or "Value" not in _cmd_title or "Verdict" not in _cmd_title:
             raise SystemExit(r["slug"] + " title is missing the Decklist, Value, and Verdict pattern: " + _cmd_title)
         if "Singles value vs box" not in _cmd_html:
             raise SystemExit(r["slug"] + " is missing the singles value vs box line")
