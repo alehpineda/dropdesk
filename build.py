@@ -1226,11 +1226,12 @@ def _assert_published_picks(html_text, which):
 
 NAU_COLLECTING = "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm"
 NAU_PRECON_CHECKED = "2026-12-13"
+NAU_WIZARDS_CHECKED = "2026-12-20"
 NAU_WPN = "https://wpn.wizards.com/en/products/nauctis-the-sunken-realm"
-# Official Amazon.com listings, re-checked 2026-12-04. Amazon names one commander per deck;
-# each deck has two foil mythic legends that can be commander, so the second stays unnamed.
-# Wizards' Commander Deck MSRP is $49.99 for every deck (Collecting Nauctis). Amazon's
-# Merfolk Regiment preorder was $59.99 that day, above MSRP.
+# Official Amazon.com listings, last cleanly verified 2026-12-13 (box fetches on 2026-12-20 returned
+# partial/unset-location pages, so existing Amazon prices and availability are kept as is).
+# Amazon names one commander per deck; each deck has two foil mythic legends that can be commander,
+# so the second stays unnamed. Wizards' Commander Deck MSRP is $49.99 for every deck (Collecting Nauctis).
 NAU_PRECON_DECKS = [
     {"name": "Merfolk Regiment", "asin": "B0HNRGNYK5", "commander": "Captain Hanno Corolean",
      "strategy": "Send out waves of Merfolk from Magic's history; press the attack and end the turn tapped to get additional Merfolk for free.",
@@ -1238,15 +1239,15 @@ NAU_PRECON_DECKS = [
      "amazon_price": "$59.99", "amazon_listed": "Pre-order", "amazon_above_msrp": True},
     {"name": "Terrors of the Abyss", "asin": "B0HNRT8VVZ", "commander": "The Noble Serpent",
      "strategy": "Control colossal sea monsters; mill and discard them to the graveyard, then bring them back.",
-     "suits": "sea-monster, mill, discard and reanimation players",
+     "suits": "sea monsters, mill, discard, and reanimation",
      "amazon_price": "$49.99", "amazon_listed": "Pre-order"},
     {"name": "Blood in the Water", "asin": "B0HNRWLLSX", "commander": "Shredmouth",
      "strategy": "Create Blood tokens by attacking with Sharks, then spend those tokens on discard combos.",
-     "suits": "Shark typal and Blood-token / discard-combo players",
+     "suits": "Shark typal and Blood-token discard combos",
      "amazon_price": "$49.99", "amazon_listed": "Pre-order"},
     {"name": "Seal the Deal", "asin": "B0HNR4L1NY", "commander": "Gallorte",
      "strategy": "A mercantile, political deck: offer opponents pain for prizes, form alliances, then betray them.",
-     "suits": "players who like table deals, politics and group interaction",
+     "suits": "table deals, politics, and group interaction",
      "amazon_price": "$49.99", "amazon_listed": "Pre-order"},
 ]
 NAU_PRECON_BUNDLE_ASIN = "B0HNV3M7YV"  # 4-deck regular bundle; currently unavailable, no price on 2026-12-04
@@ -1279,19 +1280,24 @@ def nauctis_precons_deepen():
     """Expand /p/nauctis-commander.html into the Rank 1 precons guide. Facts from Wizards or official Amazon listings only."""
     wiz = f'<a href="{E(NAU_COLLECTING)}">Wizards of the Coast</a>'
     chk = nice_iso(NAU_PRECON_CHECKED)
+    wchk = nice_iso(NAU_WIZARDS_CHECKED)
     intro = (
         f'<p><b>What are the Nauctis precons?</b> Nauctis: The Sunken Realm has four Commander precons: '
         "Merfolk Regiment, Terrors of the Abyss, Blood in the Water, and Seal the Deal. Each is $49.99 MSRP, "
-        "or $79.99 for the all-foil Premium Edition, and they release Feb 5, 2027. Preorders are open. "
-        f"<small>(Source: {wiz}. Last checked: {chk}.)</small></p>"
-        f'<p><b>Nauctis prerelease:</b> Jan 29 – Feb 4, 2027 at WPN local game stores (<a href="{NAU_WPN}">WPN</a> lists Early Access on Jan 29, 2027; checked {chk}). '
+        "or $79.99 for the all-foil Premium Edition, and they release Feb 5, 2027 (prerelease Jan 29 – Feb 4). "
+        "Preorders are open, but they will not arrive by Christmas 2026—treat a preorder as a gift IOU, or see our "
+        f'<a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">fall &amp; holiday 2026 MTG guide</a> for in-stock December gifts. '
+        f"<small>(Source: {wiz}. Last checked: {wchk}.)</small></p>"
+        f'<p><b>Decklist &amp; card list status (checked {wchk}):</b> Full 100-card decklists, deck colors, and the second foil mythic commander for each Nauctis precon are still TBA—Wizards has not posted a decklist or preview-season reveal date yet. '
+        "We'll add a sourced singles-value-vs-box comparison as soon as the official lists drop.</p>"
+        f'<p><b>Nauctis prerelease:</b> Jan 29 – Feb 4, 2027 at WPN local game stores (<a href="{NAU_WPN}">WPN</a> lists Early Access on Jan 29, 2027; checked {wchk}). '
         "The precons themselves release Feb 5, 2027.</p>"
         "<p>Nauctis (sometimes typed Nauticus or Nauctus) is the Feb 2027 Magic set these four precons belong to.</p>"
         f"<p>You can preorder at local game stores, TCGplayer, and Amazon. On {chk}, Amazon.com listed "
         "Merfolk Regiment at $59.99 (above the $49.99 MSRP) and the other three regular decks at $49.99, "
         "all as preorders sold and shipped by Amazon.com. The four-deck regular bundle was currently unavailable, "
         "with no price. The Premium Edition four-deck bundle was a $319.96 preorder, sold and shipped by Amazon.com. "
-        f"<small>(Amazon, {chk}. MSRPs per {wiz}.)</small></p>"
+        f"<small>(Amazon, {chk}. MSRPs per {wiz}, checked {wchk}.)</small></p>"
     )
     amz_rows = []
     for d in NAU_PRECON_DECKS:
@@ -1323,7 +1329,9 @@ def nauctis_precons_deepen():
         "</tr>"
     )
     amazon_table = (
-        "<h2 id=\"nauctis-precons-on-amazon\">Nauctis precons on Amazon</h2>"
+        "<h2 id=\"nauctis-precons-on-amazon\">Nauctis precons on Amazon (MSRP vs preorder price)</h2>"
+        f"<p>Wizards' official MSRP is <b>$49.99</b> per regular Commander deck and <b>$79.99</b> per all-foil Premium Edition deck ({wiz}, checked {wchk}). "
+        f"Compare MSRP against Amazon.com's preorder listing prices below (last checked {chk}):</p>"
         "<table><tr><th>Deck</th><th>Amazon listed?</th><th>Price shown</th><th>Checked</th></tr>"
         + "".join(amz_rows)
         + "</table>"
@@ -1358,7 +1366,7 @@ def nauctis_precons_deepen():
             f"<h3 id={d['name'].lower().replace(' ', '-')}>{E(d['name'])}</h3>"
             f"<p><b>Verdict for {E(d['name'])}:</b> Wait for lists. The full decklist isn't out yet, so there is no buy call for this deck (same as the page verdict).</p>"
             f"<p>The official Amazon listing names <b>{E(d['commander'])}</b> and describes the deck as follows: "
-            f"{E(d['strategy'])} That suits {E(d['suits'])}. "
+            f"{E(d['strategy'])} That suits players who like {E(d['suits'])}. "
             "Amazon also says the deck includes 12 cards new to Magic, two Traditional Foil mythic legends that can be commander "
             "(regular frame), 98 nonfoil cards, 10 double-sided tokens, a deck box, a strategy guide and a reference card, "
             f"and that all cards in this regular deck are regular frame. {amz_a(d['asin'], 'Pre-order ' + d['name'] + ' on Amazon')} "
@@ -1369,7 +1377,7 @@ def nauctis_precons_deepen():
         "<p>There is no best-deck call yet, and this is not a buy verdict. Full decklists still aren't out, so the page stays "
         "<b>Wait for lists</b>. If you want to preorder anyway based only on the official Amazon blurbs:</p><ul>"
         + "".join(
-            f"<li><b>If you like {E(d['suits'])},</b> pick {E(d['name'])} ({E(d['commander'])}).</li>"
+            f"<li><b>If you like {E(d['suits'])},</b> pick <a href=\"#{d['name'].lower().replace(' ', '-')}\">{E(d['name'])}</a> ({E(d['commander'])}).</li>"
             for d in NAU_PRECON_DECKS
         )
         + "</ul><p>We'll replace this with a real pick once the lists are public.</p>"
@@ -1392,7 +1400,7 @@ def nauctis_precons_deepen():
     where = (
         "<h2>Where to preorder (Amazon, TCGplayer, LGS)</h2>"
         f"<p>Wizards listed preorders on Nov 13, 2026, at local game stores, TCGplayer, Amazon and elsewhere Magic is sold. "
-        f"See the Amazon status table above for the {chk} listing prices (unchanged from our Dec 4, 2026 check). "
+        f"See the Amazon status table above for the {chk} listing prices. "
         "Merfolk Regiment was $59.99 (above the $49.99 MSRP); the other three regular decks were $49.99; "
         "the four-deck regular bundle was currently unavailable, with no price; "
         f"and the Premium Edition four-deck bundle was $319.96, all sold and shipped by Amazon.com "
@@ -1411,19 +1419,21 @@ def nauctis_precons_deepen():
         ("What are the 4 Nauctis precons?",
          "Nauctis: The Sunken Realm has four Commander precons: Merfolk Regiment, Terrors of the Abyss, Blood in the Water, and Seal the Deal. They release Feb 5, 2027."),
         ("When is the Nauctis prerelease?",
-         f"Nauctis prerelease events at WPN local game stores run Jan 29 – Feb 4, 2027, the week before the Feb 5, 2027 release. WPN lists Early Access on Jan 29, 2027 (WPN, checked {chk}). The Commander decks release Feb 5, 2027."),
+         f"Nauctis prerelease events at WPN local game stores run Jan 29 – Feb 4, 2027, the week before the Feb 5, 2027 release. WPN lists Early Access on Jan 29, 2027 (WPN, checked {wchk}). The Commander decks release Feb 5, 2027."),
         ("Who are the Nauctis commanders?",
-         f"Each deck has two foil mythic legends that can be your commander. Official Amazon listings (checked {chk}) name one per deck: Captain Hanno Corolean (Merfolk Regiment), The Noble Serpent (Terrors of the Abyss), Shredmouth (Blood in the Water), and Gallorte (Seal the Deal). The second commander in each deck has not been named on those listings or on Wizards' collecting page."),
+         f"Each deck has two foil mythic legends that can be your commander. Official Amazon listings (checked {chk}) name one per deck: Captain Hanno Corolean (Merfolk Regiment), The Noble Serpent (Terrors of the Abyss), Shredmouth (Blood in the Water), and Gallorte (Seal the Deal). The second commander in each deck has not been named on those listings or on Wizards' collecting page (checked {wchk})."),
         ("Which Nauctis Commander deck is best?",
          "Too early to say. Full decklists aren't out, so there is no best-deck or buy call. The page verdict stays Wait for lists. If you like typal Merfolk, look at Merfolk Regiment; sea monsters, mill and reanimation, Terrors of the Abyss; Sharks and Blood-token discard, Blood in the Water; political table deals, Seal the Deal."),
-        ("How much are Nauctis precons?",
-         f"Each regular Commander deck is $49.99 MSRP, or $79.99 for the all-foil Premium Edition (Wizards). On {chk}, Amazon.com listed Merfolk Regiment at $59.99 (above MSRP) and the other three regular decks at $49.99. The four-deck regular bundle was currently unavailable, with no price. The Premium Edition four-deck bundle was $319.96 (Amazon, {chk})."),
+        ("How much are Nauctis precons (MSRP vs Amazon price)?",
+         f"Each regular Commander deck is $49.99 MSRP, or $79.99 for the all-foil Premium Edition (Wizards, checked {wchk}). On {chk}, Amazon.com listed Merfolk Regiment at $59.99 (above MSRP) and the other three regular decks at $49.99. The four-deck regular bundle was currently unavailable, with no price. The Premium Edition four-deck bundle was $319.96 (Amazon, {chk})."),
+        ("Will Nauctis Commander decks arrive by Christmas 2026?",
+         "No. Nauctis Commander decks release Feb 5, 2027 (with WPN prerelease Jan 29 – Feb 4, 2027), so preorders will not arrive by Christmas 2026. Treat a preorder as a gift IOU, or check our fall & holiday 2026 MTG guide for in-stock December gifts."),
         ("Can I preorder Nauctis precons on Amazon?",
          f"Yes. As of {chk}, Amazon.com listed official preorders, sold and shipped by Amazon.com, for Merfolk Regiment at $59.99 (above the $49.99 MSRP) and for Terrors of the Abyss, Blood in the Water, and Seal the Deal at $49.99 each, for the Feb 5, 2027 release. The four-deck regular bundle was currently unavailable, with no price. A Premium Edition four-deck bundle was listed at $319.96 (Amazon, {chk}). Wizards also listed preorders at local game stores and TCGplayer on Nov 13, 2026."),
         ("Is there a Nauctis Commander deck bundle?",
          f"The four-deck regular bundle on Amazon is currently unavailable, with no price (Amazon, {chk}). A Premium Edition four-deck bundle is a $319.96 preorder, sold and shipped by Amazon.com (Amazon, {chk}). You can also preorder each deck on its own."),
         ("When will Nauctis precon decklists be revealed?",
-         f"Not announced yet (Wizards news checked {chk}). Wizards has not posted a decklist or preview-season date, so the second commanders, colors and full lists are still TBA. We'll update this page when official lists are out."),
+         f"Not announced yet (Wizards news checked {wchk}). Wizards has not posted a decklist or preview-season date, so the second commanders, colors and full lists are still TBA. We'll update this page when official lists are out."),
         ("Is it Nauctis or Nauticus?",
          "The official name is Nauctis (Nauctis: The Sunken Realm). It is sometimes searched as Nauticus."),
     ]
