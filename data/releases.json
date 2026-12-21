@@ -494,10 +494,10 @@
       "Dec 14, 2026 X post": "https://x.com/MTGSecretLair/status/2132539889996468556",
       "product pages": "https://secretlair.wizards.com/us/en/doomsdrop",
       "Dec 16, 2026 X post (Available now)": "https://x.com/MTGSecretLair/status/2133245831977349157",
-      "shipping (status page updated Dec 16, 2026; checked Dec 17, 2026)": "https://secretlair-support.wizards.com/hc/en-us/articles/5149533669652-Secret-Lair-Production-and-Shipping-Status"
+      "shipping (status page updated Dec 16, 2026; checked Dec 21, 2026)": "https://secretlair-support.wizards.com/hc/en-us/articles/5149533669652-Secret-Lair-Production-and-Shipping-Status"
     },
     "verdict": "wait",
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-21",
     "prices": [
       {
         "label": "The Will of Doom, non-foil",
@@ -545,7 +545,7 @@
         "url": "https://secretlair.wizards.com/us/en/product/1256737"
       }
     ],
-    "store_cta_checked": "2026-12-17T10:47:00-06:00",
+    "store_cta_checked": "2026-12-21T11:55:00-06:00",
     "store_cta_products": {
       "1253700": "AVAILABLE",
       "1253701": "AVAILABLE",
