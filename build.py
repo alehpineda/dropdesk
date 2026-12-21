@@ -2277,7 +2277,7 @@ sl_list = sl_now + sl_up + sl_past
 sl_url = f"{SITE_URL}/secret-lair.html"
 # Title and H1 lead with the next drop so "next Secret Lair" answers name the sale. The schedule framing stays in the subtitle.
 if h_sl:
-    SL_TITLE = "Secret Lair Schedule 2026–2027 & Ship Dates | MTG Drops"
+    SL_TITLE = "Next Secret Lair Drop & 2026 Schedule | MTG Drops"
     SL_H1 = f"Next Secret Lair: {sl_display_head(h_sl)}"
     SL_DESC = f"Next Secret Lair: {sl_display_head(h_sl)}. Schedule of drops on sale now, upcoming and recent, with dates, prices and buy/skip verdicts."
     if len(SL_TITLE) > 60:
@@ -2285,7 +2285,7 @@ if h_sl:
     if short_name(h_sl) not in SL_H1 or short_name(h_sl) not in SL_DESC:
         raise SystemExit("hub H1 and description must keep the full short name")
 else:
-    SL_TITLE = "Secret Lair Schedule 2026–2027 & Ship Dates | MTG Drops"
+    SL_TITLE = "Next Secret Lair Drop & 2026 Schedule | MTG Drops"
     SL_H1 = "Secret Lair Drops: Schedule, Prices & Verdicts"
     SL_DESC = "Secret Lair release schedule: drops on sale now, upcoming Secret Lair drops and recent sales, with dates, prices, card lists and buy/skip verdicts."
     _cta_l = sl_cta_latest()
