@@ -1783,6 +1783,54 @@ def star_wars_expand(r):
     ]
     return "", mid, deepen, faqs
 
+KAMIGAWA_SLUG = "kamigawa-titanbreach"
+KAMIGAWA_CMD_SLUG = "kamigawa-titanbreach-commander"
+KAMIGAWA_ANN = "https://magic.wizards.com/en/news/announcements/everything-announced-for-the-magic-multiverse-in-2027"
+KAMIGAWA_PROD = "https://magic.wizards.com/en/products/kamigawa-titanbreach"
+KAMIGAWA_WPN = "https://wpn.wizards.com/en/products"
+KAMIGAWA_POP = "https://www.thepopverse.com/gaming-magic-the-gathering-2027-sets-commander-decks-magiccon-amsterdam"
+KAMIGAWA_CHECKED = "Dec 22, 2026"
+
+def kamigawa_titanbreach_expand(r):
+    ann = phasers_link(KAMIGAWA_ANN, "Wizards 2027 announcement")
+    prod = phasers_link(KAMIGAWA_PROD, "Wizards product page")
+    wpn = phasers_link(KAMIGAWA_WPN, "WPN Products")
+    pop = phasers_link(KAMIGAWA_POP, "Popverse (MagicCon Amsterdam)")
+    lead = (
+        f'<div class=qa><p><b>Quick answer (checked {KAMIGAWA_CHECKED}):</b></p><ul>'
+        f'<li><b>Release date:</b> Jun 4, 2027 (confirmed by Wizards of the Coast). Prerelease window: <b>TBA on WPN</b> (checked {KAMIGAWA_CHECKED}).</li>'
+        f'<li><b>Premise:</b> Standard-legal <b>Kamigawa &times; Ikoria</b> crossover main set (sometimes searched as <i>&ldquo;Kamigawa: Titan Breach&rdquo;</i>) pitting Kamigawa&#x27;s mechs against Ikoria&#x27;s behemoths in Towashi, launching alongside <a href="{BASE}/p/{KAMIGAWA_CMD_SLUG}.html">4 Commander decks</a>.</li>'
+        f'<li><b>Where it fits in 2027:</b> 3rd main MTG set of 2027 &mdash; after <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> (Feb 5, 2027, next main set) and <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> (Apr 9, 2027). See the full <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a> for every 2027 set and preorder tracker.</li>'
+        f'</ul></div>')
+    mid = (
+        f"<h2>Kamigawa: Titanbreach spoilers, card list &amp; preorder status (as of {KAMIGAWA_CHECKED})</h2>"
+        "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
+        f"<tr><td>Release date</td><td>Confirmed: June 4, 2027</td><td>{ann} &amp; {prod}</td></tr>"
+        f"<tr><td>Prerelease window</td><td>TBA on WPN (WPN currently lists sets through Apr 9, 2027)</td><td>{wpn} (checked {KAMIGAWA_CHECKED})</td></tr>"
+        f"<tr><td>Premise &amp; setting</td><td>Confirmed: Kamigawa &times; Ikoria crossover (Omenpath above Towashi; Kamigawa mechs vs. Ikoria behemoths)</td><td>{ann} &amp; {prod}</td></tr>"
+        f"<tr><td>Spoilers &amp; card list</td><td>None revealed yet; preview season has not started</td><td>Checked {KAMIGAWA_CHECKED}</td></tr>"
+        f'<tr><td>Commander decks</td><td>Confirmed: <a href="{BASE}/p/{KAMIGAWA_CMD_SLUG}.html">4 Kamigawa: Titanbreach Commander decks</a> launching Jun 4, 2027 (deck names, commanders &amp; decklists TBA)</td><td>{pop}</td></tr>'
+        f"<tr><td>SKUs, Collector Booster boxes &amp; MSRP</td><td>TBA (Play Boosters, Collector Booster boxes, Bundles &amp; MSRPs not yet announced; avoid speculative placeholder preorders)</td><td>{prod} (checked {KAMIGAWA_CHECKED})</td></tr>"
+        "</table>")
+    deepen = (
+        f'<p>Tracking the companion decks? See our <a href="{BASE}/p/{KAMIGAWA_CMD_SLUG}.html">Kamigawa: Titanbreach Commander Decks (4)</a> page, '
+        f'or view all six 2027 main sets on the <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.</p>')
+    faqs = [
+        ("When does Kamigawa: Titanbreach release?",
+         f"June 4, 2027, confirmed by Wizards of the Coast on its {prod} and {ann}. Prerelease dates are TBA on WPN as of {KAMIGAWA_CHECKED}."),
+        ("What is Kamigawa: Titanbreach (Kamigawa x Ikoria)?",
+         "It is the third confirmed Standard-legal main MTG set of 2027, combining the planes of Kamigawa and Ikoria in a crossover expansion (sometimes spelled Kamigawa: Titan Breach) where Kamigawa&#x27;s mechs defend Towashi from rampaging Ikoria behemoths."),
+        ("Are Kamigawa: Titanbreach spoilers or card lists out yet?",
+         f"No. As of {KAMIGAWA_CHECKED}, Wizards has only confirmed the June 4, 2027 release date, the Kamigawa &times; Ikoria premise, and four accompanying Commander decks; no cards or preview dates have been announced."),
+        ("Can you preorder Kamigawa: Titanbreach Collector Booster boxes yet?",
+         f"Official SKUs and MSRPs are TBA as of {KAMIGAWA_CHECKED}. Any early listings are speculative placeholders, so our call remains Wait until Wizards announces products, pricing, and card reveals."),
+        ("Are there Kamigawa: Titanbreach Commander decks?",
+         f'Yes. Wizards confirmed four Commander decks releasing alongside the main set on June 4, 2027; deck names, commanders, and decklists are TBA on our <a href="{BASE}/p/{KAMIGAWA_CMD_SLUG}.html">Kamigawa: Titanbreach Commander Decks (4)</a> page.'),
+        ("What is the next MTG set before Kamigawa: Titanbreach?",
+         f'<a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> launches Feb 5, 2027 (prerelease Jan 29), followed by <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> on Apr 9, 2027; see the full <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.'),
+    ]
+    return lead, mid, deepen, faqs
+
 ARRAKIS_SLUG = "secret-lair-my-arrakis-my-superdrop"
 ARRAKIS_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop"
 # Owner-approved public wording, updated for sold-out stock (t187s1187, t220s1402, t220s1410).
@@ -1964,6 +2012,8 @@ for r in data:
                  'The set and Commander verdicts on this page are unchanged.</p>')
     if r["slug"] in ("nauctis-the-sunken-realm", "nauctis-commander"):
         hubl += f'<p>Deciding what to preorder? Read the <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm release guide</a>: key dates, every MSRP, the Commander decks and our early preorder call.</p>'
+    if r["slug"] == KAMIGAWA_CMD_SLUG:
+        hubl += f'<p>Tracking the main set? See <a href="{BASE}/p/{KAMIGAWA_SLUG}.html">Kamigawa: Titanbreach</a> (Jun 4, 2027) or the full <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.</p>'
     facts = ("<h2>Key facts</h2><ul>" + "".join(f"<li>{E(f)}</li>" for f in r["facts"]) + "</ul>") if r.get("facts") else ""
     if r["slug"] == "mood-swings-1st-edition":
         tinfo = "<h2>Is Mood Swings a Magic Secret Lair drop?</h2><p>No. Mood Swings is a Mark Rosewater prototype trading card game sold in the Secret Lair Chaos Vault. It is not a Magic: The Gathering Secret Lair drop and contains no Magic cards.</p>"
@@ -2027,6 +2077,11 @@ for r in data:
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
     elif r["slug"] == STAR_WARS_SLUG:
         lead_html, mid_html, deepen_html, shown = star_wars_expand(r)
+        faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
+        phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
+    elif r["slug"] == KAMIGAWA_SLUG:
+        lead_html, mid_html, deepen_html, shown = kamigawa_titanbreach_expand(r)
         faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
         phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
