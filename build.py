@@ -1749,6 +1749,40 @@ def doomsdrop_expand(r):
             (f"Partly. {stock_txt} " if any_avail else "") + f"Wizards has announced only the Dec 16, 2026 sale. Secret Lair drops are usually not restocked, so the route now is singles from other players, for example on TCGplayer."))
     return lead, mid, deepen, faqs
 
+STAR_WARS_SLUG = "star-wars"
+STAR_WARS_ANN = "https://www.starwars.com/news/star-wars-magic-the-gathering"
+STAR_WARS_CHECKED = "Dec 22, 2026"
+
+def star_wars_expand(r):
+    ann = phasers_link(STAR_WARS_ANN, "StarWars.com (Dec 8, 2026)")
+    mid = (
+        "<h2>What Wizards and Lucasfilm have (and haven&#x27;t) announced</h2>"
+        "<table><tr><th>Detail</th><th>Status</th><th>Official source</th></tr>"
+        f"<tr><td>Collaboration scope</td><td>Confirmed: multi-year Star Wars and Magic: The Gathering collaboration (Universes Beyond)</td><td>{ann}</td></tr>"
+        f"<tr><td>Launch year</td><td>Confirmed: 2027 (first Magic: The Gathering Star Wars set; 50th anniversary of Star Wars)</td><td>{ann}</td></tr>"
+        f"<tr><td>Platforms</td><td>Confirmed: tabletop trading card game and Magic: The Gathering Arena</td><td>{ann}</td></tr>"
+        f"<tr><td>Next official update</td><td>Stated: more details to be unveiled early in 2027</td><td>{ann}</td></tr>"
+        f"<tr><td>Exact release date &amp; prerelease</td><td>Not announced (TBA)</td><td>Checked {STAR_WARS_CHECKED}</td></tr>"
+        f"<tr><td>Set name, product lineup &amp; MSRP</td><td>Not announced (TBA)</td><td>Checked {STAR_WARS_CHECKED}</td></tr>"
+        f"<tr><td>Format legality (Standard / Eternal)</td><td>Not announced (TBA)</td><td>Checked {STAR_WARS_CHECKED}</td></tr>"
+        f"<tr><td>Official preorder window</td><td>Not announced (no official product listings yet)</td><td>Checked {STAR_WARS_CHECKED}</td></tr>"
+        "</table>")
+    deepen = (
+        f'<p>See where Star Wars fits alongside other announced sets on our <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>, '
+        f'or compare with another sci-fi Universes Beyond release on our <a href="{BASE}/p/star-trek.html">Magic: The Gathering | Star Trek</a> page.</p>')
+    faqs = [
+        ("When does Star Wars release?",
+         f"The release date is TBA (confirmed for 2027). On Dec 8, 2026, Lucasfilm and Wizards of the Coast announced a multi-year collaboration launching in 2027 with the first Magic: The Gathering Star Wars set, with more details to be unveiled early in 2027 (checked {STAR_WARS_CHECKED})."),
+        ("How much does Star Wars cost?",
+         f"Pricing has not been announced yet (TBA). Wizards of the Coast has not published a product lineup or MSRP as of {STAR_WARS_CHECKED}."),
+        ("Can I preorder MTG Star Wars now?",
+         f"No official preorders are open as of {STAR_WARS_CHECKED}. Wizards of the Coast has not announced a release date, product lineup, or MSRP yet."),
+        ("Will Star Wars be on MTG Arena and Standard-legal?",
+         f"Magic: The Gathering Arena is confirmed: {ann} states the 2027 collaboration covers both the tabletop trading card game and Magic: The Gathering Arena. Format legality (including whether the set is Standard-legal) has not been announced yet as of {STAR_WARS_CHECKED}."),
+        ("Should I buy Star Wars?", E(r["note"])),
+    ]
+    return "", mid, deepen, faqs
+
 ARRAKIS_SLUG = "secret-lair-my-arrakis-my-superdrop"
 ARRAKIS_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop"
 # Owner-approved public wording, updated for sold-out stock (t187s1187, t220s1402, t220s1410).
@@ -1988,6 +2022,11 @@ for r in data:
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
     elif r["slug"] == DOOMSDROP_SLUG:
         lead_html, mid_html, deepen_html, shown = doomsdrop_expand(r)
+        faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
+        phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
+    elif r["slug"] == STAR_WARS_SLUG:
+        lead_html, mid_html, deepen_html, shown = star_wars_expand(r)
         faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
         phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
