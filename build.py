@@ -3295,9 +3295,11 @@ page(Y_TITLE, Y_DESC, y_body, Y_SLUG, y_ld)
 # Nov 13, 2026; MSRPs/contents/dates stored on the releases.json entries). Early preorder calls are timing calls, not final verdicts:
 # the entries keep no "verdict" field, so product pages and the 2027 schedule still say "No verdict yet". ----
 NAU_SRC = "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm"
+NAU_PROD = "https://magic.wizards.com/en/products/nauctis-the-sunken-realm"
 NAU_GALLERY = "https://magic.wizards.com/en/products/nauctis-the-sunken-realm/card-image-gallery"
 NAU_PWG = "https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-nauctis-the-sunken-realm"
-NAU_CHECKED = "2026-11-16"
+NAU_WPN_DATES = "https://wpn.wizards.com/en/news/nauctis-the-sunken-realm-dates-and-details"
+NAU_CHECKED = "2026-12-23"
 NAU_PWG_T = "Planeswalker's Guide to Nauctis"
 nau_set = g_r("nauctis-the-sunken-realm"); nau_cmd = g_r("nauctis-commander"); nau_dd = g_r("marvel-darkhold-destiny")
 NAU_SLUG = "guides/nauctis-the-sunken-realm-release-guide.html"; nau_url = url(NAU_SLUG)
@@ -3335,7 +3337,7 @@ NAU_PRODUCTS = [
  ("Commander Deck (each)", fmt({"usd": _n_cmd}), "Four decks. Ready-to-play 100 cards: 2 traditional foil new-to-Magic commanders (face and featured), 98 non-foil cards including 10 new-to-Magic cards, 10 tokens, deck box."),
  ("Premium Edition Commander Deck (each)", fmt({"usd": _n_pe}), "The same four decks with all 100 cards in traditional foil (borderless commanders) and foil-front tokens."),
 ]
-_n_math = [("Booster Pack box", f"30 × {fmt({'usd': _n_bp})} = {fmt({'usd': _n_bbox})} at pack MSRP. Wizards lists no box MSRP; this is arithmetic. TCGplayer market price for the presale Booster Display was $142.55 on Dec 4, 2026, about {round(100*(1-142.55/_n_bbox))}% under that pack math."),
+_n_math = [("Booster Pack box", f"30 × {fmt({'usd': _n_bp})} = {fmt({'usd': _n_bbox})} at pack MSRP. Wizards lists no box MSRP; this is arithmetic. TCGplayer market price for the presale Booster Display was $142.55 (checked Dec 4, 2026), about {round(100*(1-142.55/_n_bbox))}% under that pack math."),
            ("Collector Booster box", f"12 × {fmt({'usd': _n_cb})} = {fmt({'usd': _n_cbox})} at pack MSRP. Wizards lists no box MSRP; this is arithmetic."),
            ("Bundle", f"9 Booster Packs are {fmt({'usd': 9*_n_bp})} at MSRP, so the {fmt({'usd': _n_bun})} Bundle adds the lands, foil promo, die and box for about {fmt({'usd': _n_bun - 9*_n_bp})}."),
            ("Draft Night", f"12 Booster Packs plus 1 Collector Booster are {fmt({'usd': 12*_n_bp + _n_cb})} at MSRP; Draft Night is {fmt({'usd': _n_dn})} and adds 90 lands and tokens."),
@@ -3355,18 +3357,22 @@ NAU_CALLS = [
 ]
 _n_faq = [
  (tense(nau_set, "When does Nauctis: The Sunken Realm come out?", "When did Nauctis: The Sunken Realm come out?"),
-  tense(nau_set, f"The tabletop release is {nice_date(nau_set)}. Prerelease events run Jan 29–Feb 4, 2027, and the set arrives on MTG Arena on Feb 2, 2027 (Wizards).",
+  tense(nau_set, f"The tabletop release is {nice_date(nau_set)}. Prerelease events run Jan 29–Feb 4, 2027 (the same day Standard rotates), the story starts Jan 4, 2027, and the set arrives on MTG Arena on Feb 2, 2027 (Wizards).",
         f"The tabletop release was {nice_date(nau_set)}. Prerelease events ran Jan 29–Feb 4, 2027, and the set arrived on MTG Arena on Feb 2, 2027 (Wizards).")),
- ("When is the Nauctis prerelease?", tense(nau_set, "Prerelease events run Jan 29–Feb 4, 2027 at local game stores. ", "Prerelease events ran Jan 29–Feb 4, 2027 at local game stores. ")
-  + "Each Prerelease Pack has 6 Booster Packs, 1 traditional foil rare or mythic rare, a deck box and a spindown die (Wizards). Stores set their own event prices."),
+ ("When is the Nauctis: The Sunken Realm prerelease?", tense(nau_set, "Prerelease events run Jan 29–Feb 4, 2027 at local game stores. ", "Prerelease events ran Jan 29–Feb 4, 2027 at local game stores. ")
+  + "Each Prerelease Pack has 6 Booster Packs, 1 traditional foil rare or mythic rare, a deck box and a spindown die (Wizards / WPN). Stores set their own event prices."),
+ ("When do Nauctis: The Sunken Realm previews and story start?",
+  f"Wizards lists the Nauctis story kickoff for Jan 4, 2027. As of {nice_iso(NAU_CHECKED)}, Wizards has not posted a full preview-season schedule beyond the Jan 4 story start, and the Card Image Gallery holds only the initial First Look reveals."),
+ ("Does Standard rotate when Nauctis releases on Jan 29, 2027?",
+  "Yes. Wizards lists Standard rotation on Jan 29, 2027, the first day of Nauctis prerelease events. Seven older sets leave Standard at once (Wilds of Eldraine through Duskmourn: House of Horror), while Magic: The Gathering Foundations remains legal."),
+ ("Are Nauctis: The Sunken Realm preorders open on Amazon and TCGplayer?",
+  f"Yes. Wizards lists preorders at local game stores, TCGplayer and Amazon. Our early timing call (re-checked {nice_iso(NAU_CHECKED)}) stays Wait on most sealed product until full previews, and Skip Collector Booster boxes priced above the {fmt({'usd': _n_cbox})} pack-math MSRP. Preorder now only if you want a product on day one."),
+ ("Have the Nauctis Commander decklists been revealed yet?",
+  f"No — full decklists and color identities are still TBA as of {nice_iso(NAU_CHECKED)}. Wizards confirmed four decks (" + ", ".join(_n_decks[:-1]) + f" and {_n_decks[-1]}) at {fmt({'usd': _n_cmd})} MSRP each ({fmt({'usd': _n_pe})} Premium Edition). Official Amazon listings name one commander per deck; the second commander is still unnamed."),
  ("How much is a Nauctis Collector Booster box?", f"Wizards lists the Collector Booster at {fmt({'usd': _n_cb})} MSRP and puts 12 in a box, which is {fmt({'usd': _n_cbox})} at pack MSRP. Wizards does not list a separate box MSRP, and store prices vary."),
  ("How much does Nauctis cost?", "Wizards' MSRPs: " + "; ".join(f"{n} {m}" for n, m, _ in NAU_PRODUCTS) + ". Store prices vary."),
- ("Should I preorder Nauctis?", "Our early call, checked Nov 16, 2026: Wait on most sealed product until the full set is previewed, and Skip Collector Booster boxes priced above the "
-  + f"{fmt({'usd': _n_cbox})} pack-math MSRP. Preorder now only if you want a product on day one. This is a timing call, not a final buy/skip verdict."),
  ("What is Abyssal Lotus and how rare is it?", "Abyssal Lotus is a card in Nauctis: The Sunken Realm. Its textless raised foil headliner version appears only in Collector Boosters, in English only (in Collector Boosters of any language), and Wizards says about 500 will be printed."),
- ("What are the Nauctis Commander decks and how much do they cost?", "Four decks: " + ", ".join(_n_decks[:-1]) + f" and {_n_decks[-1]}. Each is {fmt({'usd': _n_cmd})} MSRP, or {fmt({'usd': _n_pe})} for the all-foil Premium Edition. Official Amazon listings name one commander per deck; the second commander, colors and full decklists are still TBA."),
  ("Is Nauctis on MTG Arena, and when?", tense(nau_set, "Yes. Wizards lists the MTG Arena release on Feb 2, 2027, three days before the Feb 5 tabletop release.", "Yes. Nauctis arrived on MTG Arena on Feb 2, 2027, three days before the Feb 5 tabletop release.")),
- ("Does Standard rotate with Nauctis?", "Yes. Wizards lists Standard rotation on Jan 29, 2027, the first day of Nauctis prerelease events. Check Wizards' announcements for which sets leave Standard."),
 ]
 _n_retail = [("Booster Pack box", "Magic The Gathering Nauctis The Sunken Realm Booster Box", None),
              ("Collector Booster box", "Magic The Gathering Nauctis The Sunken Realm Collector Booster Box", None),
@@ -3377,12 +3383,13 @@ _n_cmd_link = f'<a href="{BASE}/p/{nau_cmd["slug"]}.html">Nauctis Commander Deck
 nau_body = (f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> › <a href="{BASE}/guides/">Guides</a> › Nauctis</nav><h1>{E(NAU_H1)}</h1>'
   f'<p class=about><small><b>About MTG Drops:</b> {E(ABOUT)}</small></p>'
   f'<p><b>Last updated:</b> {tdate()} · release {nice_date(nau_set)} ({E(nau_set["status"])})</p>'
-  f'<div class=card><p><b>{E(_n_faq[0][0])}</b> Nauctis: The Sunken Realm {tense(nau_set, "releases", "released")} on tabletop on {nice_date(nau_set)}, with prerelease events Jan 29–Feb 4 and MTG Arena on Feb 2. '
-  f'MSRPs are {fmt({"usd": _n_bp})} per Booster Pack, {fmt({"usd": _n_cb})} per Collector Booster, {fmt({"usd": _n_bun})} for the Bundle, {fmt({"usd": _n_dn})} for Draft Night, '
+  f'<div class=card><p><b>{E(_n_faq[0][0])}</b> Nauctis: The Sunken Realm {tense(nau_set, "releases", "released")} on tabletop on {nice_date(nau_set)}, with local game store prerelease Jan 29–Feb 4, 2027 (same day Standard rotates), MTG Arena on Feb 2, 2027, and Story starting Jan 4, 2027. '
+  f'MSRPs are {fmt({"usd": _n_bp})} per Booster Pack, {fmt({"usd": _n_cb})} per Collector Booster, {fmt({"usd": _n_bun})} for the Bundle, {fmt({"usd": _n_dn})} for Draft Night or Secret Lair Bundle, '
   f'and {fmt({"usd": _n_cmd})} per Commander deck ({fmt({"usd": _n_pe})} Premium Edition). '
   + tense(nau_set, "Wizards says preorders are open now at local game stores, TCGplayer and Amazon. ", "")
-  + f'<small>(Source: {nau_a("Wizards of the Coast")}. Last checked: {nice_iso(NAU_CHECKED)}.)</small></p></div>'
-  f'<p>Nauctis: The Sunken Realm is a Magic Multiverse set on a brand-new underwater plane, and the first Magic set of 2027. This guide covers the key dates, every product and MSRP, the four Commander decks, the Booster Fun chase cards and our early preorder call. Facts are from Wizards\' {nau_a("Collecting Nauctis: The Sunken Realm | A First Look")} article (Nov 13, 2026); full product pages: {_n_set_link} and {_n_cmd_link}. Revealed cards are in Wizards\' {nau_a("card image gallery", NAU_GALLERY)}, and the setting is in the {nau_a(NAU_PWG_T, NAU_PWG)}.</p>'
+  + f'<small>(Sources: {nau_a("Wizards of the Coast")} · {nau_a("WPN", NAU_WPN_DATES)}. Last checked: {nice_iso(NAU_CHECKED)}.)</small></p></div>'
+  f'<p>Nauctis: The Sunken Realm is a Magic Multiverse set on a brand-new underwater plane, and the first Magic set of 2027. This guide covers the key dates, preview status, every product and MSRP, the four Commander decks, the Booster Fun chase cards and our early preorder call. Facts are from Wizards\' {nau_a("Collecting Nauctis: The Sunken Realm | A First Look")} article (Nov 13, 2026), the {nau_a("official product page", NAU_PROD)}, and {nau_a("WPN dates &amp; details", NAU_WPN_DATES)}; full product pages: {_n_set_link} and {_n_cmd_link}. Revealed cards are in Wizards\' {nau_a("card image gallery", NAU_GALLERY)}, and the setting is in the {nau_a(NAU_PWG_T, NAU_PWG)}.</p>'
+  f'<div class=card id="preview-status"><p><b>Preview season, spoilers &amp; card list status (checked {nice_iso(NAU_CHECKED)}):</b> Wizards\' {nau_a("Card Image Gallery", NAU_GALLERY)} and {nau_a("product page", NAU_PROD)} still show only the initial Nov 13 First Look reveals, and a full preview-season schedule beyond the <b>Jan 4, 2027</b> story kickoff has not been posted yet by Wizards. Full set spoilers, Commander decklists, and color identities remain TBA.</p></div>'
   "<h2>Key dates</h2><table><tr><th>Event</th><th>Date</th></tr>" + "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td></tr>" for a, b in NAU_DATES)
   + f'</table><p><small>Dates per {nau_a()}. Standard rotation is Jan 29, 2027, the same day prerelease events start.</small></p>'
   "<h2>Every product and price</h2><table><tr><th>Product</th><th>MSRP (USD)</th><th>What's inside</th><th>Source</th></tr>"
@@ -3393,7 +3400,7 @@ nau_body = (f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a
   f'<p>Wizards confirmed four Nauctis: The Sunken Realm Commander decks: ' + ", ".join(f"<b>{E(x)}</b>" for x in _n_decks[:-1]) + f' and <b>{E(_n_decks[-1])}</b>. '
   f'The regular deck is {fmt({"usd": _n_cmd})} MSRP: a ready-to-play 100-card deck with traditional foil new-to-Magic face and featured commanders, 98 non-foil cards (10 new to Magic), 10 tokens and a deck box. '
   f'The Premium Edition is {fmt({"usd": _n_pe})}: the same deck with borderless foil commanders and all 98 other cards in traditional foil. '
-  f'Full decklists and color identities are not revealed yet (TBA). Official Amazon listings (checked {nice_iso(NAU_PRECON_CHECKED)}) name one commander and a short strategy for each deck; the second commander in each deck is still unnamed. Commander is also called EDH. All four decks, named commanders and which to pick (the call stays Wait for lists): {_n_cmd_link}.</p>'
+  f'Full decklists and color identities are still TBA (re-checked {nice_iso(NAU_CHECKED)} on Wizards and WPN). Official Amazon listings (last cleanly verified {nice_iso(NAU_PRECON_CHECKED)}) name one commander and a short strategy for each deck; the second commander in each deck is still unnamed. Commander is also called EDH. See {_n_cmd_link} for the full 4-deck + bundle Amazon breakdown, named commanders and why the call stays Wait for lists.</p>'
   "<h2>Booster Fun and chase: Abyssal Lotus and Sunken Treasures</h2><ul>"
   "<li><b>Abyssal Lotus headliner:</b> a textless raised foil version, only in Collector Boosters. Wizards says about 500 will be printed. It is English only, in Collector Boosters of any language.</li>"
   "<li><b>Sunken treasures box toppers:</b> reprints of famous Magic artifacts (Wizards' example: Crucible of Worlds). There are 15 classic reprints and 5 new-to-Magic cards. Every Booster Pack box and Collector Booster box has a Box Topper with 1 pearlescent sunken treasures card, a version found only in box toppers. Undersea foil versions are only in Collector Boosters.</li>"
@@ -3403,12 +3410,12 @@ nau_body = (f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a
   "<p><b>Who should care:</b> collectors chasing the headliner, box toppers and foil treatments, which live mostly in Collector Boosters and boxes. <b>Who shouldn't:</b> drafters and players who want the cards to play, since Booster Packs, the Bundle or Draft Night are the cheaper way in, and singles usually cost less than opening for one card.</p>"
   f'<h2 id="should-you-preorder">Should you preorder Nauctis now?</h2>'
   + checked({"last_checked": NAU_CHECKED, "source": NAU_SRC})
-  + "<p>Our early call, as of Nov 16, 2026: hold most sealed product until the set is fully previewed. Only a few cards are revealed so far (the story starts Jan 4, 2027), and store prices often fall after release. "
-  "These are timing calls on Wizards' MSRPs, not final buy/skip verdicts; we'll add those to the product pages once the cards and decklists are out. We have not checked store preorder prices for this guide except the Amazon Bundle listing noted below.</p>"
+  + f"<p>Our early call, re-checked {nice_iso(NAU_CHECKED)}: hold most sealed product until the set is fully previewed. With Story starting Jan 4, 2027 and full previews still ahead in January, waiting for full spoilers and decklists before locking in Collector Boxes or Commander decks still makes sense, and store prices often fall after release. "
+  f"These are timing calls on Wizards' MSRPs, not final buy/skip verdicts; we'll add those to {_n_set_link} and {_n_cmd_link} once the cards and decklists are out. For the latest per-deck Amazon breakdown, see {_n_cmd_link}.</p>"
   "<table><tr><th>Product</th><th>MSRP</th><th>Call</th><th>Why</th></tr>"
   + "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td><b>{E(c)}</b></td><td>{E(d)}</td></tr>" for a, b, c, d in NAU_CALLS) + "</table>"
   "<h2>Standard rotation on Jan 29, 2027</h2>"
-  f'<p>Wizards lists Standard rotation on Jan 29, 2027, the day Nauctis prerelease events begin, so Standard players should expect the format to change with this set. Nauctis: The Sunken Realm (NAU) is legal in all formats; the Commander decks (NAC) and Special Guests (SPG) cards are legal in Commander, Legacy and Vintage ({nau_a()}). We don\'t list which sets rotate here; check Wizards\' announcements.</p>'
+  f'<p>Wizards lists Standard rotation on Jan 29, 2027, the day Nauctis prerelease events begin, so Standard players should expect the format to change with this set: seven older sets leave Standard at once (Wilds of Eldraine through Duskmourn: House of Horror), while Magic: The Gathering Foundations remains legal (<a href="{BASE}/guides/mtg-2027-release-schedule.html#what-changes-2027">full 2027 rotation list</a>). Nauctis: The Sunken Realm (NAU) is legal in all formats; the Commander decks (NAC) and Special Guests (SPG) cards are legal in Commander, Legacy and Vintage ({nau_a()}).</p>'
   f'<h2>Add the dates to your calendar</h2><p>Prerelease and release dates for Nauctis are in our calendar feed: {ics_link("calendar.ics")}.</p>'
   "<h2>Where to check prices</h2><ul>" + "".join(f"<li>{E(n)}: {retail_links(q, a)}</li>" for n, q, a in _n_retail) + "</ul>"
   f'<div class=card><h3>{_n_set_link}</h3><p>{vtag(nau_set)}{E(nau_set["note"])}</p>{amz_btn(nau_set)}</div>'
@@ -3421,7 +3428,7 @@ NAU_DESC = "Nauctis: The Sunken Realm release guide: Feb 5, 2027 release, Jan 29
 nau_ld = [
  {"@context": "https://schema.org", "@type": "Article", "headline": NAU_H1, "url": nau_url, "mainEntityOfPage": nau_url, "image": OG_IMAGE, "datePublished": NAU_PUBLISHED, "dateModified": PD,
   "author": {"@id": f"{SITE_URL}/#org"}, "publisher": {"@id": f"{SITE_URL}/#org"}, "isPartOf": {"@id": f"{SITE_URL}/#website"},
-  "about": {"@type": "Thing", "name": nau_set["name"]}, "description": NAU_DESC, "citation": [NAU_SRC]},
+  "about": {"@type": "Thing", "name": nau_set["name"]}, "description": NAU_DESC, "citation": [NAU_SRC, NAU_PROD, NAU_WPN_DATES, NAU_GALLERY]},
  {"@context": "https://schema.org", **ORG},
  {"@context": "https://schema.org", "@type": "ItemList", "name": "Nauctis: The Sunken Realm products", "numberOfItems": 2,
   "itemListElement": [{"@type": "ListItem", "position": i+1, "url": f"{SITE_URL}/p/{r['slug']}.html", "name": r["name"]} for i, r in enumerate([nau_set, nau_cmd])]},
