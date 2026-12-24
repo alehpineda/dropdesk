@@ -2132,7 +2132,9 @@ for r in data:
             if sl_direct:  # Wizards really is the seller (MagicSecretLair.com); retail MSRPs name no seller, since stores sell those
                 o["seller"] = {"@type": "Organization", "name": "Wizards of the Coast", "url": "https://company.wizards.com/en"}; o["url"] = p.get("url") or SL_STORE
             if sl_direct and dated(r) and r["release_date"] > today and not r.get("store_cta_products"): o["availabilityStarts"] = r["release_date"]
-            if r.get("sale_end"): o["priceValidUntil"] = r["sale_end"][:10]
+            if r.get("sale_end"):
+                if dated(r) and r["release_date"] <= r["sale_end"][:10]: o["validFrom"] = r["release_date"]
+                o["priceValidUntil"] = r["sale_end"][:10]
             return o
         prod["offers"] = [offer(p) for p in offers]
         prod["@id"] = pu + "#product"
