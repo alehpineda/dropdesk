@@ -1212,10 +1212,16 @@
     "status": "confirmed",
     "amazon_query": "Kamigawa Titanbreach Commander Deck MTG",
     "short_name": "Titanbreach Commander Decks",
-    "last_checked": "2026-12-22",
+    "last_checked": "2026-12-24",
     "preorder_call": "This is a preorder-stage page: Wizards has confirmed four decks, but no decklists, commanders or prices yet, so there is no verdict and preordering means buying blind. We'll make the call once the lists and prices are out.",
     "meta_desc": "Titanbreach Commander Decks release date: Jun 4, 2027. Wizards confirmed four decks; decklists, commanders and prices are TBA, so no verdict yet.",
-    "singles_value": "Decklists and prices aren't public yet, so we can't compare singles value to a box price. We'll add a sourced comparison once the lists and MSRPs are out."
+    "singles_value": "Decklists and prices aren't public yet, so we can't compare singles value to a box price. We'll add a sourced comparison once the lists and MSRPs are out.",
+    "field_sources": {
+      "release_date_and_premise": "https://magic.wizards.com/en/news/announcements/everything-announced-for-the-magic-multiverse-in-2027",
+      "product_page": "https://magic.wizards.com/en/products/kamigawa-titanbreach",
+      "prerelease_status": "https://wpn.wizards.com/en/products",
+      "commander_deck_count": "https://www.thepopverse.com/gaming-magic-the-gathering-2027-sets-commander-decks-magiccon-amsterdam"
+    }
   },
   {
     "slug": "unannounced-ub-aug-2027",

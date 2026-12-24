@@ -1831,6 +1831,62 @@ def kamigawa_titanbreach_expand(r):
     ]
     return lead, mid, deepen, faqs
 
+KAMIGAWA_CMD_CHECKED = "Dec 24, 2026"
+KAMIGAWA_NEWS = "https://magic.wizards.com/en/news"
+
+def kamigawa_titanbreach_commander_expand(r):
+    ann = phasers_link(KAMIGAWA_ANN, "Wizards 2027 announcement")
+    prod = phasers_link(KAMIGAWA_PROD, "Wizards product page")
+    wpn = phasers_link(KAMIGAWA_WPN, "WPN Products")
+    pop = phasers_link(KAMIGAWA_POP, "Popverse (MagicCon Amsterdam)")
+    news = phasers_link(KAMIGAWA_NEWS, "Wizards news")
+    lead = (
+        f'<div class=qa><p><b>Quick answer (checked {KAMIGAWA_CMD_CHECKED}):</b></p><ul>'
+        f'<li><b>Release date:</b> Jun 4, 2027 (confirmed by Wizards of the Coast, launching alongside the main <a href="{BASE}/p/{KAMIGAWA_SLUG}.html">Kamigawa: Titanbreach</a> set). Prerelease window: <b>TBA on WPN</b> (checked {KAMIGAWA_CMD_CHECKED}).</li>'
+        f'<li><b>Deck count:</b> 4 Commander preconstructed decks confirmed.</li>'
+        f'<li><b>Decklists, face commanders &amp; MSRP:</b> TBA &mdash; not yet revealed by Wizards (checked {KAMIGAWA_CMD_CHECKED}).</li>'
+        f'<li><b>Theme:</b> Ties into the Standard-legal <b>Kamigawa &times; Ikoria</b> crossover (sometimes searched as <i>&ldquo;Kamigawa: Titan Breach&rdquo;</i>), pitting Kamigawa&#x27;s mechs against Ikoria&#x27;s behemoths in Towashi.</li>'
+        f'<li><b>Preorder status:</b> Too early to buy blind; this is a preorder-stage page with no verdict yet until decklists and MSRP are public.</li>'
+        f'</ul></div>')
+    mid = (
+        f"<h2>Kamigawa: Titanbreach Commander decks &mdash; status at a glance (as of {KAMIGAWA_CMD_CHECKED})</h2>"
+        "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
+        f"<tr><td>Release date</td><td>Confirmed: June 4, 2027 (same day as the main set)</td><td>{ann} &amp; {prod}</td></tr>"
+        f"<tr><td>Deck count</td><td>Confirmed: 4 Commander preconstructed decks</td><td>{pop}</td></tr>"
+        f"<tr><td>Deck names &amp; face commanders</td><td>TBA &mdash; not yet revealed</td><td>{prod} (checked {KAMIGAWA_CMD_CHECKED})</td></tr>"
+        f"<tr><td>Decklists &amp; spoiler window</td><td>TBA &mdash; preview season has not started</td><td>{news} (checked {KAMIGAWA_CMD_CHECKED})</td></tr>"
+        f"<tr><td>MSRP &amp; retailer pricing</td><td>TBA (avoid speculative early placeholder listings)</td><td>{prod} (checked {KAMIGAWA_CMD_CHECKED})</td></tr>"
+        f"<tr><td>Prerelease window</td><td>TBA on WPN (WPN currently lists sets through Apr 9, 2027)</td><td>{wpn} (checked {KAMIGAWA_CMD_CHECKED})</td></tr>"
+        "</table>")
+    deepen = (
+        f"<p>Once Wizards publishes the decklists and MSRPs, we&#x27;ll check reprint singles value against the box price, evaluate face commander playability, and compare four-deck bundle pricing against single-deck listings before posting a Buy, Wait, or Skip verdict.</p>"
+        f"<h2>Which 2027 MTG Commander precons can you preorder right now?</h2>"
+        f"<p>If you want 2027 Commander decks with earlier release dates and announced MSRPs, two sets arrive before Kamigawa: Titanbreach:</p>"
+        f"<ul>"
+        f'<li><b><a href="{BASE}/p/nauctis-commander.html">Nauctis Commander Decks (4)</a></b> &mdash; Feb 5, 2027 ($49.99 MSRP each; $79.99 Premium Edition). Four named decks (Merfolk Regiment, Terrors of the Abyss, Blood in the Water, Seal the Deal) with Amazon preorder status tracked on our <a href="{BASE}/p/nauctis-commander.html">Nauctis Commander page</a> and <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis release guide</a>.</li>'
+        f'<li><b><a href="{BASE}/p/marvel-darkhold-destiny-commander.html">Marvel: Darkhold Destiny Commander Decks (4)</a></b> &mdash; Apr 9, 2027 ($74.99 MSRP each; $159.99 Collector&#x27;s Edition). Strange Academy, Gods of Asgard, Midnight Sons, and Lords of Hel.</li>'
+        f'<li><b>Main set &amp; full 2027 calendar:</b> Track booster boxes and spoilers on <a href="{BASE}/p/{KAMIGAWA_SLUG}.html">Kamigawa: Titanbreach</a> or compare all six 2027 sets on the <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.</li>'
+        f"</ul>")
+    faqs = [
+        ("When do the Kamigawa: Titanbreach Commander decks release?",
+         f'June 4, 2027, confirmed by Wizards of the Coast on its {prod} and {ann}, the same day as the main <a href="{BASE}/p/{KAMIGAWA_SLUG}.html">Kamigawa: Titanbreach</a> set. Prerelease dates are TBA on WPN as of {KAMIGAWA_CMD_CHECKED}.'),
+        ("How many Kamigawa: Titanbreach Commander decks are there?",
+         f"Four preconstructed Commander decks are confirmed for Kamigawa: Titanbreach (per {pop})."),
+        ("Are the Kamigawa: Titanbreach Commander decklists or commanders revealed yet?",
+         f"No. As of {KAMIGAWA_CMD_CHECKED}, Wizards has not revealed deck names, face commanders, colors, or card lists on its {prod} or {news}."),
+        ("How much do the Kamigawa: Titanbreach Commander decks cost?",
+         f"MSRP and retailer pricing are TBA as of {KAMIGAWA_CMD_CHECKED}. We will add official MSRPs and a sourced singles-value-vs-box comparison once Wizards announces prices and decklists."),
+        ("Can I preorder Kamigawa: Titanbreach Commander decks yet?",
+         f"Not reliably at confirmed MSRP as of {KAMIGAWA_CMD_CHECKED}. Because decklists, commanders, and official prices are still TBA, this page has no buy verdict yet and preordering early means buying blind."),
+        ("What is the Kamigawa: Titanbreach theme?",
+         f"It is a Standard-legal Kamigawa &times; Ikoria crossover (sometimes searched as Kamigawa: Titan Breach) pitting Kamigawa&#x27;s mechs against Ikoria&#x27;s behemoths in Towashi."),
+        ("Which 2027 MTG Commander precons release before Titanbreach?",
+         f'<a href="{BASE}/p/nauctis-commander.html">Nauctis Commander Decks</a> launch Feb 5, 2027, followed by <a href="{BASE}/p/marvel-darkhold-destiny-commander.html">Marvel: Darkhold Destiny Commander Decks</a> on Apr 9, 2027. Both are tracked on our <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.'),
+        ("Is Commander also called EDH?",
+         "Yes. Commander is also called EDH."),
+    ]
+    return lead, mid, deepen, faqs
+
 ARRAKIS_SLUG = "secret-lair-my-arrakis-my-superdrop"
 ARRAKIS_ANN = "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop"
 # Owner-approved public wording, updated for sold-out stock (t187s1187, t220s1402, t220s1410).
@@ -2082,6 +2138,16 @@ for r in data:
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
     elif r["slug"] == KAMIGAWA_SLUG:
         lead_html, mid_html, deepen_html, shown = kamigawa_titanbreach_expand(r)
+        faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
+        phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
+    elif r["slug"] == KAMIGAWA_CMD_SLUG:
+        lead_html, mid_html, deepen_html, shown = kamigawa_titanbreach_commander_expand(r)
+        howto = (
+            f"<h2>How to pre-order Kamigawa: Titanbreach Commander decks</h2>"
+            f"<p>Wizards has not announced official SKUs, MSRP, or a preview schedule for the June 4, 2027 Kamigawa: Titanbreach Commander decks yet (checked {KAMIGAWA_CMD_CHECKED}). "
+            f"Local game stores, Amazon, and TCGplayer sellers typically open reliable Commander precon preorders closer to preview season once Wizards publishes deck names and MSRPs. "
+            f"Early placeholder listings before MSRP is public often run above retail, so waiting for official pricing and decklists protects you from overpaying or buying blind.</p>")
         faqhtml = "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in shown)
         phasers_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in shown]}]
