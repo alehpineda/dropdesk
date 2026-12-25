@@ -2737,9 +2737,11 @@ g_dec_html = (f'<h2 id="{G_DEC_ID}">What MTG to buy or preorder in December 2026
 # Doomsdrop details: @MTGSecretLair X posts checked Dec 7, 2026 (latest Doomsdrop post Dec 1: "arrives December 16"; nothing newer).
 # Gift picks reuse published verdicts only (each line is dropped if its verdict changes). No new buy calls.
 SL_SHIP_SRC = "https://secretlair-support.wizards.com/hc/en-us/articles/5149533669652-Secret-Lair-Production-and-Shipping-Status"
-XMAS_CHECKED = "2026-12-17"
+XMAS_CHECKED = "2026-12-25"
 G_XMAS_ID = "christmas-2026"
-G_XMAS_ON = G_LEAD_IS_DEC and chicago_today() <= datetime.date(2026, 12, 25)
+G_POST_XMAS = G_LEAD_IS_DEC and chicago_today() >= datetime.date(2026, 12, 25)
+G_XMAS_ON = G_LEAD_IS_DEC and chicago_today() < datetime.date(2026, 12, 25)
+G_DEC_HOLIDAY = G_LEAD_IS_DEC
 _rf = g_r("secret-lair-chaos-vault-reality-fracture")
 _dune, _xl, _rfb = g_r("secret-lair-my-arrakis-my-superdrop"), g_r("secret-lair-extra-life-rise-of-the-polygons"), g_r("secret-lair-reality-fracture-bundle-bundles")
 _ct = chicago_today()
@@ -2784,12 +2786,12 @@ _lylgs_line = (f'Wizards\' <a href="#lgs-sol-ring">Love Your Local Game Store So
 # shared "with the stores, employees, partners, and friends of Wizards of the Coast", plus a Bloomburrow holiday promo
 # (Heroes of Bloomburrow) that "some stores will be receiving". No holiday bundle or gift box listed. LYLGS page re-read same time.
 HOLIDAY_CARD_SRC = "https://magic.wizards.com/en/news/announcements/the-2026-magic-the-gathering-holiday-promo-card"
-HOLIDAY_CHECKED_TXT = "checked Dec 17, 2026"
+HOLIDAY_CHECKED_TXT = "checked Dec 25, 2026"
 _hcard_link = f'<a href="{HOLIDAY_CARD_SRC}" rel=nofollow>Wizards, Dec 14, 2026</a>'
 _hcard_plain = ("Yes. On Dec 14, 2026 Wizards announced its 2026 holiday promo card, Feldon's Candy Cane (traditional foil), which it shares with the stores, employees, partners, and friends of Wizards of the Coast; "
-                "the announcement lists no way to buy it, and some stores will also receive a Bloomburrow holiday promo, Heroes of Bloomburrow. No holiday bundle or gift box is announced (checked Dec 17, 2026).")
+                "the announcement lists no way to buy it, and some stores will also receive a Bloomburrow holiday promo, Heroes of Bloomburrow. No holiday bundle or gift box is announced (checked Dec 25, 2026).")
 _promo_plain = ("The promo players can get is Wizards' Love Your Local Game Store Sol Ring: from Dec 11, 2026 in North America, spend $50 on Magic sealed product at a participating WPN store in one visit and receive one traditional foil retro frame Sol Ring promo, while supplies last (one per customer, in-store only). "
-                "Wizards' Dec 14 holiday promo card, Feldon's Candy Cane, goes to stores, employees, partners and friends of Wizards, and no holiday bundle or gift box is announced (checked Dec 17, 2026).")
+                "Wizards' Dec 14 holiday promo card, Feldon's Candy Cane, goes to stores, employees, partners and friends of Wizards, and no holiday bundle or gift box is announced (checked Dec 25, 2026).")
 # Gift picks by budget: published verdicts only.
 _gb = []
 if nv_st.get("verdict") == "buy":
@@ -2797,13 +2799,15 @@ if nv_st.get("verdict") == "buy":
     _gb.append(("$25–$75", f'{plink(nv_st, "Star Trek Bundle")}: {fmt({"usd": _bundle_msrp})} MSRP (one store listed it at $39.99 on Nov 9, 2026, and prices change). It\'s the easiest gift for a Trek fan. {retail_links("Magic The Gathering Star Trek Bundle", amazon(nv_st))}{gb_btn("Magic The Gathering Star Trek Bundle", amazon(nv_st))}'))
 if nv_cmd.get("verdict") == "buy":
     _gb.append(("$25–$75", f'{plink(nv_cmd, "Star Trek Commander deck")} (regular): {fmt({"usd": _cmd_msrp})} MSRP each (lowest seen Nov 9, 2026: Klingon Fury at $44.99). It\'s ready to play out of the box. We say {_cmd_settled}. {retail_links("Magic The Gathering Star Trek Commander Deck")}{gb_btn("Magic The Gathering Star Trek Commander Deck")}'))
+_gb.append(("$25–$75", f'{plink(nv_nau_cmd, "Nauctis Commander deck")} (preorder, releases {nice_date(nv_nau_cmd)}): $49.99 MSRP ($79.99 Premium Edition). No verdict yet — check our <a href="{BASE}/p/{nv_nau_cmd["slug"]}.html">Nauctis Commander precons guide</a> for deck names and preorder status. {retail_links("Magic The Gathering Nauctis Commander Deck", amazon(nv_nau_cmd))}{gb_btn("Magic The Gathering Nauctis Commander Deck", amazon(nv_nau_cmd))}'))
 if nv_ph.get("verdict") == "buy":
-    _gb.append(("$25–$75", f'A single {plink(nv_ph, "Set Phasers to Superdrop")} drop: $29.99 non-foil / $39.99 foil. {_ph_settled} US orders ship Dec 17, 2026 – Mar 17, 2027, so this is an IOU gift, not one to put under the tree.'))
+    _gb.append(("$25–$75", f'A single {plink(nv_ph, "Set Phasers to Superdrop")} drop: $29.99 non-foil / $39.99 foil. {_ph_settled} US orders ship Dec 17, 2026 – Mar 17, 2027.'))
 if nv_st.get("verdict") == "buy":
     _gb.append(("$75 and up", f'{plink(nv_st, "Star Trek Beam Me Up Bundle")}: {fmt({"usd": _bmu_msrp})} MSRP (8 Play Boosters, 1 Collector Booster, 2 foil Spacecraft promos). {retail_links("Magic The Gathering Star Trek Beam Me Up Bundle")}{gb_btn("Magic The Gathering Star Trek Beam Me Up Bundle")}'))
     _gb.append(("$75 and up", f'{plink(nv_st, "Star Trek Play Booster Display")} (30 packs): {fmt({"usd": _play_box_msrp})} pack-math MSRP. The store low was $100.00 on Nov 9, 2026. Buy at or below the street price, not to speculate. {retail_links("Magic The Gathering Star Trek Play Booster Box")}{gb_btn("Magic The Gathering Star Trek Play Booster Box")}'))
+_gb.append(("$75 and up", f'{plink(nv_nau_set, "Nauctis: The Sunken Realm")} preorders (releases {nice_date(nv_nau_set)}; prerelease {E(nv_nau_set.get("prerelease") or "")}): Booster Pack $5.49, Bundle $57.99, Draft Night $89.99 MSRP. See the <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis release guide</a> for every SKU. {retail_links("Magic The Gathering Nauctis The Sunken Realm", amazon(nv_nau_set))}{gb_btn("Magic The Gathering Nauctis The Sunken Realm", amazon(nv_nau_set))}'))
 if nv_ph.get("verdict") == "buy":
-    _gb.append(("$75 and up", f'{plink(nv_ph, "Set Phasers to Superdrop")} bundles: $169.99–$379.99, for Star Trek fans only. These ship from Dec 17, 2026 too, so don\'t count on them by Christmas.'))
+    _gb.append(("$75 and up", f'{plink(nv_ph, "Set Phasers to Superdrop")} bundles: $169.99–$379.99, for Star Trek fans only. US orders ship Dec 17, 2026 – Mar 17, 2027.'))
 _gb_html = "".join(f"<h3>{E(t)}</h3><ul>" + "".join(f"<li>{x}</li>" for b, x in _gb if b == t) + "</ul>" for t in ("Under $25", "$25–$75", "$75 and up") if any(b == t for b, _ in _gb))
 _under50 = ("Under $50, with our published verdicts: Star Trek Play Boosters (" + fmt(nv_st["prices"][0]) + " each, Buy for drafting and Trek fans, in stores now). "
             "You can also look for a Star Trek Bundle at a store price under $50. Its MSRP is " + fmt({"usd": _bundle_msrp}) + ", and one store listed it at $39.99 on Nov 9, 2026, so check today's price. "
@@ -2818,56 +2822,60 @@ g_xmas_html = ("" if not G_XMAS_ON else (
   + "".join(f"<tr><td>{p}</td><td>{E(s)}</td><td>{E(w)}</td><td><b>{E(g)}</b></td></tr>" for p, s, w, g in _ship_rows) + "</table>"
   + (f'<p>{plink(nv_doom, short_name(nv_doom))}: sale time, prices and card list are TBA as of Dec 7, 2026 (Secret Lair\'s official X account, last post Dec 1: "Doomsdrop arrives December 16").</p>' if _doom_tba else "")
   + (f'<h3 id="spider-man-holiday-commander">Is there a Spider-Man holiday Commander deck?</h3><p>Not an official one yet. Wizards has not announced the {plink(_spm, "Spider-Mania Commander deck")}, and the leaked Dec 4, 2026 date passed with no release. Our call is {nv_label(_spm, "wait", "Wait")}.</p>' if _spm_unannounced else "")))
-# ---- Dec 17, 2026 Christmas-week refresh (SEO & AEO brief 2026-12-17 top pick). Holiday card/promo facts: Wizards only (see HOLIDAY_CARD_SRC, LYLGS_SRC).
+# ---- Dec 25, 2026 post-Christmas & Q1 2027 bridge refresh (SEO & AEO brief 2026-12-25 top pick). Holiday card/promo facts: Wizards only (see HOLIDAY_CARD_SRC, LYLGS_SRC).
 _zeta_us = "US Aug – Nov 2027" in (nv_zeta.get("window") or "")
 _doom_cta = store_cta_summary(nv_doom)
 g_hcard_answer = (
   '<p id="holiday-card-answer"><b>Is there an MTG holiday card in 2026?</b> '
   f"Yes: on Dec 14, Wizards announced Feldon's Candy Cane, a traditional foil promo card shared with the stores, employees, partners and friends of Wizards ({_hcard_link}). "
-  "No holiday bundle or gift box announced (checked Dec 17, 2026). "
+  "No holiday bundle or gift box announced (checked Dec 25, 2026). "
   f'The promo you can get: the <a href="#lgs-sol-ring">Love Your Local Game Store Sol Ring</a>, from Dec 11 at participating WPN stores.</p>')
 _still_buy = [
-  f'{plink(nv_doom, short_name(nv_doom))}: on sale since Dec 16 at MagicSecretLair.com; {(_doom_cta + " (official store buttons)") if _doom_cta else "stock TBA as of Dec 17, 2026"}. Our call: {nv_label(nv_doom, "wait", "Wait")}. US orders ship Dec 18, 2026 – Mar 18, 2027, so Christmas arrival is not confirmed.',
-  f'{plink(nv_zeta, short_name(nv_zeta))}: the 24-hour window closed Dec 10 (opened Dec 9). Orders ship {"Aug – Nov 2027 (US, Wizards estimate)" if _zeta_us else "in 2H 2027"}. Not a Christmas gift.',
-  (f'{plink(_spm, "Spider-Mania holiday Commander deck")}: not announced. No Wizards news or official Secret Lair post about it as of Dec 17, 2026 (status unchanged since our Dec 11 check).' if _spm_unannounced else None),
-  f'Sealed already in stores: {plink(nv_st, "Star Trek")} Play Boosters, Bundles and {plink(nv_cmd, "Commander decks")} (released Nov 13). See <a href="#gifts-by-budget">gifts by budget</a> for buy links; check the delivery date at checkout.',
-  f'{plink(nv_nau_set)} and {plink(nv_nau_cmd)}: preorder only, releasing {nice_date(nv_nau_set)}.',
+  f'<b>Buy now in stores / Amazon (gift-card friendly):</b> {plink(nv_st, "Star Trek")} Play Booster boxes, Bundles and regular {plink(nv_cmd, "Star Trek Commander decks")} (released Nov 13; settled verdict: Buy regular Commander decks, Skip Collector\'s Editions at markup). See the <a href="{BASE}/guides/star-trek-mtg-release-guide.html">Star Trek release guide</a> and <a href="#gifts-by-budget">gift-card picks by budget</a>.',
+  f'<b>Best Q1 2027 preorders right now:</b> {plink(nv_nau_set)} (prerelease {E(nv_nau_set.get("prerelease") or "Jan 29–Feb 4, 2027")}; release {nice_date(nv_nau_set)} — see the <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis release guide</a>) and the {plink(nv_nau_cmd, "Nauctis Commander decks")} ({nice_date(nv_nau_cmd)}, $49.99 MSRP), plus the full <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.',
+  f'{plink(nv_doom, short_name(nv_doom))}: on sale since Dec 16 at MagicSecretLair.com; {(_doom_cta + " (official store buttons)") if _doom_cta else "stock TBA as of Dec 25, 2026"}. Our call: {nv_label(nv_doom, "wait", "Wait")}. US orders ship Dec 18, 2026 – Mar 18, 2027.',
+  f'{plink(nv_zeta, short_name(nv_zeta))}: the 24-hour sale closed Dec 10 (opened Dec 9). US ship estimate: {"Aug – Nov 2027 (Wizards)" if _zeta_us else "2H 2027"}.',
+  (f'{plink(_spm, "Spider-Mania holiday Commander deck")}: confirmed not announced as of Dec 25, 2026. No Wizards news or official Secret Lair post about it.' if _spm_unannounced else None),
 ]
-g_still_buy_html = ('<div id="buy-before-christmas"><p><b>What MTG can I still buy before Christmas? (updated Dec 17, 2026)</b> From our own product pages and published calls:</p><ul>'
+g_still_buy_html = ('<div id="buy-before-christmas"><p id="after-christmas-picks"><b>What MTG to buy after Christmas &amp; preorder for Q1 2027 (checked Dec 25, 2026)</b> From our own product pages and published calls:</p><ul>'
   + "".join(f"<li>{x}</li>" for x in _still_buy if x) + "</ul></div>")
-g_promo_html = ("" if not G_XMAS_ON else (
+g_q1_bridge_html = ("" if not G_DEC_HOLIDAY else (
+  '<h2 id="q1-2027-preorders">Late Dec 2026 → Q1 2027 preorder picks</h2>'
+  + checked({"last_checked": XMAS_CHECKED, "source": nv_nau_set["source"], "field_sources": {"star trek": nv_st["source"], "secret lair": SL_SHIP_SRC}})
+  + "<p>Spending a holiday gift card or locking in your next sealed pickup? Here is what is in stores now vs. what is open for Q1 2027 preorder, using our published verdicts and Wizards MSRPs.</p>"
+  + "<table><tr><th>Window</th><th>Product</th><th>MSRP</th><th>Status / Call</th><th>Check prices</th></tr>"
+  + f'<tr><td>In stores now</td><td>{plink(nv_st, "Star Trek")} Play Boosters &amp; Bundle (<a href="{BASE}/guides/star-trek-mtg-release-guide.html">guide</a>)</td><td>{E(nv_prices(nv_st, labels=("Play Booster", "Bundle")))}</td><td><b>Buy</b> (for drafting &amp; Trek fans; buy at/below street price)</td><td>{gb_btn("Magic The Gathering Star Trek Bundle", amazon(nv_st))}</td></tr>'
+  + f'<tr><td>In stores now</td><td>{plink(nv_cmd, "Star Trek Commander decks")}</td><td>{E(nv_prices(nv_cmd))}</td><td><b>{_cmd_settled}</b></td><td>{gb_btn("Magic The Gathering Star Trek Commander Deck")}</td></tr>'
+  + f'<tr><td>Feb 5, 2027 (prerelease Jan 29–Feb 4)</td><td>{plink(nv_nau_set)} (<a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">release guide</a>)</td><td>{E(nv_prices(nv_nau_set, labels=("Booster Pack", "Collector Booster", "Bundle")))}</td><td><b>Preorder open</b> (no verdict yet)</td><td>{gb_btn("Magic The Gathering Nauctis The Sunken Realm", amazon(nv_nau_set))}</td></tr>'
+  + f'<tr><td>Feb 5, 2027</td><td>{plink(nv_nau_cmd, "Nauctis Commander decks")}</td><td>{E(nv_prices(nv_nau_cmd))}</td><td><b>Preorder open</b> (no verdict yet; 4 decks)</td><td>{gb_btn("Magic The Gathering Nauctis Commander Deck", amazon(nv_nau_cmd))}</td></tr>'
+  + "</table>"
+  + f'<div class=card><h3>Full 2027 MTG roadmap</h3><p>Planning past Nauctis? See every confirmed 2027 set and Commander deck (Nauctis, Darkhold Destiny, Titanbreach, Zhalfir) with dates, MSRPs and preorder status on the <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.</p></div>'
+  + f'<p id="{G_XMAS_ID}"><b>Waiting on a fall/winter Secret Lair order?</b> Wizards\' <a href="{SL_SHIP_SRC}" rel=nofollow>Secret Lair shipping-status page</a> (updated Dec 16, 2026; checked Dec 25, 2026) lists US orders for Corn Maze Superdrop (Dec 15 – Mar 15), Set Phasers to Superdrop (Dec 17 – Mar 17) and Doomsdrop (Dec 18 – Mar 18) as Shipping; see the full table on our <a href="{BASE}/secret-lair.html#ship-dates">Secret Lair ship-date tracker</a>.</p>'))
+g_promo_html = ("" if not G_DEC_HOLIDAY else (
   '<h2 id="holiday-promo-2026">MTG holiday card &amp; promo 2026: is there one?</h2>'
   + f"<p><b>Holiday card:</b> yes, but not as a product. In \"The 2026 Magic: The Gathering Holiday Promo Card\" ({_hcard_link}), Wizards says: \"we're excited to share this special holiday promo card with the stores, employees, partners, and friends of Wizards of the Coast.\" "
   "The card is Feldon's Candy Cane (traditional foil promo). Wizards adds that \"some stores will be receiving this beautiful Bloomburrow holiday promo\" (Heroes of Bloomburrow, traditional foil) for supporting organized play. The announcement lists no way to buy either card.</p>"
-  + f"<p><b>Holiday bundle or gift box:</b> none announced. We checked Wizards' news and announcements, its products page and WPN news on Dec 17, 2026.</p>"
-  + f"<p><b>Promo you can get:</b> {_lylgs_line} One per customer, in-store only. Source: <a href=\"{LYLGS_SRC}\" rel=nofollow>Wizards, Dec 4, 2026</a> (re-read Dec 17, 2026).</p>"
-  + '<p>For something you can wrap now, see <a href="#gifts-by-budget">gifts by budget</a>.</p>'))
+  + f"<p><b>Holiday bundle or gift box:</b> none announced. We checked Wizards' news and announcements, its products page and official X accounts on Dec 25, 2026.</p>"
+  + f"<p><b>Promo you can get:</b> {_lylgs_line} One per customer, in-store only. Source: <a href=\"{LYLGS_SRC}\" rel=nofollow>Wizards, Dec 4, 2026</a> (re-read Dec 25, 2026).</p>"
+  + '<p>Spending a holiday gift card? See <a href="#gifts-by-budget">post-Christmas &amp; gift-card picks by budget</a>.</p>'))
 _nau_pre = nv_nau_set.get("prerelease")
-g_missed_html = ("" if not G_XMAS_ON else (
-  f'<p id="missed-christmas"><b>Missed Christmas? What\'s next:</b> {plink(nv_nau_set)}'
+g_missed_html = ("" if not G_DEC_HOLIDAY else (
+  f'<p id="missed-christmas"><b>What\'s next after December 2026:</b> {plink(nv_nau_set)}'
   + (f" prerelease events run {E(_nau_pre)} at local game stores, and the set" if _nau_pre else "")
   + f' releases {nice_date(nv_nau_set)}, alongside the <a href="{BASE}/p/{nv_nau_cmd["slug"]}.html">Nauctis Commander decks</a>. '
   f'Everything after that is in the <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.</p>'))
-g_xmas_faq = [] if not G_XMAS_ON else [x for x in [
- ("Is there an MTG holiday card in 2026?", _hcard_plain),
+g_xmas_faq = [] if not G_DEC_HOLIDAY else [x for x in [
+ ("Is there an MTG holiday card or holiday bundle in 2026?",
+  f"Yes for the card, no for a retail bundle (checked Dec 25, 2026): on Dec 14, Wizards announced Feldon's Candy Cane, a traditional foil promo card shared with stores, employees, partners and friends of Wizards (not sold at retail), and players can get the Love Your Local Game Store Sol Ring promo from Dec 11 at participating WPN stores when spending $50 in-store on sealed Magic. Wizards has not announced a 2026 holiday bundle or gift box."),
  ("Is there an MTG holiday promo in 2026?", _promo_plain),
- ("What MTG can I still buy before Christmas 2026?",
-  "As of Dec 17, 2026: Star Trek Play Boosters, Bundles and Commander decks are in stores (check the delivery date at checkout). "
-  + (f"Doomsdrop is on sale at MagicSecretLair.com ({_doom_cta}) but ships Dec 18, 2026 – Mar 18, 2027, the Zeta Set window closed Dec 10, and Spider-Mania has not been announced." if _doom_cta else "Doomsdrop ships Dec 18, 2026 – Mar 18, 2027, the Zeta Set window closed Dec 10, and Spider-Mania has not been announced.")),
- ("What MTG comes out in December 2026?",
-  f"{short_name(nv_zeta)}: Dec 9, 2026, a single 24-hour order window at {fmt(nv_zeta['prices'][0])}, with orders shipping in the second half of 2027. "
-  f"{short_name(nv_doom)}: Dec 16, 2026 (three drops at $29.99 non-foil or $39.99 foil per Wizards, Secret Lair's official X account said available now at 11:00 AM CT on Dec 16, {('store buttons: ' + store_cta_summary(nv_doom)) if store_cta_summary(nv_doom) else 'store buttons read Coming soon at 11:52 AM CT'}; our call: Wait). "
-  f"Wizards expects US Corn Maze Superdrop orders to ship from Dec 15 and Set Phasers to Superdrop orders from Dec 17. These are ship dates, not new sales. "
-  f"Wizards' Love Your Local Game Store Sol Ring promo {'started' if _lylgs_started else 'starts'} Dec 11 in North America."
-  + (" The Spider-Mania Commander deck's leaked Dec 4 date passed with no release, and Wizards has not announced it." if _spm_unannounced else "")),
- ("Is there an MTG Christmas release in 2026?",
-  "There is no Christmas or holiday-branded Magic set, bundle or gift box from Wizards in 2026 (checked Dec 17, 2026). December's releases were Secret Lair sales: the Zeta Set re-release on Dec 9 (ships 2H 2027) and Marvel: Doomsdrop on Dec 16 (US orders ship Dec 18, 2026 – Mar 18, 2027). "
-  "For a gift that arrives by Christmas, buy Star Trek (released Nov 13) from a store that has it in stock."
-  + (" A Spider-Man holiday Commander deck (Spider-Mania) leaked for Dec 4, but it was never released or announced." if _spm_unannounced else "")),
- ("Will a Secret Lair order arrive by Christmas?",
-  "Probably not, unless it is already shipping. On Wizards' Secret Lair shipping-status page (updated Dec 16, 2026; checked Dec 17, 2026), the US windows are: My Arrakis, My Superdrop Dec 3, 2026 – Mar 3, 2027 (shipping); Extra Life preprinted stock Dec 2, 2026 – Mar 2, 2027 (shipping); "
-  "Countdown Kit Nov 4, 2026 – Feb 4, 2027 (shipping); Reality Fracture Bundle Bundle Nov 19, 2026 – Feb 19, 2027 (shipping); Corn Maze Superdrop Dec 15, 2026 – Mar 15, 2027, Set Phasers to Superdrop Dec 17, 2026 – Mar 17, 2027 and Doomsdrop Dec 18, 2026 – Mar 18, 2027 (all shipping). "
-  "The Zeta Set ships in 2H 2027. A window is an estimate of when orders ship, not a delivery date."),
+ ("What is the next Magic: The Gathering set releasing after December 2026?",
+  f"{nv_nau_set['name']}, with local game store prerelease events {nv_nau_set.get('prerelease') or 'Jan 29–Feb 4, 2027'} and full release {nice_date(nv_nau_set)}, alongside the four Nauctis Commander decks."),
+ ("What MTG products are worth preordering in late December 2026?",
+  f"As of Dec 25, 2026: look at {nv_nau_set['name']} and the {nv_nau_cmd['name']} (releasing {nice_date(nv_nau_set)}; $49.99 MSRP for regular Commander decks) for Q1 2027 preorders, or in-stock Star Trek Play Boosters and Bundles at or below street price. See our MTG 2027 release schedule for every confirmed 2027 set."),
+ ("Can you still buy Marvel: Doomsdrop or The Zeta Set re-release?",
+  f"As of Dec 25, 2026: Marvel: Doomsdrop is partially available at MagicSecretLair.com ({_doom_cta if _doom_cta else 'check official store'}; our call: Wait; US orders ship Dec 18, 2026 – Mar 18, 2027). The Zeta Set re-release's 24-hour sale window closed Dec 10, 2026, with US orders estimated to ship Aug – Nov 2027."),
+ ("Is there a Spider-Mania holiday Commander deck coming out in December 2026?",
+  "No. As of Dec 25, 2026, Wizards has not announced a Spider-Mania holiday Commander deck, and the leaked Dec 4, 2026 date passed with no release."),
  ("What's a good MTG gift under $50?", _under50),
 ] if x[1]]
 _rf = g_r("secret-lair-chaos-vault-reality-fracture")
@@ -3002,52 +3010,43 @@ g_faq = [((f"What MTG products come out in {g_month_name(m)}?" if m == "2026-11"
           + (f" Star Trek prerelease events run {nv_st['prerelease']} at local game stores, and the set reaches MTG Arena Nov 10, 2026." if m == "2026-11" and nv_st.get("prerelease") else "")
           + " Dates marked unconfirmed can still change.") for m, rs in g_by.items()]
 g_faq = nv_faq[:1] + [q for q in g_faq if q[0].startswith("What MTG products come out in November")] + nv_faq[1:] + [q for q in g_faq if not q[0].startswith("What MTG products come out in November")]
-if G_XMAS_ON:
+if G_DEC_HOLIDAY:
     g_faq = g_xmas_faq + [q for q in g_faq if q[0] != "What MTG products release in December 2026?"]
 g_faq.append(("What is the best MTG gift for the 2026 holidays?",
               ("Our picks, all rated buy: " + "; ".join(f"{short_name(r)} for {r['gift_for'].split(':')[0]}" for r in g_gifts) + ". If you're unsure, a gift card for a local game store avoids guessing.") if g_gifts else "We don't have any items rated buy for this season yet."))
 if nxt_set: g_faq.append(("What is the next MTG set after 2026?", f"{nxt_set['name']}, releasing {nice_date(nxt_set)} ({nxt_set['status']})."))
 g_faq += [
- ("When do MTG Black Friday deals start in 2026?",
-  "Black Friday is Nov 27, 2026, and Cyber Monday is Nov 30, 2026. GamesRadar (updated Nov 2, 2026) says the official Magic deals start on Nov 27, with price cuts often appearing from mid-November, and that discounts usually continue through Cyber Monday. "
-  "Retailer windows, last checked Nov 5, 2026: Target's early Black Friday sale is Thu Nov 5 – Sat Nov 7, 2026, with a daily Deal of the Day from Nov 1 through Dec 24 and new weekend offers afterward. "
-  "Walmart Early Black Friday Deals are Nov 12–15. Walmart Black Friday Deals are Nov 23–29 (online at 12:01 a.m. ET; in stores Nov 12 and Nov 27 at 6 a.m. local; Walmart+ early access on Nov 12 and Nov 23). Walmart's Cyber Monday is Nov 30 – Dec 2. "
-  "Amazon has not announced US Black Friday dates yet. "
-  + f'{plink(g_r("secret-lair-my-arrakis-my-superdrop"))} {"went" if sl_sale_open(g_r("secret-lair-my-arrakis-my-superdrop")) else "goes"} on sale Nov 30, 2026{sl_time(g_r("secret-lair-my-arrakis-my-superdrop"))}{sl_cost(g_r("secret-lair-my-arrakis-my-superdrop"))}, which is Cyber Monday.'),
  ("Should I wait for Black Friday to buy MTG Star Trek?",
-  f"Buy now on a Star Trek Play Booster box or Bundle at or below today's street prices, rather than waiting for Black Friday. On Nov 9, 2026, MTG Compare showed store preorders already under MSRP ($100 for a Play Booster Display against the {fmt({'usd': _play_box_msrp})} pack-math MSRP, and $39.99 for a Bundle against {fmt({'usd': _bundle_msrp})}). See the {_st_sku_link}. The set-level verdict is unchanged: {_st_settled} Skip a Collector Booster box priced above {fmt({'usd': _coll_box_msrp})} and wait for singles. Commander stays: {_cmd_settled}. Don't pay above MSRP, and expect Black Friday discounts."),
- ("Are Secret Lair drops discounted on Black Friday?",
-  f"No. Secret Lair drops are not discounted for Black Friday at MagicSecretLair.com. Set Phasers to Superdrop {'went' if PHASERS_OPEN else 'goes'} on sale Nov 9, 2026: {_ph_settled} For a drop that has already sold out at the official store: {_sold_settled}"),
- ("What MTG products are worth buying on Black Friday?",
-  "Older 2026 Commander decks and beginner or starter products already in stores, where GamesRadar expects about $10 off sticker if previous years hold. A Star Trek Bundle or Play Booster box at or below today's street prices is a Buy now rather than a reason to wait for Black Friday. Skip a Collector Booster box above MSRP, skip sealed product bought to speculate, and do not count on a Secret Lair discount at MagicSecretLair.com."),
- ("Is it better to buy MTG Commander decks on Black Friday?",
-  f"For Commander decks that have been out for a few months, yes, wait for Black Friday. GamesRadar (updated Nov 2, 2026) says those decks have typically been about $10 off sticker, or more when the deck is older. For Star Trek Commander the settled verdict is: {_cmd_settled}. Don't pay above the {fmt({'usd': _cmd_msrp})} or {fmt({'usd': _ce_msrp})} MSRP, and expect discounts. On Nov 9, MTG Compare already showed Klingon Fury at $44.99."),
+  f"Buy now on a Star Trek Play Booster box or Bundle at or below today's street prices, rather than waiting for Black Friday. On Nov 9, 2026, MTG Compare showed store preorders already under MSRP ($100 for a Play Booster Display against the {fmt({'usd': _play_box_msrp})} pack-math MSRP, and $39.99 for a Bundle against {fmt({'usd': _bundle_msrp})}). See the {_st_sku_link}. The set-level verdict is unchanged: {_st_settled} Skip a Collector Booster box priced above {fmt({'usd': _coll_box_msrp})} and wait for singles. Commander stays: {_cmd_settled}. Don't pay above MSRP."),
+ ("What MTG products were worth buying on Black Friday 2026?",
+  "Older 2026 Commander decks and beginner or starter products already in stores, where GamesRadar expected about $10 off sticker if previous years held. A Star Trek Bundle or Play Booster box at or below street price was a Buy now rather than a reason to wait for Black Friday. Skip a Collector Booster box above MSRP, skip sealed product bought to speculate, and do not count on a Secret Lair discount at MagicSecretLair.com."),
 ]
 g_body = (f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> › <a href="{BASE}/guides/">Guides</a> › Fall/Holiday 2026</nav><h1>{E(G_H1)}</h1>'
   f'<p class=about><small><b>About MTG Drops:</b> {E(ABOUT)}</small></p>'
   f'<p><b>Last updated:</b> {tdate()} · {len(g_items)} products from October to December 2026</p>'
   f'<p>Every Magic: The Gathering product on our calendar for October, November and December 2026: sets, Commander decks, Secret Lair drops, bundles and special releases, with release dates, MSRPs and our buy/skip verdict. Secret Lair sales are tracked on the <a href="{BASE}/secret-lair.html">Secret Lair hub</a>, and November\'s biggest release has its own <a href="{BASE}/guides/star-trek-mtg-release-guide.html">Star Trek release guide</a>. Looking further ahead? See the <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>. Deciding what to lock in now? '
-  + (f'Start with <a href="#{G_DEC_ID}">what to buy or preorder in December 2026</a>, then <a href="#gifts">holiday gift picks</a>, then the <a href="#{G_BF_ID}">Black Friday 2026 recap</a>. The <a href="#{G_NOV_ID}">November 2026 buy/preorder table</a> is further down.</p>'
+  + (f'Spending a holiday gift card or planning your next preorder? Start with <a href="#{G_DEC_ID}">what to buy or preorder in late December 2026</a>, then our <a href="#q1-2027-preorders">Q1 2027 preorder bridge (Nauctis, Feb 5)</a>, or check the <a href="#holiday-promo-2026">2026 holiday card answer</a>.</p>'
      if G_LEAD_IS_DEC else
      f'Start with <a href="#{G_NOV_ID}">what to buy or preorder in November 2026</a>, then <a href="#{G_BF_ID}">Black Friday 2026: buy now or wait</a>.</p>')
-  + ((g_hcard_answer + g_still_buy_html) if G_XMAS_ON else "")
+  + ((g_hcard_answer + g_still_buy_html) if G_DEC_HOLIDAY else "")
   + (g_dec_html if G_LEAD_IS_DEC else "")
+  + g_q1_bridge_html
   + g_promo_html
   + g_xmas_html
   + ("" if G_LEAD_IS_DEC else g_nov_html)
   + ("" if G_LEAD_IS_DEC else g_bf_html)
-  + '<h2 id="gifts">Best picks for gifts</h2>' + (f'<p>Only products we already rate as a buy, and who each one suits. '
-     + (f'For the Black Friday timing call we published, see the <a href="#{G_BF_ID}">{g_bf_h2}</a>.</p><ul>'
+  + '<h2 id="gifts">Post-Christmas &amp; gift-card picks</h2>' + (f'<p>Buy-rated fall/holiday 2026 picks already in stores, plus Q1 2027 preorders to put a holiday gift card toward. '
+     + (f'Our archived <a href="#{G_BF_ID}">{g_bf_h2}</a> sits below the monthly archive.</p><ul>'
         if G_BF_PASSED else
         f'For whether to buy one now or wait until Black Friday, see <a href="#{G_BF_ID}">{g_bf_h2}</a>.</p><ul>')
      + "".join(f'<li><a href="{BASE}/p/{r["slug"]}.html">{E(short_name(r))}</a> ({nice_date(r)}): for {E(r["gift_for"])}.</li>' for r in g_gifts) + "</ul>"
-     + (f'<h3 id="gifts-by-budget">Gifts by budget (December 2026)</h3><p>These are the same published calls, sorted by price. MSRP is Wizards\' price. Street prices are dated checks, not a live feed. For what arrives before Dec 25, see <a href="#{G_XMAS_ID}">Will it arrive by Christmas?</a> Buttons are affiliate links; check the delivery date at checkout.</p>' + _gb_html + g_missed_html if G_XMAS_ON and _gb_html else "")
+     + (f'<h3 id="gifts-by-budget">Gift-card picks by budget (late December 2026)</h3><p>Published verdicts and Q1 2027 preorder options sorted by price. MSRP is Wizards\' price. Street prices are dated checks, not a live feed. Buttons are affiliate links.</p>' + _gb_html + g_missed_html if G_DEC_HOLIDAY and _gb_html else "")
      if g_gifts else "<p>No buy-rated products this season yet.</p>")
-  + (g_bf_html if G_LEAD_IS_DEC else "")
-  + (g_nov_html if G_LEAD_IS_DEC else "")
   + "".join(f"<h2>{g_month_name(m)}</h2>"
   + (f'<p>The {plink(_spm)} is listed here for Dec 4, 2026 as an <b>unconfirmed leak</b>, not an official Wizards announcement. See that page for what press reports of the leak say, and what still has no official source.</p>' if m == "2026-12" and _spm.get("status") != "confirmed" else "")
   + ("".join(guide_item(r) for r in rs) if rs else "<p>Nothing scheduled yet.</p>") for m, rs in g_by.items())
+  + (g_bf_html if G_LEAD_IS_DEC else "")
+  + (g_nov_html if G_LEAD_IS_DEC else "")
   + ("<h2>Announced, no date yet</h2><p>Announced but not yet scheduled, so these may or may not land before the end of 2026.</p>" + "".join(guide_item(r) for r in g_tba) if g_tba else "")
   + f'<p class=disc><small>{DISCLOSURE_HTML}</small></p>'
   + "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{a}</p>" for q, a in g_faq)
@@ -3124,7 +3123,7 @@ if G_LEAD_IS_DEC:
     if G_BF_PASSED:
         if "Black Friday 2026 recap" not in _g_html:
             raise SystemExit("fall guide is missing the Black Friday recap heading")
-        if _g_html.find('<h2 id="gifts">Best picks for gifts</h2>') > _g_html.find(f'<h2 id="{G_BF_ID}">'):
+        if _g_html.find('<h2 id="gifts">') > _g_html.find(f'<h2 id="{G_BF_ID}">'):
             raise SystemExit("Black Friday recap should sit below the gift picks")
 else:
     if "What MTG to buy or preorder in November 2026" not in _g_first_h2:
@@ -3517,7 +3516,7 @@ for _slug in ("nauctis-the-sunken-realm", "nauctis-commander"):
     if NAU_SLUG not in _phtml: raise SystemExit("/p/" + _slug + ".html is missing the Nauctis guide link")
     if "Price: TBA" in _phtml or "Cards unrevealed" in _phtml: raise SystemExit("/p/" + _slug + ".html still says TBA/unrevealed")
 GUIDES = [(G_SLUG, G_H1, (
-            "Every Magic product from October to December 2026, grouped by month, with prices, buy/skip verdicts, a December 2026 buy/preorder table, " + ("an MTG holiday card & promo 2026 answer, what you can still buy before Christmas, a Will it arrive by Christmas? ship-window table, gifts by budget, " if G_XMAS_ON else "") + "a dated Star Trek preorder price table, a Black Friday 2026 recap with dated retailer early-sale windows, holiday gift picks and the November 2026 week-by-week table."
+            "Every Magic product from October to December 2026, grouped by month, with prices, buy/skip verdicts, a December 2026 buy/preorder table, " + ("a Late Dec 2026 to Q1 2027 preorder bridge (Nauctis, Feb 5), an MTG holiday card & promo 2026 answer, post-Christmas gift-card picks by budget, " if G_DEC_HOLIDAY else "") + "a dated Star Trek preorder price table, a Black Friday 2026 recap and the November 2026 week-by-week table."
             if G_LEAD_IS_DEC else
             "Every Magic product from October to December 2026, grouped by month, with prices, buy/skip verdicts, a dated Star Trek preorder price table, Black Friday buy-now-or-wait calls with dated retailer early-sale windows, holiday gift picks and a week-by-week table of what to buy or preorder in November 2026.")),
           (ST_SLUG, ST_H1, "Everything in the Nov 13, 2026 Star Trek set: every product and MSRP, the four Commander decks, key dates, signed cards and what to buy."),
@@ -3714,7 +3713,7 @@ The page links to TCGplayer and sometimes Amazon. Those are affiliate links. See
 - {SITE_URL}/calendar.ics — iCalendar feed of dated releases (all-day events). The event URL is the product page. When a placeholder is included, its event URL is the home page.
 - {SITE_URL}/feed.xml — RSS of every product that has a page, upcoming and delayed first, then already released. Each item links to the product page and uses the note as the description.
 - {SITE_URL}/llms.txt — curated text overview. The Releases section lists every product that has a page, in that same order. Each line has the date, type, and status, and notes when an item is delayed. The Main pages section links the calendar, guides, newsletter, and feeds.
-- {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#{"december-2026" if G_LEAD_IS_DEC else "november-2026"} — the lead buy/preorder table on the fall/holiday guide ({"December 2026, covering Zeta (Dec 9), Doomsdrop (Dec 16), and already-published Star Trek and Nauctis calls" if G_LEAD_IS_DEC else "November 2026 only"}), with a dated Star Trek preorder price table (#star-trek-preorder-prices).{(" Through Dec 25, 2026 the same guide has a Will it arrive by Christmas? table (#" + G_XMAS_ID + ") with Wizards Secret Lair US ship windows and statuses (checked Dec 17, 2026), an MTG holiday card & promo 2026 answer (#holiday-promo-2026; checked Dec 17, 2026: Wizards' Dec 14 holiday promo card is Feldon's Candy Cane, shared with stores, employees, partners and friends of Wizards; no holiday bundle or gift box; the promo players can get is the Love Your Local Game Store Sol Ring from Dec 11), what you can still buy before Christmas (#buy-before-christmas), and gifts by budget (#gifts-by-budget) using published verdicts only.") if G_XMAS_ON else ""} It is not a general weekly feed. The November 2026 week-by-week table remains at {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#november-2026. The {"Black Friday 2026 recap" if G_BF_PASSED else "Black Friday buy-now-or-wait section"} is {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#black-friday-2026. That section includes dated retailer early-sale windows (Target Thu Nov 5 – Sat Nov 7, Walmart Nov 12–15 and Nov 23–29, and a line that Amazon has not announced US Black Friday dates yet; last checked Nov 5, 2026). It does not change the published buy/wait/skip calls. Other months on that guide are listed under their own headings. The 2027 schedule is {SITE_URL}/guides/mtg-2027-release-schedule.html.
+- {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#{"december-2026" if G_LEAD_IS_DEC else "november-2026"} — the lead buy/preorder table on the fall/holiday guide ({"December 2026, covering Zeta (Dec 9), Doomsdrop (Dec 16), and already-published Star Trek and Nauctis calls" if G_LEAD_IS_DEC else "November 2026 only"}), with a dated Star Trek preorder price table (#star-trek-preorder-prices).{(" The same guide has a Late Dec 2026 to Q1 2027 preorder picks bridge (#q1-2027-preorders, linking Nauctis Feb 5, 2027 and the 2027 release schedule), an MTG holiday card & promo 2026 answer (#holiday-promo-2026; checked Dec 25, 2026: Wizards' Dec 14 holiday promo card is Feldon's Candy Cane, shared with stores, employees, partners and friends of Wizards; no holiday bundle or gift box; the promo players can get is the Love Your Local Game Store Sol Ring from Dec 11), post-Christmas picks (#after-christmas-picks), and gift-card picks by budget (#gifts-by-budget).") if G_DEC_HOLIDAY else ""} It is not a general weekly feed. The November 2026 week-by-week table remains at {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#november-2026. The {"Black Friday 2026 recap" if G_BF_PASSED else "Black Friday buy-now-or-wait section"} is {SITE_URL}/guides/mtg-releases-fall-holiday-2026.html#black-friday-2026. That section includes dated retailer early-sale windows (Target Thu Nov 5 – Sat Nov 7, Walmart Nov 12–15 and Nov 23–29, and a line that Amazon has not announced US Black Friday dates yet; last checked Nov 5, 2026). It does not change the published buy/wait/skip calls. Other months on that guide are listed under their own headings. The 2027 schedule is {SITE_URL}/guides/mtg-2027-release-schedule.html.
 - {SITE_URL}/newsletter.html — describes the free Monday email "What's Dropping" (US Central time). The signup form posts to Buttondown. There is no newsletter API.
 
 ## Asking a question

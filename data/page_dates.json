@@ -1,15 +1,15 @@
 {
  "guides/index.html": {
-  "date": "2026-12-17",
-  "hash": "e0cd945b1f9902cb"
+  "date": "2026-12-25",
+  "hash": "595f26617649194f"
  },
  "guides/mtg-2027-release-schedule.html": {
   "date": "2026-12-18",
   "hash": "98658f169b05c0a2"
  },
  "guides/mtg-releases-fall-holiday-2026.html": {
-  "date": "2026-12-23",
-  "hash": "35fad67420daeeb6"
+  "date": "2026-12-25",
+  "hash": "f11bd908d3ee8ff8"
  },
  "guides/nauctis-the-sunken-realm-release-guide.html": {
   "date": "2026-12-23",
@@ -20,8 +20,8 @@
   "hash": "0104a24492c63a39"
  },
  "index.html": {
-  "date": "2026-12-24",
-  "hash": "47d269cbd1f0f1c6"
+  "date": "2026-12-25",
+  "hash": "40c7f03723af9369"
  },
  "newsletter.html": {
   "date": "2026-10-23",
@@ -84,8 +84,8 @@
   "hash": "8d348a955495fb75"
  },
  "p/secret-lair-marvel-doomsdrop.html": {
-  "date": "2026-12-21",
-  "hash": "d3582e236d6f195a"
+  "date": "2026-12-25",
+  "hash": "b344ca1f9e9d1d96"
  },
  "p/secret-lair-most-powerful-superdrop.html": {
   "date": "2026-11-23",
@@ -144,8 +144,8 @@
   "hash": "881dd818e379fdc7"
  },
  "secret-lair.html": {
-  "date": "2026-12-21",
-  "hash": "2b71af2b2f376ad6"
+  "date": "2026-12-25",
+  "hash": "28b163cfb6d4055d"
  },
  "sponsor.html": {
   "date": "2026-11-19",
