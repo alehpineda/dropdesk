@@ -1454,7 +1454,7 @@ ZETA_SHIP_UPDATED = "Dec 9, 2026"  # Wizards shipping-status page "Last updated 
 ZETA_THEGAMER = "https://www.thegamer.com/mtg-zeta-set-card-prices-rising/"
 ZETA_CARDBOARD = "https://www.thecardboardchronicles.com/post/revisiting-the-zeta-set-relaunch"
 ZETA_XPOST = "https://x.com/MTGSecretLair/status/2130714598919573806"  # @MTGSecretLair, Dec 9, 2026 17:22 UTC (11:22 AM CT): "available now"
-SPM_CHECKED = "Dec 19, 2026"
+SPM_CHECKED = "Dec 26, 2026"
 
 def zeta_expand(r):
     ann, upd, pau = phasers_link(ZETA_ANN, "Sep 1, 2026 announcement"), phasers_link(ZETA_UPDATE, "Oct 1, 2026 update"), phasers_link(ZETA_PAUPER, "On The Zeta Set in Pauper")
@@ -1588,82 +1588,80 @@ def corn_maze_expand(r, base_faq):
 
 def spider_mania_expand(r):
     poly, gamer, wiki = phasers_link(SPM_POLYGON, "Polygon (Sep 25, 2026)"), phasers_link(SPM_GAMER, "TheGamer (Sep 28, 2026)"), phasers_link(SPM_WIKI, "mtg.wiki")
+    darkhold = next((x for x in data if x["slug"] == "marvel-darkhold-destiny-commander"), None)
+    nauctis = next((x for x in data if x["slug"] == "nauctis-commander"), None)
+    kit = next((x for x in data if x["slug"] == "countdown-kit-marvels-history-of-heroes"), None)
+    darkhold_link = plink(darkhold, "Marvel: Darkhold Destiny Commander Decks") if darkhold else "Marvel: Darkhold Destiny Commander Decks"
+    nauctis_link = plink(nauctis, "Nauctis Commander Decks") if nauctis else "Nauctis Commander Decks"
+    sched_link = f'<a href="{BASE}/guides/mtg-2027-release-schedule.html">2027 MTG Release Schedule</a>'
     lead = (
-        f"<p><b>When does the Spider-Man Commander deck come out?</b> Wizards of the Coast has not announced a Spider-Man Commander deck (Spider-Mania) or a Spider-Man holiday Commander deck, so there is no release date. A leaked Dec 4, 2026 date passed with no release, no new date has been announced, and nothing is up for preorder (checked {SPM_CHECKED}). If Wizards announces it, our calendar and newsletter will carry the date.</p>"
-        f"<p><b>Details (checked {SPM_CHECKED}):</b> Wizards of the Coast has not officially announced a Spider-Mania Commander deck. "
-        f"A leak, first posted by @MTGOSalseo on X and reported by {poly} and {gamer}, gave a date of Dec 4, 2026. That leaked date passed with no official announcement or release. "
-        f"As of {SPM_CHECKED}, {wiki}'s upcoming-events list no longer includes Spider-Mania or the Dec 4 date; it previously read “December 4 (likely cancelled)” (as of Dec 2, 2026). "
-        f"Treat every detail below as unconfirmed until Wizards publishes it.</p>")
+        f"<p><b>Quick answer — When does the Spider-Man Commander deck come out? (checked {SPM_CHECKED}):</b> Wizards of the Coast has still not announced a Spider-Man Commander deck (the rumored Spider-Mania / Spidermania precon) or a release date. "
+        f"Both Christmas and the leaked Dec 4, 2026 date have passed with no official announcement, no release, and no legitimate preorders. "
+        f"{wiki}'s upcoming-events list no longer includes it (re-checked {SPM_CHECKED}). If Wizards announces a 2027 date later, our release calendar and newsletter will add it immediately.</p>"
+        f"<p><b>Leak context (checked {SPM_CHECKED}):</b> A leaked December 2026 holiday release date (Dec 4, 2026) and product details were first posted by @MTGOSalseo on X and reported by {poly} and {gamer}. "
+        f"That leaked date passed with no official reveal or shipment. Treat every detail below as unconfirmed until Wizards publishes it.</p>")
     mid = (
-        "<h2>Is Spider-Mania cancelled?</h2>"
-        f"<p>The leaked Dec 4, 2026 date passed with no official announcement or release. As of {SPM_CHECKED}, {wiki}'s upcoming-events list no longer includes the product or that date. It previously listed “December 4 (likely cancelled): Marvel Super Heroes Holiday Release: the Spider-Mania Commander deck” (Dec 2, 2026). That was a community listing, not a Wizards statement. Wizards has not announced the product, a new date, or a cancellation, and we are not guessing at a new date.</p>"
-        "<h2>Is Spider-Mania real? What Wizards has (and hasn't) confirmed</h2>"
+        "<h2>Did the Spider-Man holiday Commander deck release in December 2026?</h2>"
+        f"<p>No. Christmas and the leaked Dec 4, 2026 date have both passed, and December 2026 is closing out with no Wizards reveal, no retail shipment, and no MSRP (checked {SPM_CHECKED}). "
+        f"If Wizards announces a Spider-Man Commander deck for 2027, our calendar ({ics_link('calendar.ics')}) and newsletter will carry it as soon as it is official.</p>"
+        "<h2>Is Spider-Mania real or cancelled? What's confirmed vs. leaked</h2>"
+        f"<p>Wizards has neither announced nor officially cancelled the Spider-Mania precon. As of {SPM_CHECKED}, {wiki}'s upcoming-events list no longer includes the product or the Dec 4 date; it previously listed “December 4 (likely cancelled): Marvel Super Heroes Holiday Release: the Spider-Mania Commander deck” (Dec 2, 2026), which was a community listing rather than a Wizards statement.</p>"
         "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
-        f"<tr><td>Official announcement of a Spider-Mania Commander deck</td><td>None found</td><td>No official announcement as of {SPM_CHECKED}</td></tr>"
-        f"<tr><td>Product name “Spider-Mania”</td><td>Leak / rumor</td><td>@MTGOSalseo on X, reported by {poly} and {gamer}</td></tr>"
-        f"<tr><td>Release date Dec 4, 2026</td><td>Leaked date passed with no release</td><td>{wiki} no longer lists it (checked {SPM_CHECKED}); previously “December 4 (likely cancelled)” (Dec 2, 2026)</td></tr>"
-        f"<tr><td>Commanders, colors, card counts, Collector’s Edition</td><td>Leak / rumor</td><td>Same press reports of the leak</td></tr>"
-        f"<tr><td>MSRP</td><td>Not in the leak; not announced</td><td>{gamer}: no price is listed in the leak</td></tr>"
+        f"<tr><td>Official announcement of a Spider-Man / Spider-Mania Commander deck</td><td>None found</td><td>No official Wizards announcement as of {SPM_CHECKED}</td></tr>"
+        f"<tr><td>Product name “Spider-Mania”</td><td>Unconfirmed leak</td><td>@MTGOSalseo on X, reported by {poly} and {gamer}</td></tr>"
+        f"<tr><td>Leaked Dec 4, 2026 date</td><td>Passed with no release</td><td>Removed from {wiki} (re-checked {SPM_CHECKED}); previously “likely cancelled” (Dec 2, 2026)</td></tr>"
+        f"<tr><td>Commanders, colors, card counts, Collector’s Edition</td><td>Unconfirmed leak</td><td>Same press reports of the September 2026 leak</td></tr>"
+        f"<tr><td>MSRP &amp; decklist</td><td>None published</td><td>{gamer}: no price or full decklist appears in the leak</td></tr>"
         "<tr><td>Preorder or retailer ship date</td><td>None published</td><td>—</td></tr>"
         "</table>"
-        "<h2>Leaked contents and commanders</h2>"
-        f"<p>The following details are from the leak reported by {poly} and {gamer}. They are not official.</p>"
+        "<h2>Leaked contents, commanders &amp; unconfirmed price context</h2>"
+        f"<p><b>Unconfirmed leak:</b> The details below come only from the September 2026 leak reported by {poly} and {gamer}. Wizards has not confirmed any of them.</p>"
         "<ul>"
         "<li><b>Name:</b> Spider-Mania (leak)</li>"
         f"<li><b>Colors:</b> Jeskai (white, blue, and red), per {poly}</li>"
         f"<li><b>Face commander:</b> Spider-Man / Peter Parker (leak; {poly}, {gamer})</li>"
         f"<li><b>Backup commanders:</b> Miles Morales and Spider-Gwen / Gwen Stacy (leak; same)</li>"
-        "<li><b>Cards with new art:</b> 50, of which 30 are new cards and 20 are reprints from Marvel’s Spider-Man and Marvel Super Heroes (leak; same)</li>"
+        "<li><b>Cards with new art:</b> 50 — 30 new cards and 20 reprints from Marvel’s Spider-Man and Marvel Super Heroes (leak; same)</li>"
+        f"<li><b>Collector’s Edition:</b> {poly} reported a surge-foil Collector’s Edition in the leak (also unconfirmed)</li>"
         "</ul>"
-        "<h2>Leaked price: regular vs collector edition</h2>"
-        f"<p>No price appears in the leak itself, per {gamer}. Until Wizards lists an MSRP, the price table on this page stays TBA.</p>"
-        f"<p>{gamer} noted that Universes Beyond precons typically have an MSRP of about $74.99 for the regular deck and $159.99 for the Collector’s Edition. "
-        "That is a comparison to other products, not a leaked or official Spider-Mania price.</p>"
-        f"<p>{poly} reported that the leak also describes a Collector’s Edition in which all cards use the surge foil treatment. That edition is also unconfirmed.</p>")
-    darkhold = next((x for x in data if x["slug"] == "marvel-darkhold-destiny-commander"), None)
-    kit = next((x for x in data if x["slug"] == "countdown-kit-marvels-history-of-heroes"), None)
+        f"<p><b>Price context:</b> No price appears in the leak itself, per {gamer}, so the price table on this page stays TBA. "
+        f"{gamer} compared it to other Universes Beyond precons (typically $74.99 regular / $159.99 Collector’s Edition) — that is a comparison to other products, not an official or leaked Spider-Mania MSRP.</p>")
     rel_bits = []
-    if darkhold: rel_bits.append(f'{plink(darkhold)} (2027)')
+    if darkhold: rel_bits.append(f'{plink(darkhold)} (Apr 9, 2027)')
+    if nauctis: rel_bits.append(f'{plink(nauctis)} (Feb 5, 2027)')
     if kit: rel_bits.append(plink(kit))
-    rel_bits.append(f'<a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">every MTG product releasing this fall/holiday 2026</a>')
+    rel_bits.append(sched_link)
+    rel_bits.append(f'<a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">fall/holiday 2026 MTG release guide</a>')
     deepen = (
-        "<h2>Can you preorder Spider-Mania?</h2>"
-        f"<p>No. Wizards has not announced the product, so there is no official listing to preorder (checked {SPM_CHECKED}). Be careful with any “preorder” listing that shows up before Wizards announces the deck: there is no official price, date or product page to match it against. "
-        f"For a status alert, subscribe to our release calendar ({ics_link('calendar.ics')}) or join the newsletter below; we add the date when Wizards posts it.</p>"
-        "<h2>Will it arrive by Christmas?</h2>"
-        "<p>No — Wizards has not announced a Spider-Man Commander deck, so there is nothing to buy or ship for Christmas 2026.</p>"
-        "<h2>What Marvel MTG to buy instead</h2>"
+        "<h2>Buy or skip? Can you preorder Spider-Mania? (Verdict: Wait)</h2>"
+        f"<p><b>Verdict: Wait.</b> Wizards has not announced the product, so there is no official SKU, MSRP, or preorder listing as of {SPM_CHECKED}. "
+        "Avoid third-party “preorder” listings posted before an official Wizards product page exists — there is no confirmed price, decklist, or release date to match them against. "
+        f"For a status alert if Wizards announces it later, subscribe to our release calendar ({ics_link('calendar.ics')}) or join the newsletter below.</p>"
+        "<h2>What Commander decks to buy instead (Late Dec 2026 &amp; Q1 2027)</h2>"
         "<ul>"
-        + (f'<li>{plink(darkhold, "Marvel: Darkhold Destiny Commander Decks")} — 4 confirmed Marvel precons releasing Apr 9, 2027 ($74.99 MSRP each per Wizards).</li>' if darkhold else "")
-        + f'<li><a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html#gifts-by-budget">Fall / Holiday 2026 MTG gifts by budget</a> — confirmed 2026 releases and local game store picks.</li>'
-        + f'<li><a href="{BASE}/secret-lair.html#ship-dates">Secret Lair hub &amp; ship dates</a> — live Doomsdrop status and official Wizards US ship windows.</li>'
+        + (f'<li>{darkhold_link} (Apr 9, 2027) — 4 confirmed Marvel Commander precons (Strange Academy, Gods of Asgard, Midnight Sons, Lords of Hel) at $74.99 MSRP each per Wizards.</li>' if darkhold else "")
+        + (f'<li>{nauctis_link} (Feb 5, 2027) — the next confirmed Commander precon wave (4 decks at $49.99 MSRP each, releasing in ~6 weeks, with live Amazon and TCGplayer preorder checks).</li>' if nauctis else "")
+        + f'<li>{sched_link} — every confirmed 2027 MTG set and Commander deck with release dates and MSRPs.</li>'
+        + f'<li><a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html#gifts-by-budget">Late-December 2026 gift-card picks by budget</a> — confirmed 2026 releases and Q1 2027 preorder picks to spend holiday gift cards on.</li>'
+        + f'<li><a href="{BASE}/secret-lair.html#ship-dates">Secret Lair hub &amp; ship dates</a> — post-Dec 16 Doomsdrop stock status (Bound by Fate remained available while other drops and bundles sold out at our last store check) and official Wizards US ship windows.</li>'
         + "</ul>"
         "<p>Related: " + ", ".join(rel_bits) + ".</p>")
-    darkhold_link = plink(darkhold, "Marvel: Darkhold Destiny Commander Decks") if darkhold else "Marvel: Darkhold Destiny Commander Decks"
     faqs = [
-        ("When does the Spider-Man Commander deck come out?",
-         f"Wizards of the Coast has not announced a Spider-Man (Spider-Mania) Commander deck or a release date (checked {SPM_CHECKED}). The leaked Dec 4, 2026 date passed with no release, and {wiki} no longer lists it."),
-        ("Is the Spider-Man holiday Commander deck coming out in December 2026?",
-         f"No. There is no official December 2026 Spider-Man holiday Commander deck — the leaked Dec 4 date passed with no announcement or release, and {wiki} no longer lists it (checked {SPM_CHECKED})."),
-        ("Is the Spider-Mania Commander deck cancelled?",
-         f"The leaked Dec 4, 2026 date passed with no release, and {wiki} no longer lists the product (checked {SPM_CHECKED}); it previously marked Dec 4 as “likely cancelled” (Dec 2, 2026). Wizards has not said anything either way, so treat it as unconfirmed."),
-        ("Is there a Spider-Man Commander deck coming out in 2027?",
-         f"Wizards has not announced a Spider-Man Commander deck for 2027 (checked {SPM_CHECKED}). The confirmed 2027 Marvel precons are the four {darkhold_link}, releasing Apr 9, 2027."),
-        ("Can I preorder Spider-Mania?",
-         f"No. Wizards has not announced the product, so there is no official preorder (checked {SPM_CHECKED}). Treat any “preorder” listing posted before an official announcement with caution."),
-        ("Is the Spider-Mania Commander deck real?",
-         f"It is unconfirmed. Wizards has not announced it. A leak first posted by @MTGOSalseo on X, and reported by {poly} and {gamer}, describes the deck, and the leaked Dec 4, 2026 date passed with no release (checked {SPM_CHECKED})."),
-        ("How much will Spider-Mania cost?",
-         f"Wizards has not listed an MSRP, and {gamer} says no price appears in the leak. TheGamer noted that Universes Beyond precons typically cost about $74.99 regular / $159.99 Collector’s Edition; that is not a Spider-Mania price. This page keeps the price as TBA."),
-        ("Who are the Spider-Mania commanders?",
-         f"Only according to the leak: Peter Parker / Spider-Man as the face commander, with Miles Morales and Spider-Gwen / Gwen Stacy as backups, in Jeskai (white, blue, and red). Sources: {poly}, {gamer}. Not confirmed by Wizards."),
-        ("Is there a collector / foil edition?",
-         f"The leak, as reported by {poly}, describes a Collector’s Edition in which all cards are surge foil. Wizards has not confirmed it."),
-        (f"Should I buy {short_name(r)}?", E(r["note"])),
+        ("When does the Spider-Man Commander deck (Spider-Mania) come out?",
+         f"There is no release date. Wizards of the Coast has not announced a Spider-Man / Spider-Mania Commander deck as of {SPM_CHECKED}; both the leaked Dec 4, 2026 date and Christmas passed with no release, and {wiki} no longer lists it."),
+        ("Is the Spider-Mania precon cancelled?",
+         f"Wizards has neither announced nor officially cancelled it. The leaked Dec 4, 2026 date passed without a release, and {wiki} removed the listing (re-checked {SPM_CHECKED}) after previously tagging it “likely cancelled” (Dec 2, 2026)."),
+        ("Can you preorder the Spider-Man Commander deck right now?",
+         f"No. There is no official Wizards listing, SKU, or MSRP as of {SPM_CHECKED}. Avoid unverified third-party preorder listings until Wizards publishes an official product page."),
+        ("What is the Spider-Mania Commander decklist and price?",
+         f"Neither exists officially. The September 2026 leak reported by {poly} and {gamer} did not include a full decklist or MSRP; {gamer} only cited $74.99 regular / $159.99 Collector’s Edition as typical Universes Beyond precon comparisons."),
+        ("What confirmed Marvel MTG Commander decks are coming next?",
+         f"Four confirmed {darkhold_link} (Strange Academy, Gods of Asgard, Midnight Sons, and Lords of Hel) release Apr 9, 2027 at $74.99 MSRP each per Wizards."),
+        ("What is the next MTG Commander precon release if I'm spending holiday gift cards?",
+         f"{nauctis_link} (4 decks at $49.99 MSRP each) release Feb 5, 2027, with preorders already listed at major retailers. See our {nauctis_link} page and the full {sched_link}."),
         ("Is Commander also called EDH?", "Yes. Commander is also called EDH."),
     ]
     return lead, mid, deepen, faqs
-
 
 DOOMSDROP_SLUG = "secret-lair-marvel-doomsdrop"
 DOOMSDROP_X = "https://x.com/MTGSecretLair/status/2127809953536548925"
