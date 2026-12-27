@@ -1787,7 +1787,32 @@ KAMIGAWA_ANN = "https://magic.wizards.com/en/news/announcements/everything-annou
 KAMIGAWA_PROD = "https://magic.wizards.com/en/products/kamigawa-titanbreach"
 KAMIGAWA_WPN = "https://wpn.wizards.com/en/products"
 KAMIGAWA_POP = "https://www.thepopverse.com/gaming-magic-the-gathering-2027-sets-commander-decks-magiccon-amsterdam"
-KAMIGAWA_CHECKED = "Dec 22, 2026"
+KAMIGAWA_CHECKED = "Dec 27, 2026"  # Wizards product page, 2027 announcement, news + announcements archive, WPN products/news re-checked Dec 27, 2026 ~11:48 AM CT: no new Titanbreach facts
+
+def kamigawa_2027_glance():
+    # Same releases.json rows and ordering as the "2027 at a glance" table on /guides/mtg-2027-release-schedule.html,
+    # limited to sets (Main Set / Universes Beyond) plus announced-for-2027 TBA rows; Commander decks stay on the guide.
+    # Placeholder rows (noindex pages) stay plain text, as on the guide.
+    rows = [x for x in data if dated(x) and x["release_date"][:4] == "2027" and x["type"] in ("Main Set", "Universes Beyond")]
+    rows += [x for x in data if not dated(x) and x.get("announced_year") == 2027]
+    def cell(x):
+        name = E(x["name"]) if x.get("placeholder") else f'<a href="{BASE}/p/{x["slug"]}.html">{E(x["name"])}</a>'
+        return f"<b>{name} (this page)</b>" if x["slug"] == KAMIGAWA_SLUG else name
+    trs = "".join(
+        (f'<tr style="background:#2a2410">' if x["slug"] == KAMIGAWA_SLUG else "<tr>")
+        + f"<td>{nice_date(x)}</td><td>{cell(x)}</td><td>{E(x['type'])}{'' if x['status'] == 'confirmed' else ' (' + E(x['status']) + ')'}</td></tr>"
+        for x in rows)
+    nau = f'<a href="{BASE}/p/nauctis-the-sunken-realm.html">Nauctis: The Sunken Realm</a>'
+    nac = f'<a href="{BASE}/p/nauctis-commander.html">Nauctis Commander Decks (4)</a>'
+    guide = f'<a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>'
+    return (
+        "<h2>All MTG sets coming out in 2027 (at a glance)</h2>"
+        "<table><tr><th>Release date</th><th>Set</th><th>Type</th></tr>" + trs + "</table>"
+        f"<p>Full schedule with Commander decks, prereleases and MSRPs &rarr; {guide}.</p>"
+        f"<p><b>What can I preorder now?</b> Wizards listed preorders for {nau} (Feb 5, 2027) and the {nac} on Nov 13, 2026, "
+        f"and Wizards&#x27; Nauctis collecting article still says the set is available for preorder now (checked {KAMIGAWA_CHECKED}); "
+        "use the preorder buttons on those two pages. Kamigawa: Titanbreach itself has no official SKUs or MSRP yet.</p>"
+        f"<p><b>Next MTG set:</b> The next main set is {nau} (prerelease Jan 29 &ndash; Feb 4, release Feb 5, 2027).</p>")
 
 def kamigawa_titanbreach_expand(r):
     ann = phasers_link(KAMIGAWA_ANN, "Wizards 2027 announcement")
@@ -1799,7 +1824,7 @@ def kamigawa_titanbreach_expand(r):
         f'<li><b>Release date:</b> Jun 4, 2027 (confirmed by Wizards of the Coast). Prerelease window: <b>TBA on WPN</b> (checked {KAMIGAWA_CHECKED}).</li>'
         f'<li><b>Premise:</b> Standard-legal <b>Kamigawa &times; Ikoria</b> crossover main set (sometimes searched as <i>&ldquo;Kamigawa: Titan Breach&rdquo;</i>) pitting Kamigawa&#x27;s mechs against Ikoria&#x27;s behemoths in Towashi, launching alongside <a href="{BASE}/p/{KAMIGAWA_CMD_SLUG}.html">4 Commander decks</a>.</li>'
         f'<li><b>Where it fits in 2027:</b> 3rd main MTG set of 2027 &mdash; after <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> (Feb 5, 2027, next main set) and <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> (Apr 9, 2027). See the full <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a> for every 2027 set and preorder tracker.</li>'
-        f'</ul></div>')
+        f'</ul></div>') + kamigawa_2027_glance()
     mid = (
         f"<h2>Kamigawa: Titanbreach spoilers, card list &amp; preorder status (as of {KAMIGAWA_CHECKED})</h2>"
         "<table><tr><th>Detail</th><th>Status</th><th>Source</th></tr>"
@@ -1826,6 +1851,14 @@ def kamigawa_titanbreach_expand(r):
          f'Yes. Wizards confirmed four Commander decks releasing alongside the main set on June 4, 2027; deck names, commanders, and decklists are TBA on our <a href="{BASE}/p/{KAMIGAWA_CMD_SLUG}.html">Kamigawa: Titanbreach Commander Decks (4)</a> page.'),
         ("What is the next MTG set before Kamigawa: Titanbreach?",
          f'<a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> launches Feb 5, 2027 (prerelease Jan 29), followed by <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> on Apr 9, 2027; see the full <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.'),
+        ("What MTG sets are coming out in 2027?",
+         f'Our calendar lists six 2027 MTG releases: <a href="{BASE}/p/nauctis-the-sunken-realm.html">Nauctis: The Sunken Realm</a> (Feb 5), <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> (Apr 9), <a href="{BASE}/p/{KAMIGAWA_SLUG}.html">Kamigawa: Titanbreach</a> (Jun 4), an unannounced Universes Beyond set (Aug 6, unconfirmed), Zhalfir (Oct 1) and a second unannounced Universes Beyond set (Nov 19, unconfirmed), plus <a href="{BASE}/p/star-wars.html">Star Wars</a>, announced for 2027 with no release date yet; see the full <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.'),
+        ("What are the upcoming MTG sets?",
+         f'The next three MTG sets are <a href="{BASE}/p/nauctis-the-sunken-realm.html">Nauctis: The Sunken Realm</a> (Feb 5, 2027), <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> (Apr 9, 2027) and <a href="{BASE}/p/{KAMIGAWA_SLUG}.html">Kamigawa: Titanbreach</a> (Jun 4, 2027), followed later in 2027 by Zhalfir (Oct 1) and two unannounced Universes Beyond slots.'),
+        ("What is the next MTG set to release?",
+         f'<a href="{BASE}/p/nauctis-the-sunken-realm.html">Nauctis: The Sunken Realm</a> is the next MTG set, releasing Feb 5, 2027, with prerelease events at local game stores Jan 29 &ndash; Feb 4, 2027 (WPN).'),
+        ("Which 2027 MTG sets can I preorder now?",
+         f'<a href="{BASE}/p/nauctis-the-sunken-realm.html">Nauctis: The Sunken Realm</a> and the <a href="{BASE}/p/nauctis-commander.html">Nauctis Commander Decks</a> (Feb 5, 2027): Wizards listed preorders on Nov 13, 2026, and its Nauctis collecting article says the set is available for preorder now (checked {KAMIGAWA_CHECKED}). Our 2027 schedule also lists preorders open for <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> and its Commander decks (Apr 9, 2027). Kamigawa: Titanbreach has no official SKUs or MSRP yet, so our call there is Wait.'),
     ]
     return lead, mid, deepen, faqs
 
