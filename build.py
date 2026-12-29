@@ -1723,7 +1723,8 @@ def doomsdrop_expand(r):
         "</ul>")
     deepen = (
         "<h2>Will Doomsdrop arrive by Christmas?</h2>"
-        f"<p>Wizards' {shp} lists expected US shipping for Doomsdrop as Dec 18, 2026 – Mar 18, 2027 (US store release Dec 17, 2026), with US status Shipping; EU/UK orders are expected to ship Jan 20 – Apr 20, 2027. A ship window is when orders ship, not a delivery date, and it runs into March, so Christmas arrival is not confirmed. Do not count on it as a Christmas gift. Ship windows for every drop are on the {hub_ship}.</p>")
+        f"<p>Wizards' {shp} lists expected US shipping for Doomsdrop as Dec 18, 2026 – Mar 18, 2027 (US store release Dec 17, 2026), with US status Shipping; EU/UK orders are expected to ship Jan 20 – Apr 20, 2027. A ship window is when orders ship, not a delivery date, and it runs into March, so Christmas arrival is not confirmed. Do not count on it as a Christmas gift. Ship windows for every drop are on the {hub_ship}.</p>"
+        + (lambda dk: f"<h2>What's the next Marvel Magic product?</h2><p>The next announced Marvel release is {plink(dk)}, out {nice_date(dk)} per Wizards, with its four Commander decks the same day.</p>")(next(x for x in data if x["slug"] == "marvel-darkhold-destiny")))
     faqs = [
         ("When does the Doomsdrop Secret Lair come out?",
          f"Dec 16, 2026, per {ann}. Secret Lair's official X account posted &quot;Available now&quot; at 11:00 AM CT (9 AM PT) that day."),
