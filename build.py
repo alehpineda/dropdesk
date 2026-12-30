@@ -453,7 +453,7 @@ if h_sl:
                     + (f' <a href="{BASE}/p/{h_sl["slug"]}.html">Doomsdrop sale details</a>.' if h_sl["slug"] == "secret-lair-marvel-doomsdrop" else "") + '</p>'
                     + checked({"last_checked": sl_checked_date([h_sl]), "source": h_sl["source"]}, with_sources=False))
 else:
-    home_next_sl = f'<p><b>Next Secret Lair drop:</b> TBA. No upcoming Secret Lair sale has a date on our calendar yet. <a href="{BASE}/secret-lair.html">Secret Lair schedule</a>.</p>'
+    home_next_sl = f'<p><b>Next Secret Lair drop:</b> TBA. No upcoming Secret Lair sale has a date on our calendar yet. <a href="{BASE}/secret-lair.html#next-drop">Upcoming Secret Lair drops 2027</a> · <a href="{BASE}/secret-lair.html#ship-dates">Labyrinth &amp; Secret Lair ship dates</a>.</p>'
 def and_list(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 home_faq = []
 if h_next: home_faq.append(("What is the next MTG set?", f'{plink(h_next, h_next["name"])} releases {nice_date(h_next)} ({E(h_next["status"])})' + (f', with prerelease events {E(h_next["prerelease"])}' if h_next.get("prerelease") else "") + "."))
@@ -2409,13 +2409,14 @@ def sl_history_table():
     return ('<h2 id="sale-history-2026">2026 Secret Lair sale history</h2>'
             '<p>Every dated Secret Lair sale on our calendar in 2026, newest first. Prices are the official Wizards launch prices from our data (lowest to highest option); status is as of the last check, and our verdicts are on each drop\'s page.</p>'
             f'<table><thead><tr><th>Date</th><th>Drop</th><th>Price</th><th>Status</th></tr></thead><tbody>{body}</tbody></table>')
-sl_next_block = (f'<h2 id="next-drop">Next Secret Lair drop (Dec 2026 – 2027)</h2><div class=card><p>{sl_next_copy(True)}</p>'
-                 + f'<p><b>Upcoming 2027 Secret Lair drops:</b> No 2027 Secret Lair sale dates are announced yet (checked Dec 21, 2026 on Wizards news and official @MTGSecretLair). For confirmed 2027 sets and Commander decks, see our <a href="{BASE}/guides/mtg-2027-release-schedule.html">2027 MTG release schedule</a>.</p>'
+SL_HUB_CHECKED = "Dec 30, 2026"  # Wizards news + announcements, official @MTGSecretLair X posts and Wizards' shipping-status page re-checked (guide routine, SEO & AEO brief 2026-12-30)
+sl_next_block = (f'<h2 id="next-drop">Next Secret Lair drop ({"2027" if today >= "2027-01-01" else "Dec 2026 – 2027"})</h2><div class=card><p>{sl_next_copy(True)}</p>'
+                 + f'<p><b>Upcoming 2027 Secret Lair drops:</b> No 2027 Secret Lair sale dates are announced yet (checked {SL_HUB_CHECKED} on Wizards news and official @MTGSecretLair; the last official @MTGSecretLair sale post was Doomsdrop on Dec 16, 2026). Get the first 2027 date by email (signup below) or in the <a href="{BASE}/secret-lair.ics">secret-lair.ics</a> calendar feed. For confirmed 2027 sets and Commander decks, see our <a href="{BASE}/guides/mtg-2027-release-schedule.html">2027 MTG release schedule</a>.</p>'
                  + (checked({"last_checked": sl_checked_date(sl_shown), "source": h_sl["source"], "field_sources": _sl_fs}) if h_sl else "")
                  + "</div>")
 # ---- Hub ship-date tracker (refreshed Dec 21, 2026: SEO & AEO brief Rank 1 — "secret lair ship dates").
 # US windows and statuses: Wizards' Secret Lair Production and Shipping Status page (page updated Dec 16, 2026; fetched Dec 21, 2026).
-SL_SHIP_CHECKED = "2026-12-21"
+SL_SHIP_CHECKED = "2026-12-30"  # page still "Updated December 16, 2026"; windows/statuses unchanged on Dec 30 fetch
 _slg = lambda slug: next((r for r in sl if r["slug"] == slug), None) or next((r for r in data if r["slug"] == slug), None)
 _s_corn, _s_rfb, _s_kit, _s_ph = _slg("secret-lair-corn-maze-superdrop"), _slg("secret-lair-reality-fracture-bundle-bundles"), _slg("countdown-kit-marvels-history-of-heroes"), _slg("secret-lair-star-trek-set-phasers-superdrop")
 _s_xl, _s_dune, _s_atl, _s_zeta, _s_doom = _slg("secret-lair-extra-life-rise-of-the-polygons"), _slg("secret-lair-my-arrakis-my-superdrop"), _slg("secret-lair-atlanta"), _slg("zeta-set-rerelease"), _slg("secret-lair-marvel-doomsdrop")
@@ -2444,7 +2445,8 @@ sl_ship_html = (
   + checked({"last_checked": SL_SHIP_CHECKED, "source": SL_SHIP_SRC_HUB, "field_sources": {}})
   + f"<p>Wizards posts an estimated ship window for each Secret Lair sale on its {_s_src}. A window is the range when orders are expected to ship, not a delivery date. "
   "\"Shipping\" means orders are going out now. \"Preparing for Fulfillment\" means production is done and stock is being moved to the warehouse, so it hasn't shipped yet. "
-  "US store windows below; the page was last updated by Wizards Dec 16, 2026, and we checked it Dec 21, 2026.</p>"
+  "US store windows below; the page was last updated by Wizards Dec 16, 2026, and we checked it Dec 30, 2026.</p>"
+  + (f'<p><b>When does the Labyrinth Secret Lair ship?</b> Wizards lists US shipping for Jim Henson&#39;s Labyrinth (Corn Maze Superdrop) as <b>Shipping</b>, window Dec 15, 2026 – Mar 15, 2027; EU/UK orders are Preparing for Fulfillment, window Jan 19 – Apr 19, 2027 (checked {SL_HUB_CHECKED}).</p>' if _s_corn else "")
   + (f'<p><b>Christmas delivery cutoff (Dec 21, 2026):</b> Orders that have not already shipped with a tracking number will not arrive by Dec 25. Buying a gift? Do not count on either December drop — the Zeta Set (Dec 9) is estimated to ship Aug–Nov 2027, and Doomsdrop (Dec 16) ships Dec 18, 2026 – Mar 18, 2027. For what you can still get in time, see the <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html#christmas-2026">Will it arrive by Christmas? table</a> in our fall/holiday guide.</p>' if _s_xmas else "")
   + "<table><thead><tr><th>Drop</th><th>Sale date</th><th>Wizards' US ship window</th><th>US status</th>" + ("<th>Arrives by Dec 25?</th>" if _s_xmas else "") + "</tr></thead><tbody>"
   + "".join(f"<tr><td>{d}</td><td>{E(sd)}</td><td>{E(w)}</td><td>{E(st)}</td>" + (f"<td><b>{E(x)}</b></td>" if _s_xmas else "") + "</tr>" for d, sd, w, st, x in _s_rows)
@@ -2453,20 +2455,24 @@ sl_ship_html = (
 _doom_faq_stock = store_cta_summary(_s_doom) if _s_doom and _s_doom.get("store_cta_products") else "check MagicSecretLair.com for current stock"
 sl_faq = [
  ("When does the Labyrinth Secret Lair ship?",
-  f"The Jim Henson's Labyrinth drops (Fear Me, Love Me; Should You Need Us; Through the Labyrinth) were part of the {plink(_s_corn, 'Corn Maze Superdrop') if _s_corn else 'Corn Maze Superdrop'}, which went on sale Oct 12, 2026. Wizards lists the US store release as Dec 14, 2026 and expected US shipping as Dec 15, 2026 – Mar 15, 2027 (EU/UK: Jan 19 – Apr 19, 2027), with US status Shipping and EU/UK status Preparing for Fulfillment (page updated Dec 16, 2026; checked Dec 21, 2026). The same window covers Artist Series: Véronique Meignaud."),
+  f"The Jim Henson's Labyrinth drops (Fear Me, Love Me; Should You Need Us; Through the Labyrinth) were part of the {plink(_s_corn, 'Corn Maze Superdrop') if _s_corn else 'Corn Maze Superdrop'}, which went on sale Oct 12, 2026. Wizards lists the US store release as Dec 14, 2026 and expected US shipping as Dec 15, 2026 – Mar 15, 2027 (EU/UK: Jan 19 – Apr 19, 2027), with US status Shipping and EU/UK status Preparing for Fulfillment (page updated Dec 16, 2026; checked Dec 30, 2026). The same window covers Artist Series: Véronique Meignaud."),
  ("Where do I check the Secret Lair production and shipping schedule?",
-  f"Check Wizards' {_s_src}, which lists an estimated ship window and order status for each sale. As of Dec 21, 2026 (page updated Dec 16, 2026), US orders for Jim Henson's Labyrinth / Corn Maze Superdrop (Dec 15, 2026 – Mar 15, 2027), Doomsdrop (Dec 18, 2026 – Mar 18, 2027), Set Phasers to Superdrop (Dec 17, 2026 – Mar 17, 2027), My Arrakis, My Superdrop (Dec 3, 2026 – Mar 3, 2027), Extra Life preprinted stock (Dec 2, 2026 – Mar 2, 2027), the Reality Fracture Bundle Bundles (Nov 19, 2026 – Feb 19, 2027) and the Marvel Countdown Kit (Nov 4, 2026 – Feb 4, 2027) are shipping. A window is an estimate of when orders ship, not a delivery date."),
- ("What is the next Secret Lair drop for 2027?",
-  f"No 2027 Secret Lair sale dates have been announced yet (checked Dec 21, 2026 on Wizards news and official @MTGSecretLair). Watch this page or subscribe to our secret-lair.ics calendar feed for the first 2027 announcement. For confirmed 2027 sets and Commander decks, see our <a href=\"{BASE}/guides/mtg-2027-release-schedule.html\">2027 MTG release schedule</a>."),
+  f"Check Wizards' {_s_src}, which lists an estimated ship window and order status for each sale. As of Dec 30, 2026 (page updated Dec 16, 2026), US orders for Jim Henson's Labyrinth / Corn Maze Superdrop (Dec 15, 2026 – Mar 15, 2027), Doomsdrop (Dec 18, 2026 – Mar 18, 2027), Set Phasers to Superdrop (Dec 17, 2026 – Mar 17, 2027), My Arrakis, My Superdrop (Dec 3, 2026 – Mar 3, 2027), Extra Life preprinted stock (Dec 2, 2026 – Mar 2, 2027), the Reality Fracture Bundle Bundles (Nov 19, 2026 – Feb 19, 2027) and the Marvel Countdown Kit (Nov 4, 2026 – Feb 4, 2027) are shipping. A window is an estimate of when orders ship, not a delivery date."),
+] + ([
+ ("When is the first Secret Lair drop of 2027?",
+  f"Not announced yet. As of {SL_HUB_CHECKED}, neither Wizards news nor the official @MTGSecretLair account has posted a 2027 Secret Lair sale date; the last 2026 sale was Marvel: Doomsdrop on Dec 16, 2026. Subscribe to our secret-lair.ics feed or the weekly email to get the date when Wizards posts it."),
+] if not h_sl else []) + [
+ ("Has my Secret Lair shipped yet? (Labyrinth, Doomsdrop, Star Trek)",
+  f"Check the order status Wizards lists for your sale; our <a href=\"{BASE}/secret-lair.html#ship-dates\">ship-date table</a> copies the US windows. As of {SL_HUB_CHECKED} (Wizards page updated Dec 16, 2026), US orders for Jim Henson's Labyrinth / Corn Maze Superdrop (Dec 15, 2026 – Mar 15, 2027), Doomsdrop (Dec 18, 2026 – Mar 18, 2027) and Set Phasers to Superdrop (Dec 17, 2026 – Mar 17, 2027) are Shipping, and the same drops are Preparing for Fulfillment for EU/UK stores. The Zeta Set 24-hour re-release is in Pre-Production, estimated to ship Aug – Nov 2027. Shipping means orders go out across the window, so yours may not have shipped yet."),
  ("Is Marvel: Doomsdrop still available to buy?",
   f"Partially. On MagicSecretLair.com US product pages ({_doom_faq_stock}), Bound by Fate non-foil and foil are still Available, while The Will of Doom, Squirrel Girl and all three bundles are Sold Out. See full card lists, prices and our verdict on the {plink(_s_doom, 'Marvel: Doomsdrop page') if _s_doom else 'Marvel: Doomsdrop page'}."),
- ("Will my Secret Lair order arrive by Christmas?",
-  "As of Dec 21, 2026, orders that have not already shipped with a tracking number will not arrive by Dec 25. Wizards lists US orders for Corn Maze / Labyrinth, Set Phasers and Doomsdrop as Shipping, but those windows run into March 2027 and are ship ranges rather than delivery dates. The Zeta Set re-release is estimated to ship Aug–Nov 2027."),
  ("Why hasn't my Secret Lair shipped yet?",
   "Secret Lair orders ship in a window that often runs about three months, so some orders go out near the end of it. If your drop shows Preparing for Fulfillment on Wizards' shipping-status page, production is done but orders haven't started shipping. In Production means it is still being made. Check the page for your sale; Wizards says it updates it when dates change."),
  ("What is the next Secret Lair drop?",
-  sl_next_copy(False)
-  + (f" Also announced: {names(sl_next_others)}." if sl_next_others else "")),
+  (f"No 2027 Secret Lair drop has been announced yet (checked {SL_HUB_CHECKED} on Wizards news and official @MTGSecretLair). " if not h_sl else "")
+  + sl_next_copy(False)
+  + (f" Also announced: {names(sl_next_others)}." if sl_next_others else "")
+  + f" For confirmed 2027 sets and Commander decks, see our <a href=\"{BASE}/guides/mtg-2027-release-schedule.html\">2027 MTG release schedule</a>."),
  ("What Secret Lair drop is on sale now?",
   (f"Most recently opened: {names(sl_now)}. Limited print runs can sell out early, so check MagicSecretLair.com for current stock." if sl_now else "No Secret Lair sale has opened in the last few weeks on our calendar; see the Recent / ended section for the latest drops.")),
  ("How much do Secret Lair drops cost?",
@@ -2554,7 +2560,8 @@ page(SL_TITLE, SL_DESC,
      f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> › Secret Lair</nav><h1>{E(SL_H1)}</h1>'
      f'<p>Secret Lair 2026–2027 release schedule, live stock status, Wizards production and shipping dates, prices and buy-or-skip verdicts. Jump to the <a href="#next-drop">next drop &amp; 2027 status</a> or <a href="#ship-dates">production and shipping schedule</a>.</p>'
      f'<p class=about><small><b>About MTG Drops:</b> {E(ABOUT)}</small></p>'
-     f'<p><b>Last updated:</b> {tdate()} · {len(sl_now)} on sale now · {len(sl_up)} upcoming · {len(sl_past)} recent / ended</p>'
+     f'<p><b>Last updated:</b> {tdate()} · {len(sl_now)} on sale now · ' + (f'{len(sl_up)} upcoming' if sl_up else f'no 2027 drop announced yet (checked {SL_HUB_CHECKED})') + f' · {len(sl_past)} recent / ended</p>'
+     + ('' if h_sl else f'<p><b>Next Secret Lair drop (checked {SL_HUB_CHECKED}):</b> none announced yet. Wizards news and the official @MTGSecretLair account have not posted a 2027 Secret Lair sale; the last 2026 drop was <a href="{BASE}/p/secret-lair-marvel-doomsdrop.html">Marvel: Doomsdrop</a> (Dec 16, 2026). Labyrinth orders: US Shipping, Dec 15, 2026 – Mar 15, 2027 (<a href="#ship-dates">ship dates</a>). Get the first 2027 date by email or the <a href="{BASE}/secret-lair.ics">secret-lair.ics</a> feed.</p>')
      + (sl_dated_line(h_sl) if h_sl else "")
      + (f'<p><b>Not a new drop:</b> Dec 14, 2026 is the US store release date for the <a href="{BASE}/p/secret-lair-corn-maze-superdrop.html">Corn Maze Superdrop</a> (including Artist Series: Veronique Meignaud), which went on sale Oct 12, 2026. Wizards expects US orders to ship Dec 15, 2026 – Mar 15, 2027, per its {phasers_link(PHASERS_SHIP, "Secret Lair shipping-status page")} (updated Nov 30, 2026; checked Dec 8, 2026). See <a href="#ship-dates">ship dates for every recent drop</a>.</p>' if today <= "2026-12-15" else "")
      + sl_next_block
@@ -2564,7 +2571,7 @@ page(SL_TITLE, SL_DESC,
      + sl_intro + f'<p>Planning holiday buys? See <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">every MTG product releasing this fall/holiday 2026</a>, sets and Commander decks included.</p>'
      + sl_vs
      + sl_section("On sale now", sl_now, "No Secret Lair sale has opened in the last few weeks. See Upcoming below.")
-     + sl_section("Upcoming Secret Lair drops", sl_up, "No upcoming 2027 Secret Lair drops are announced yet (checked Dec 21, 2026).")
+     + sl_section("Upcoming Secret Lair drops", sl_up, f"No upcoming 2027 Secret Lair drops are announced yet (checked {SL_HUB_CHECKED}).")
      + sl_section("Recent / ended", sl_past, "Nothing here yet.")
      + sl_sealed_html
      + '<p><small>Drops opened more than ' + str(SL_ONSALE_DAYS) + ' days ago are listed as recent / ended unless an end date is known; limited print runs may sell out sooner or stay in stock longer, so check MagicSecretLair.com.</small></p>'
@@ -3451,7 +3458,7 @@ y_preorder_now = (f'<h2 id="what-you-can-preorder-now">What you can preorder now
   f'<h2 id="where-to-preorder">Where to preorder 2027 MTG sets</h2><ul>'
   f'<li><b>Amazon:</b> Wizards lists Amazon among the places to preorder Nauctis and Darkhold Destiny. Compare the listing price with MSRP in the table above. {amz_btn(nau_set_y)}</li>'
   f'<li><b>Local game store:</b> Wizards lists your local game store for preorders, and stores run prerelease events the week before release, so you can play with the set early (Nauctis prerelease Jan 29 – Feb 4, 2027, before the Feb 5 release; Darkhold Destiny early access Apr 2, 2027).</li>'
-  f'<li><b>MagicSecretLair.com (Secret Lair only):</b> Secret Lair drops are sold mainly at MagicSecretLair.com during a fixed sale window, not as set preorders. See the <a href="{BASE}/secret-lair.html">Secret Lair drop schedule</a>.</li>'
+  f'<li><b>MagicSecretLair.com (Secret Lair only):</b> Secret Lair drops are sold mainly at MagicSecretLair.com during a fixed sale window, not as set preorders. See the <a href="{BASE}/secret-lair.html#next-drop">next Secret Lair drop &amp; 2027 status</a>.</li>'
   '</ul>')
 y_body = (f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> › <a href="{BASE}/guides/">Guides</a> › 2027 release schedule</nav><h1>{E(Y_H1)}</h1>'
   f'<p class=about><small><b>About MTG Drops:</b> {E(ABOUT)}</small></p>'
