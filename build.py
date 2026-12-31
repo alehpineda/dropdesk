@@ -493,7 +493,7 @@ if _h6_dates:
                   + f'</td><td><a href="{BASE}/p/{rs[0]["slug"]}.html">Buy or skip</a></td></tr>')
     home_sched = ('<h2 id=release-schedule>MTG release schedule: next 6 months</h2>'
                   '<table><tr><th>Date</th><th>Product</th><th>Type</th><th>Our call</th></tr>' + _rows + '</table>'
-                  f'<p>Full lists: <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a> and <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">fall/holiday 2026 releases</a>.</p>')
+                  f'<p><a href="{BASE}/guides/mtg-2027-release-schedule.html#january-2027">MTG releases this month</a>: January 2027 prerelease and preorders.</p><p>Full lists: <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a> and <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">fall/holiday 2026 releases</a>.</p>')
 home_pre = (f'<p><b>Next prerelease:</b> {plink(h_pre, h_pre["name"])} prerelease events run {E(h_pre["prerelease"])} at local game stores.</p>' if h_pre else "")
 if h_pre: home_faq.insert(1, ("When is the next MTG prerelease?", f'{plink(h_pre, h_pre["name"])} prerelease events run {E(h_pre["prerelease"])} at local game stores, before the {nice_date(h_pre)} release.'))
 _h_dec = [r for r in _h6 if r["release_date"][:7] == today[:7]]
@@ -2262,6 +2262,8 @@ for r in data:
     Y27_PRICE_BRIDGE = {"nauctis-the-sunken-realm", "nauctis-commander", "marvel-darkhold-destiny", "kamigawa-titanbreach-commander"}
     if r["release_date"][:4] == "2027":
         y27 = f'<p>Every 2027 set and Commander deck: <a href="{BASE}/guides/mtg-2027-release-schedule.html">MTG 2027 release schedule</a>.</p>'
+        if r["slug"] == "nauctis-the-sunken-realm":
+            y27 += f'<p>See <a href="{BASE}/guides/mtg-2027-release-schedule.html#january-2027">January 2027 MTG releases and preorders</a> for the prerelease week and the monthly preorder checklist.</p>'
         if r["slug"] in Y27_PRICE_BRIDGE:
             y27 += (f'<p>Comparing 2027 preorder prices? See our <a href="{BASE}/guides/mtg-2027-release-schedule.html#preorder-prices">2027 MTG preorder prices table</a> '
                     "(Wizards MSRPs and our dated Amazon checks).</p>")
@@ -3356,7 +3358,7 @@ Y_ROTATION_SRC = "https://magic.wizards.com/en/news/announcements/banned-and-res
 Y_SLUG = "guides/mtg-2027-release-schedule.html"; y_url = url(Y_SLUG)
 # Dec 28, 2026 guide-routine re-check of Wizards/WPN pages (Nauctis product + collecting pages, WPN Nauctis dates,
 # Darkhold Destiny announcement + product + WPN pages, Titanbreach product page, WPN products, Wizards news hub).
-Y_RECHECKED = "2026-12-28"
+Y_RECHECKED = "2026-12-31"
 Y_TITLE = "MTG Sets 2027: Release Schedule & Precons | MTG Drops"
 Y_H1 = "MTG 2027 Release Schedule: Every Set and Commander Deck"
 Y_PUBLISHED = "2026-10-24"
@@ -3384,13 +3386,13 @@ _n_bp_y = _y_price(nau_set_y, "Booster Pack"); _n_bbox_y = round(30 * _n_bp_y, 2
 if y_first: y_faq.append(("What is the first MTG set of 2027?", f"{y_first['name']}, releasing {nice_date(y_first)} ({y_first['status']})." + (f" {y_first['window']}." if y_first.get("window") else "")))
 y_faq.append(("Which 2027 MTG sets have Commander precons?", ("Announced 2027 MTG Commander precons (Commander decks) so far: " + "; ".join(y_when(r) for r in y_cmd) + ".") if y_cmd else "None announced yet."))
 y_pre = [r for r in y_items if r.get("window") and "reorder" in r["window"]]
-y_faq.append(("Can you preorder 2027 MTG sets yet?", "Yes, some of them. As of Dec 28, 2026, Wizards lists Nauctis: The Sunken Realm and its four Commander decks (Feb 5, 2027) and Marvel: Darkhold Destiny and its Commander decks (Apr 9, 2027) as available for preorder from local game stores, TCGplayer, Amazon and elsewhere Magic is sold. Kamigawa: Titanbreach (Jun 4, 2027), Zhalfir and the later 2027 sets have no preorder details yet. None of the 2027 products has a final buy/skip verdict from us yet, because decklists, card previews or prices are still missing."))
-y_faq.append(("What MTG sets come out in 2027?", "The 2027 MTG roadmap covers six sets: Nauctis: The Sunken Realm (Feb 5), Marvel: Darkhold Destiny (Apr 9), Kamigawa: Titanbreach (Jun 4), an unnamed Universes Beyond set (Aug 6, per our calendar's secondary sources), Zhalfir (Oct 1), and a second unnamed Universes Beyond set (Nov 19, secondary source), plus Star Wars announced Dec 8 for 2027 with no date yet. Wizards says 2027 has three Magic Multiverse sets and three Universes Beyond sets, alternating between the two, so not every 2027 set is announced yet. Source: Wizards of the Coast and StarWars.com. Last checked: Dec 28, 2026."))
+y_faq.append(("Can you preorder 2027 MTG sets yet?", "Yes, some of them. As of Dec 31, 2026, Wizards lists Nauctis: The Sunken Realm and its four Commander decks (Feb 5, 2027) and Marvel: Darkhold Destiny and its Commander decks (Apr 9, 2027) as available for preorder from local game stores, TCGplayer, Amazon and elsewhere Magic is sold. Kamigawa: Titanbreach (Jun 4, 2027), Zhalfir and the later 2027 sets have no preorder details yet. None of the 2027 products has a final buy/skip verdict from us yet, because decklists, card previews or prices are still missing."))
+y_faq.append(("What MTG sets come out in 2027?", "The 2027 MTG roadmap covers six sets: Nauctis: The Sunken Realm (Feb 5), Marvel: Darkhold Destiny (Apr 9), Kamigawa: Titanbreach (Jun 4), an unnamed Universes Beyond set (Aug 6, per our calendar's secondary sources), Zhalfir (Oct 1), and a second unnamed Universes Beyond set (Nov 19, secondary source), plus Star Wars announced Dec 8 for 2027 with no date yet. Wizards says 2027 has three Magic Multiverse sets and three Universes Beyond sets, alternating between the two, so not every 2027 set is announced yet. Source: Wizards of the Coast and StarWars.com. Last checked: Dec 31, 2026."))
 y_faq.append(("How much is a Nauctis: The Sunken Realm booster box on preorder?", f"Wizards lists the Nauctis Booster Pack at {fmt({'usd': _n_bp_y})} MSRP and puts 30 packs in a Booster Pack box, which is {fmt({'usd': _n_bbox_y})} at pack MSRP. Wizards does not post a separate box MSRP. We have no dated Amazon price for the Nauctis Booster Pack box on our pages; our latest dated Amazon check for the set is the Bundle at {fmt({'usd': nau_set_y['amazon_evidence']['price_seen_usd'][0]})}, the same as its MSRP (Amazon, checked {nice_iso(nau_set_y['amazon_evidence']['checked'])}). Store prices vary."))
 y_faq.append(("Where is the best place to preorder MTG sets?", "Wizards lists 2027 preorders at your local game store, TCGplayer, Amazon and elsewhere Magic is sold, so compare the price against MSRP and check the ship date wherever you buy. Local game stores also run prerelease events the week before release (Nauctis: Jan 29 – Feb 4, 2027). Secret Lair drops are the exception: they are sold mainly at MagicSecretLair.com during a fixed sale window."))
-y_faq.append(("When can you preorder Kamigawa: Titanbreach and Darkhold Destiny?", "Marvel: Darkhold Destiny (Apr 9, 2027) is available for preorder now, per Wizards (checked Dec 28, 2026). Kamigawa: Titanbreach (Jun 4, 2027) is not: as of Dec 28, 2026, its Wizards product page shows only the release date, and WPN lists it under Coming Soon, with no preorder details or prices yet."))
+y_faq.append(("When can you preorder Kamigawa: Titanbreach and Darkhold Destiny?", "Marvel: Darkhold Destiny (Apr 9, 2027) is available for preorder now, per Wizards (checked Dec 31, 2026). Kamigawa: Titanbreach (Jun 4, 2027) is not: as of Dec 31, 2026, its Wizards product page shows only the release date, and WPN lists it under Coming Soon, with no preorder details or prices yet."))
 y_faq.append(("When do Amazon MTG preorders ship, release day or prerelease?", "Amazon and Wizards have not posted a general rule on our sources for whether Amazon preorders arrive on release day or during prerelease week, so check the delivery date on the Amazon listing before you order. Prerelease events happen at local game stores the week before release (Nauctis: Jan 29 – Feb 4, 2027, before the Feb 5 release), so for packs during prerelease week, ask your local game store."))
-y_faq.append(("When will the other 2027 Universes Beyond sets be announced?", "As of Dec 28, 2026, Wizards of the Coast has not announced reveal dates for the remaining unnamed 2027 Universes Beyond sets (listed as Aug 6 and Nov 19 on secondary calendars). On Dec 8, 2026, Lucasfilm and Wizards announced Star Wars for 2027 with more details coming early next year, without naming a release date."))
+y_faq.append(("When will the other 2027 Universes Beyond sets be announced?", "As of Dec 31, 2026, Wizards of the Coast has not announced reveal dates for the remaining unnamed 2027 Universes Beyond sets (listed as Aug 6 and Nov 19 on secondary calendars). On Dec 8, 2026, Lucasfilm and Wizards announced Star Wars for 2027 with more details coming early next year, without naming a release date."))
 y_faq.append(("When does Marvel: Darkhold Destiny come out, and can I preorder it?", "Marvel: Darkhold Destiny releases April 9, 2027, and Wizards says it is available for preorder now from local game stores, TCGplayer, Amazon and elsewhere Magic is sold (Wizards announcement, Oct 10, 2026)."))
 y_faq.append(("When is the Darkhold Destiny prerelease?", "Wizards' WPN product page lists WPN Early Access on April 2, 2027 and the release date as April 9, 2027. Stores set their own event schedules, so ask your local game store."))
 y_faq.append(("What are the two unannounced 2027 Universes Beyond sets?", "Wizards says 2027 has three Universes Beyond sets alternating with three Magic Multiverse sets. Marvel: Darkhold Destiny is one named Universes Beyond set. On Dec 8, 2026, Lucasfilm and Wizards announced a multi-year Star Wars collaboration, with the first Star Wars set coming in 2027 and no release date. Our calendar lists placeholders for Aug 6 and Nov 19 from secondary sources (MTG Rocks, ICV2); neither slot has a Wizards-confirmed name, and we are not assigning Star Wars to either slot."))
@@ -3427,14 +3429,14 @@ y_price_rows = [
  for d in nau_cmd_y["contents"]
 ] + [
  ("Marvel: Darkhold Destiny Bundle", fmt({"usd": _dd_bun_y}),
-  f"{fmt({'usd': _dd_bun_amz['price_seen_usd'][0]})} pre-order (Amazon, checked {nice_iso(_dd_bun_amz['checked'])}); Wizards lists preorders open (checked Dec 28, 2026)",
+  f"{fmt({'usd': _dd_bun_amz['price_seen_usd'][0]})} pre-order (Amazon, checked {nice_iso(_dd_bun_amz['checked'])}); Wizards lists preorders open (checked Dec 31, 2026)",
   "No verdict yet", _y_pl(dd_set_y, "Marvel: Darkhold Destiny")),
  ("Marvel: Darkhold Destiny Commander Decks (4)", f"{fmt({'usd': _dd_cmd_y})} each",
-  f"4-deck bundle {fmt({'usd': _dd_cmd_amz['price_seen_usd'][0]})} pre-order (Amazon, checked {nice_iso(_dd_cmd_amz['checked'])}); Wizards lists preorders open (checked Dec 28, 2026)",
+  f"4-deck bundle {fmt({'usd': _dd_cmd_amz['price_seen_usd'][0]})} pre-order (Amazon, checked {nice_iso(_dd_cmd_amz['checked'])}); Wizards lists preorders open (checked Dec 31, 2026)",
   "No verdict yet", _y_pl(dd_cmd_y, "Darkhold Destiny Commander Decks")),
- ("Kamigawa: Titanbreach", "Not posted", "Not on preorder yet (Wizards product page, checked Dec 28, 2026)",
+ ("Kamigawa: Titanbreach", "Not posted", "Not on preorder yet (Wizards product page, checked Dec 31, 2026)",
   "No verdict yet", _y_pl(kam_y)),
- ("Kamigawa: Titanbreach Commander Decks (4)", "Not posted", "Not on preorder yet; no MSRP or deck details posted (checked Dec 28, 2026)",
+ ("Kamigawa: Titanbreach Commander Decks (4)", "Not posted", "Not on preorder yet; no MSRP or deck details posted (checked Dec 31, 2026)",
   "No verdict yet", _y_pl(kamc_y, "Titanbreach Commander Decks")),
 ]
 y_price_table = ('<table><tr><th>Product</th><th>MSRP (Wizards)</th><th>Amazon price / status</th><th>Our verdict</th><th>Details</th></tr>'
@@ -3442,17 +3444,35 @@ y_price_table = ('<table><tr><th>Product</th><th>MSRP (Wizards)</th><th>Amazon p
 Y_NAU_PROD = "https://magic.wizards.com/en/products/nauctis-the-sunken-realm"
 Y_DD_PROD = "https://magic.wizards.com/en/products/marvel/marvel-darkhold-destiny"
 Y_KAM_PROD = "https://magic.wizards.com/en/products/kamigawa-titanbreach"
-y_quick = (f'<p id="quick-answer"><b>Quick answer (checked Dec 28, 2026):</b> As of Dec 28, 2026, you can preorder <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> '
-  f'(Feb 5, 2027) and its <a href="{BASE}/p/nauctis-commander.html">4 Commander decks</a>, and Wizards also lists <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> and its '
-  f'<a href="{BASE}/p/marvel-darkhold-destiny-commander.html">Commander decks</a> (Apr 9, 2027) as available for preorder. <a href="{BASE}/p/kamigawa-titanbreach.html">Kamigawa: Titanbreach</a> (Jun 4, 2027) and later 2027 sets are not on preorder yet. '
-  f'See the <a href="#preorder-prices">2027 preorder price table</a> for MSRPs and our dated Amazon checks. '
-  f'<small>Sources: <a href="{Y_NAU_PROD}">Wizards: Nauctis</a>, <a href="{NAU_COLLECTING}">Collecting Nauctis</a>, <a href="{Y_DD_PROD}">Wizards: Darkhold Destiny</a>, <a href="{Y_KAM_PROD}">Wizards: Titanbreach</a> (checked Dec 28, 2026).</small></p>')
-y_preorder_now = (f'<h2 id="what-you-can-preorder-now">What you can preorder now (Dec 28, 2026)</h2>'
-  f'<p>Checked Dec 28, 2026: Wizards\' product pages show "Preorder Now" for <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> (Feb 5, 2027; prerelease Jan 29 – Feb 4; see our early timing call there and our Dec 13 Amazon availability check on <a href="{BASE}/p/nauctis-commander.html">Nauctis Commander Decks</a>) '
+Y_WPN_NAU = "https://wpn.wizards.com/en/news/nauctis-the-sunken-realm-dates-and-details"
+Y_LOCATOR = "https://locator.wizards.com/"
+Y_CHK = nice_iso(Y_RECHECKED)
+y_quick = (f'<p id="quick-answer"><b>Quick answer (checked {Y_CHK}):</b> No new Standard set releases in January 2027. '
+  f'The next is <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> on <b>{nice_date(nau_set_y)}</b>, with prerelease <b>Jan 29 – Feb 4</b>. '
+  f'As of {Y_CHK}, you can preorder Nauctis and its <a href="{BASE}/p/nauctis-commander.html">{len(nau_cmd_y["contents"])} Commander decks</a>, and Wizards also lists <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> and its '
+  f'<a href="{BASE}/p/marvel-darkhold-destiny-commander.html">Commander decks</a> ({nice_date(dd_set_y)}) as available for preorder. <a href="{BASE}/p/kamigawa-titanbreach.html">Kamigawa: Titanbreach</a> ({nice_date(kam_y)}) and later 2027 sets are not on preorder yet. '
+  f'See <a href="#january-2027">what is out and what to preorder in January 2027</a> and the <a href="#preorder-prices">2027 preorder price table</a> for MSRPs and our dated Amazon checks. '
+  f'<small>Sources: <a href="{Y_NAU_PROD}">Wizards: Nauctis</a>, <a href="{NAU_COLLECTING}">Collecting Nauctis</a>, <a href="{Y_WPN_NAU}">WPN: Nauctis dates</a>, <a href="{Y_DD_PROD}">Wizards: Darkhold Destiny</a>, <a href="{Y_KAM_PROD}">Wizards: Titanbreach</a> (checked {Y_CHK}).</small></p>')
+Y_JAN_H2 = "January 2027: what's out and what to preorder this month"
+y_january = (f'<h2 id="january-2027">{E(Y_JAN_H2)}</h2>'
+  f'<p>Checked {Y_CHK}: no new Magic: The Gathering set releases in January 2027. The Nauctis story begins Jan 4, 2027, and Standard rotation takes effect Jan 29, 2027 (<a href="{NAU_COLLECTING}">Wizards</a>).</p>'
+  f'<h3>Prerelease week: Jan 29 – Feb 4, 2027</h3>'
+  f'<p>{_y_pl(nau_set_y)} prerelease events run <b>{E(nau_set_y["prerelease"]).replace("–", " – ")}</b> at local game stores, before the tabletop release on <b>{nice_date(nau_set_y)}</b> (<a href="{Y_WPN_NAU}">WPN</a>). '
+  f'Stores schedule their own prerelease events within that week. To book a spot, find a nearby store or prerelease event on the <a href="{Y_LOCATOR}">official Wizards Store &amp; Event Locator</a> (the WPN store locator), then join the event there or contact the store to confirm its time, entry fee and remaining seats.</p>'
+  f'<h3>January 2027 preorder checklist</h3><ul>'
+  f'<li>{_y_pl(nau_set_y)} ({nice_date(nau_set_y)}): Booster Packs, Collector Boosters and the Bundle are on preorder.</li>'
+  f'<li>{_y_pl(nau_cmd_y, "Nauctis Commander Decks")} ({nice_date(nau_cmd_y)}): {", ".join(E(d) for d in nau_cmd_y["contents"][:-1])} and {E(nau_cmd_y["contents"][-1])}.</li>'
+  f'<li>{_y_pl(dd_set_y, "Marvel: Darkhold Destiny")} and {_y_pl(dd_cmd_y, "Darkhold Destiny Commander Decks")} ({nice_date(dd_set_y)}): available for preorder, per Wizards.</li>'
+  f'<li>{_y_pl(kam_y)} ({nice_date(kam_y)}): no preorder details yet.</li>'
+  '</ul>'
+  '<p>Before you order, compare the seller price with MSRP in the <a href="#preorder-prices">2027 MTG preorder prices table</a>, where each Amazon check keeps its original date, and check the delivery date at checkout.</p>'
+  f'<p><b>Secret Lair:</b> no 2027 Secret Lair drop has been announced as of {Y_CHK}; see the <a href="{BASE}/secret-lair.html#next-drop">next Secret Lair drop</a> for updates.</p>')
+y_preorder_now = (f'<h2 id="what-you-can-preorder-now">What you can preorder now (Dec 31, 2026)</h2>'
+  f'<p>Checked Dec 31, 2026: Wizards\' product pages show "Preorder Now" for <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm</a> (Feb 5, 2027; prerelease Jan 29 – Feb 4; see our early timing call there and our Dec 13 Amazon availability check on <a href="{BASE}/p/nauctis-commander.html">Nauctis Commander Decks</a>) '
   f'and for <a href="{BASE}/p/marvel-darkhold-destiny.html">Marvel: Darkhold Destiny</a> and its <a href="{BASE}/p/marvel-darkhold-destiny-commander.html">Commander decks</a> (Apr 9, 2027; <a href="https://magic.wizards.com/en/news/announcements/marvel-darkhold-destiny-emerges-april-2027">Wizards announcement</a>). '
   f'WPN lists Darkhold Destiny early access on Apr 2, 2027 (<a href="https://wpn.wizards.com/en/products/marvel-darkhold-destiny">WPN</a>). Kamigawa: Titanbreach and Zhalfir have no preorder details yet. We have no verdict on Darkhold Destiny yet.</p>'
-  f'<h2 id="preorder-prices">2027 MTG preorder prices (checked Dec 28, 2026)</h2>'
-  f'<p>Wizards MSRPs were re-checked on Wizards\' pages on Dec 28, 2026. Amazon prices are our latest dated Amazon.com checks already recorded on our pages, with their original check dates; Amazon prices change, so confirm on the listing.</p>'
+  f'<h2 id="preorder-prices">2027 MTG preorder prices (checked Dec 31, 2026)</h2>'
+  f'<p>Wizards MSRPs were re-checked on Wizards\' pages on Dec 31, 2026. Amazon prices are our latest dated Amazon.com checks already recorded on our pages, with their original check dates; Amazon prices change, so confirm on the listing.</p>'
   + y_price_table +
   f'<p><small>Box figures are pack MSRP times the pack count Wizards lists per box; Wizards posts per-pack MSRPs, not box MSRPs. "No verdict yet" means we have not published a final buy, wait or skip verdict; the Nauctis guide\'s early timing calls are shown where they exist.</small></p>'
   f'<h2 id="where-to-preorder">Where to preorder 2027 MTG sets</h2><ul>'
@@ -3460,23 +3480,48 @@ y_preorder_now = (f'<h2 id="what-you-can-preorder-now">What you can preorder now
   f'<li><b>Local game store:</b> Wizards lists your local game store for preorders, and stores run prerelease events the week before release, so you can play with the set early (Nauctis prerelease Jan 29 – Feb 4, 2027, before the Feb 5 release; Darkhold Destiny early access Apr 2, 2027).</li>'
   f'<li><b>MagicSecretLair.com (Secret Lair only):</b> Secret Lair drops are sold mainly at MagicSecretLair.com during a fixed sale window, not as set preorders. See the <a href="{BASE}/secret-lair.html#next-drop">next Secret Lair drop &amp; 2027 status</a>.</li>'
   '</ul>')
+# Dec 31, 2026: January 2027 rollover FAQs; merge duplicates before adding.
+def _y_remove_faq(q):
+ for _i,(qq,_a) in enumerate(y_faq):
+  if qq == q: return y_faq.pop(_i)[1]
+ raise SystemExit("missing 2027 FAQ: " + q)
+def _y_set_faq(q, a):
+ for _i,(qq,_a) in enumerate(y_faq):
+  if qq == q:
+   y_faq[_i]=(q,a); return
+ raise SystemExit("missing 2027 FAQ: " + q)
+_y_remove_faq("When is the Darkhold Destiny prerelease?")
+_y_set_faq("When does Marvel: Darkhold Destiny come out, and can I preorder it?",
+ f"Marvel: Darkhold Destiny releases April 9, 2027, and Wizards says it is available for preorder now from local game stores, TCGplayer, Amazon and elsewhere Magic is sold (checked {Y_CHK}). Its prerelease runs Apr 2 – Apr 8, 2027, and Wizards' WPN product page lists WPN Early Access on April 2, 2027. Stores set their own event schedules, so ask your local game store.")
+_y_set_faq("What is the first MTG set of 2027?",
+ f"As of {Y_CHK}, the first MTG set of 2027 is {y_first['name']}, releasing {nice_date(y_first)} ({y_first['status']}). No new Standard set releases in January 2027; Nauctis prerelease events run Jan 29 – Feb 4, 2027 at local game stores.")
+_y_set_faq("Can you preorder 2027 MTG sets yet?", dict(y_faq)["Can you preorder 2027 MTG sets yet?"] + f" Checked {Y_CHK}.")
+y_faq[1:1] = [
+ ("Are there any MTG releases in January 2027?",
+  f"No new MTG set releases in January 2027, per Wizards (checked {Y_CHK}). The Nauctis: The Sunken Realm prerelease starts Jan 29, 2027 and runs through Feb 4 at local game stores; the full tabletop release is {nice_date(nau_set_y)}."),
+ ("What MTG products can I preorder this month?",
+  f"For January 2027, Wizards lists {nau_set_y['name']} and its {len(nau_cmd_y['contents'])} Commander decks ({nice_date(nau_set_y)}), plus Marvel: Darkhold Destiny and its {len(dd_cmd_y['contents'])} Commander decks ({nice_date(dd_set_y)}), as available for preorder (checked {Y_CHK}). Kamigawa: Titanbreach ({nice_date(kam_y)}) is not on preorder yet."),
+]
+
 y_body = (f'<nav class=bc aria-label=Breadcrumb><a href="{BASE}/">MTG Drops</a> › <a href="{BASE}/guides/">Guides</a> › 2027 release schedule</nav><h1>{E(Y_H1)}</h1>'
   f'<p class=about><small><b>About MTG Drops:</b> {E(ABOUT)}</small></p>'
   f'<p><b>Last updated:</b> {tdate()} · {len(y_items)} products dated in 2027</p>'
   + y_quick + y_preorder_now +
-  f'<p><b>What MTG sets come out in 2027?</b> The 2027 MTG release roadmap has six Magic: The Gathering 2027 releases: Nauctis: The Sunken Realm (Feb 5), Marvel: Darkhold Destiny (Apr 9), Kamigawa: Titanbreach (Jun 4), an unnamed Universes Beyond slot (Aug 6), Zhalfir (Oct 1), and a second unnamed Universes Beyond slot (Nov 19, secondary calendars). Separately, on Dec 8, 2026, Lucasfilm and Wizards announced Star Wars for 2027, with no release date yet. <small>2027 schedule source: <a href="{Y_SRC}">Wizards of the Coast</a> (last checked Dec 28, 2026). Star Wars: <a href="https://www.starwars.com/news/star-wars-magic-the-gathering">StarWars.com</a> (Dec 8, 2026).</small></p>'
-  f'<p>Every Magic: The Gathering product on our calendar for 2027: premier sets, Universes Beyond sets and Commander decks, with release dates, known MSRPs, preorder status and sources. Wizards says 2027 will have <a href="{Y_SRC}">three Magic Multiverse sets and three Universes Beyond sets</a>, alternating between the two, and four MagicCons, including the first one in Japan. Each product page lists its sources, and dates that are not confirmed yet are tagged. For what\'s releasing before then, see <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">every MTG product releasing this fall/holiday 2026</a> and the <a href="{BASE}/guides/star-trek-mtg-release-guide.html">Star Trek release guide</a>. The first 2027 set has its own <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm release guide</a>.</p>'
-  "<h2>2027 at a glance</h2><table><tr><th>Date</th><th>Product</th><th>Type</th></tr>" + "".join(f"<tr><td>{nice_date(r)}</td><td>{y_link(r)}</td><td>{E(r['type'])}{'' if r['status'] == 'confirmed' else ' (' + E(r['status']) + ')'}</td></tr>" for r in y_items + y_tba) + "</table>"
+  f'<p><b>What MTG sets come out in 2027?</b> The 2027 MTG release roadmap has six Magic: The Gathering 2027 releases: Nauctis: The Sunken Realm (Feb 5), Marvel: Darkhold Destiny (Apr 9), Kamigawa: Titanbreach (Jun 4), an unnamed Universes Beyond slot (Aug 6), Zhalfir (Oct 1), and a second unnamed Universes Beyond slot (Nov 19, secondary calendars). Separately, on Dec 8, 2026, Lucasfilm and Wizards announced Star Wars for 2027, with no release date yet. <small>2027 schedule source: <a href="{Y_SRC}">Wizards of the Coast</a> (last checked Dec 31, 2026). Star Wars: <a href="https://www.starwars.com/news/star-wars-magic-the-gathering">StarWars.com</a> (Dec 8, 2026).</small></p>'
+  f'<p>Every Magic: The Gathering product on our calendar for 2027: premier sets, Universes Beyond sets and Commander decks, with release dates, known MSRPs, preorder status and sources. Wizards says 2027 will have <a href="{Y_SRC}">three Magic Multiverse sets and three Universes Beyond sets</a>, alternating between the two, and four MagicCons, including the first one in Japan. Each product page lists its sources, and dates that are not confirmed yet are tagged. See <a href="#january-2027">MTG releases this month</a> to start the month-by-month schedule. Earlier releases: our <a href="{BASE}/guides/mtg-releases-fall-holiday-2026.html">fall/holiday 2026 archive</a> and the <a href="{BASE}/guides/star-trek-mtg-release-guide.html">Star Trek release guide</a>. The first 2027 set has its own <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html">Nauctis: The Sunken Realm release guide</a>.</p>'
+  "<h2>2027 at a glance</h2><table><tr><th>Date</th><th>Product</th><th>Type</th></tr>" + "".join(f"<tr><td>{nice_date(r)}</td><td>{y_link(r)}{' <b>Next up</b>' if r['slug'] == nau_set_y['slug'] else ''}</td><td>{E(r['type'])}{'' if r['status'] == 'confirmed' else ' (' + E(r['status']) + ')'}</td></tr>" for r in y_items + y_tba) + "</table>"
   + '<p id="mtg-2027-roadmap"><b>MTG 2027 roadmap: month by month.</b> Prerelease windows where Wizards or WPN has posted them: Nauctis runs Jan 29 – Feb 4, 2027 (Standard rotation Jan 29), and Marvel: Darkhold Destiny runs Apr 2 – Apr 8, 2027 (WPN Early Access Apr 2). Prerelease dates for Kamigawa: Titanbreach and later sets are not announced yet.</p>'
-  + "".join(f"<h2>{g_month_name(m)}</h2>" + "".join(y_item(r) for r in y_items if r["release_date"][:7] == m) for m in y_months)
-  + ('<h2>Announced for 2027, date TBA</h2><p>As of Dec 28, 2026, Wizards of the Coast has not announced reveal dates or titles for the remaining unnamed 2027 Universes Beyond slots (Aug 6 and Nov 19 on secondary calendars). Lucasfilm and Wizards announced Star Wars for 2027 on Dec 8, 2026 with more details coming early next year, and we are not assigning Star Wars to either calendar slot until Wizards confirms a date.</p>' + "".join(y_item(r) for r in y_tba) if y_tba else "")
+  + "".join((y_january if m == "2027-02" else "") + f"<h2>{g_month_name(m)}</h2>" + "".join(y_item(r) for r in y_items if r["release_date"][:7] == m) for m in y_months)
+  + ('<h2>Announced for 2027, date TBA</h2><p>As of Dec 31, 2026, Wizards of the Coast has not announced reveal dates or titles for the remaining unnamed 2027 Universes Beyond slots (Aug 6 and Nov 19 on secondary calendars). Lucasfilm and Wizards announced Star Wars for 2027 on Dec 8, 2026 with more details coming early next year, and we are not assigning Star Wars to either calendar slot until Wizards confirms a date.</p>' + "".join(y_item(r) for r in y_tba) if y_tba else "")
   + "<h2>2027 Commander decks by set</h2><table><tr><th>Set</th><th>Commander decks</th><th>Date</th></tr>" + "".join(f"<tr><td>{short_name(r)}</td><td>{y_link(r)}</td><td>{nice_date(r)}</td></tr>" for r in y_cmd) + "</table><p>These 2027 MTG Commander precons are announced so far; sets not listed have no announced Commander decks yet. Prices are on each product page where known.</p>"
   + f'<h2 id="what-changes-2027">What changes for 2027 buyers</h2><ul><li><b>God Packs in 2027 Multiverse boosters:</b> Starting with Nauctis: The Sunken Realm and continuing in each Magic Multiverse set (with Universes Beyond sets expected in 2028), 1 in every 1,000 Booster Packs contains a God Pack (14 rare or mythic rare cards plus a celebration card), and 1 in every 300 Collector Boosters contains a Collector God Pack (<a href="{Y_BOOSTERS_SRC}">Wizards booster update, Oct 5, 2026</a>).</li><li><b>2027 Standard rotation (Jan 29, 2027):</b> Rotation triggers with Nauctis: The Sunken Realm prerelease events on Jan 29, 2027. Because rotation shifted to align with calendar years, seven older sets leave Standard at once: Wilds of Eldraine, The Lost Caverns of Ixalan, Murders at Karlov Manor, Outlaws of Thunder Junction, The Big Score, Bloomburrow, and Duskmourn: House of Horror, while Magic: The Gathering Foundations remains legal (<a href="{Y_ROTATION_SRC}">Wizards Oct 12, 2026 announcement</a>; <a href="https://magic.wizards.com/en/formats/standard">Standard format page</a>).</li></ul>'
-  + f'<h2>Should you preorder 2027 sets now?</h2><p>None of the 2027 products has a final buy, wait or skip verdict from us yet: card previews, decklists or prices are still missing for each of them. We add a verdict once there\'s enough to judge, and the weekly email flags it when we do. For Nauctis: The Sunken Realm, our <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html#should-you-preorder">early preorder timing call</a> (mostly Wait) is on its release guide, and our latest Amazon availability check (Dec 13, 2026) is on the <a href="{BASE}/p/nauctis-commander.html">Nauctis Commander Decks</a> page.</p>'
+  + f'<h2>Should you preorder 2027 sets now?</h2><p>None of the 2027 products has a final buy, wait or skip verdict from us yet: card previews, decklists or prices are still missing for each of them. We add a verdict once there\'s enough to judge, and the weekly email flags it when we do. For Nauctis: The Sunken Realm, our <a href="{BASE}/guides/nauctis-the-sunken-realm-release-guide.html#should-you-preorder">early preorder timing call</a> (mostly Wait) is on its release guide, and our latest Amazon availability check (Dec 13, 2026) is on the <a href="{BASE}/p/nauctis-commander.html">Nauctis Commander Decks</a> page.</p><p><b>January 2027 timing:</b> our early timing call for Nauctis is mostly Wait; compare a January preorder with MSRP, then check prices again during prerelease (Jan 29 – Feb 4) and on release day (Feb 5, 2027), because store prices often fall after release.</p>'
   + f'<p class=disc><small>{DISCLOSURE_HTML}</small></p>'
   + "<h2>FAQ</h2>" + "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in y_faq)
   + f'<p>More releases: the <a href="{BASE}/secret-lair.html">Secret Lair drop schedule</a> and the full <a href="{BASE}/">release calendar</a>.</p>'
   + f"<h2>Get the weekly release email</h2><p>What's Dropping covers what's releasing next, date and price changes, and a buy-or-skip verdict for each product.</p>{FORM}<p><small>Last updated: {tdate()}</small></p>")
+
+
 Y_DESC = "2027 MTG release schedule: all 6 sets starting with Nauctis (Feb 5), Commander precons, MSRPs and preorder status. Checked Dec 18, 2026."
 y_pub = [r for r in y_items if not r.get("placeholder")]
 y_ld = [
@@ -3493,6 +3538,10 @@ y_ld = [
  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in y_faq]},
 ]
 page(Y_TITLE, Y_DESC, y_body, Y_SLUG, y_ld)
+_y_html = open(os.path.join("dist", Y_SLUG)).read()
+_assert_no_banned(_y_html)
+_assert_faq_match(_y_html, "<h2>FAQ</h2>")
+if len(Y_TITLE) > 60: raise SystemExit("2027 guide title is too long")
 # ---- Guide 4: Nauctis: The Sunken Realm release guide (facts from Wizards' "Collecting Nauctis: The Sunken Realm | A First Look",
 # Nov 13, 2026; MSRPs/contents/dates stored on the releases.json entries). Early preorder calls are timing calls, not final verdicts:
 # the entries keep no "verdict" field, so product pages and the 2027 schedule still say "No verdict yet". ----
